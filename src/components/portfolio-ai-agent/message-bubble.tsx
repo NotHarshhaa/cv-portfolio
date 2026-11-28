@@ -178,7 +178,7 @@ export function MessageBubble({
                 key={suggestion}
                 type="button"
                 onClick={() => onSuggestion(suggestion)}
-                className="inline-flex items-center gap-1 border border-border/70 bg-background/60 px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                className="inline-flex items-center gap-1 border border-border/70 bg-background/60 px-2 py-1 text-left text-[11px] text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
               >
                 <CornerDownRightIcon className="size-3 shrink-0" />
                 <span>{suggestion}</span>

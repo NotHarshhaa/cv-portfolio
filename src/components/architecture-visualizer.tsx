@@ -5,17 +5,14 @@ import { Corners } from '@/components/frame'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
-  LayersIcon,
   GitBranchIcon,
   ServerIcon,
   CpuIcon,
   ActivityIcon,
   ExternalLinkIcon,
   CodeIcon,
-  ShieldCheckIcon,
   ZapIcon,
-  CheckCircle2Icon,
-  TerminalIcon
+  CheckCircle2Icon
 } from 'lucide-react'
 
 type LayerType = 'all' | 'cicd' | 'infra' | 'ai' | 'observability'
@@ -413,14 +410,66 @@ const CONNECTIONS: TopologyConnection[] = [
   { from: 'prometheus-otel', to: 'grafana-sloth', label: 'Alerts & Dashboards' }
 ]
 
+const NODE_WIDTH = 130
+const NODE_HEIGHT = 50
+
+const STATUS_BADGE_CLASSES: Record<TopologyNode['status'], string> = {
+  Synced:
+    'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+  Running: 'border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-400',
+  Active: 'border-primary/30 bg-primary/10 text-primary',
+  Optimal:
+    'border-purple-500/30 bg-purple-500/10 text-purple-600 dark:text-purple-400'
+}
+
+const STATUS_DOT_CLASSES: Record<TopologyNode['status'], string> = {
+  Synced: 'fill-emerald-500',
+  Running: 'fill-blue-500',
+  Active: 'fill-primary',
+  Optimal: 'fill-purple-500'
+}
+
+function getEdgeEndpoints(src: TopologyNode, dst: TopologyNode) {
+  const hw = NODE_WIDTH / 2
+  const hh = NODE_HEIGHT / 2
+  const sx = src.x + hw
+  const sy = src.y + hh
+  const tx = dst.x + hw
+  const ty = dst.y + hh
+  const dx = tx - sx
+  const dy = ty - sy
+  const len = Math.hypot(dx, dy)
+
+  if (len === 0) {
+    return { x1: sx, y1: sy, x2: tx, y2: ty }
+  }
+
+  const t = 1 / Math.max(Math.abs(dx) / hw, Math.abs(dy) / hh)
+  const ux = dx / len
+  const uy = dy / len
+
+  return {
+    x1: sx + dx * t,
+    y1: sy + dy * t,
+    x2: tx - dx * t - ux * 4,
+    y2: ty - dy * t - uy * 4
+  }
+}
+
 export function ArchitectureVisualizer() {
   const [activeLayer, setActiveLayer] = useState<LayerType>('all')
   const [selectedNodeId, setSelectedNodeId] = useState<string>('k8s-cluster')
 
-  const filteredNodes = TOPOLOGY_NODES.filter((node) => {
-    if (activeLayer === 'all') return true
-    return node.layer === activeLayer
-  })
+  const handleLayerChange = (layer: LayerType) => {
+    setActiveLayer(layer)
+    if (layer !== 'all') {
+      const current = TOPOLOGY_NODES.find((n) => n.id === selectedNodeId)
+      if (!current || current.layer !== layer) {
+        const firstInLayer = TOPOLOGY_NODES.find((n) => n.layer === layer)
+        if (firstInLayer) setSelectedNodeId(firstInLayer.id)
+      }
+    }
+  }
 
   const selectedNode =
     TOPOLOGY_NODES.find((n) => n.id === selectedNodeId) || TOPOLOGY_NODES[0]
@@ -439,11 +488,11 @@ export function ArchitectureVisualizer() {
         </div>
 
         {/* Filter Pills */}
-        <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs print:hidden">
           <Button
             variant={activeLayer === 'all' ? 'default' : 'outline'}
             size="sm"
-            onClick={() => setActiveLayer('all')}
+            onClick={() => handleLayerChange('all')}
             className="h-8 text-xs font-medium"
           >
             All Layers
@@ -451,7 +500,7 @@ export function ArchitectureVisualizer() {
           <Button
             variant={activeLayer === 'cicd' ? 'default' : 'outline'}
             size="sm"
-            onClick={() => setActiveLayer('cicd')}
+            onClick={() => handleLayerChange('cicd')}
             className="h-8 gap-1 text-xs font-medium"
           >
             <GitBranchIcon className="size-3" />
@@ -460,7 +509,7 @@ export function ArchitectureVisualizer() {
           <Button
             variant={activeLayer === 'infra' ? 'default' : 'outline'}
             size="sm"
-            onClick={() => setActiveLayer('infra')}
+            onClick={() => handleLayerChange('infra')}
             className="h-8 gap-1 text-xs font-medium"
           >
             <ServerIcon className="size-3" />
@@ -469,7 +518,7 @@ export function ArchitectureVisualizer() {
           <Button
             variant={activeLayer === 'ai' ? 'default' : 'outline'}
             size="sm"
-            onClick={() => setActiveLayer('ai')}
+            onClick={() => handleLayerChange('ai')}
             className="h-8 gap-1 text-xs font-medium"
           >
             <CpuIcon className="size-3" />
@@ -478,7 +527,7 @@ export function ArchitectureVisualizer() {
           <Button
             variant={activeLayer === 'observability' ? 'default' : 'outline'}
             size="sm"
-            onClick={() => setActiveLayer('observability')}
+            onClick={() => handleLayerChange('observability')}
             className="h-8 gap-1 text-xs font-medium"
           >
             <ActivityIcon className="size-3" />
@@ -493,21 +542,21 @@ export function ArchitectureVisualizer() {
         <div className="relative border border-border bg-card/60 p-4 shadow-xs lg:col-span-7 xl:col-span-8 2xl:col-span-7">
           <Corners />
 
-          <div className="mb-3 flex items-center justify-between font-mono text-[11px] text-muted-foreground">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
             <span className="flex items-center gap-1.5 font-semibold text-foreground">
               <ZapIcon className="size-3 text-primary animate-pulse" />
               <span>LIVE CLOUD ARCHITECTURE CANVAS</span>
             </span>
-            <span>Click any node to inspect manifest & specs</span>
+            <span className="print:hidden">Click any node to inspect manifest & specs</span>
           </div>
 
-          <div className="relative flex items-center justify-center overflow-x-auto rounded-none border border-border/70 bg-background/90 p-4 2xl:p-6">
+          <div className="relative overflow-x-auto rounded-none border border-border/70 bg-background/90 p-4 2xl:p-6">
             <svg
               viewBox="0 0 580 650"
-              className="h-auto w-full min-w-[520px] max-w-full select-none"
+              className="mx-auto block h-auto w-full min-w-[520px] max-w-full select-none"
             >
               <defs>
-                {/* Flow Animation Marker */}
+                {/* Flow Animation Markers */}
                 <marker
                   id="arrow"
                   viewBox="0 0 10 10"
@@ -517,12 +566,19 @@ export function ArchitectureVisualizer() {
                   markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1 L 8 5 L 0 9 z" fill="currentColor" className="text-muted-foreground/60" />
+                  <path d="M 0 1 L 8 5 L 0 9 z" fill="currentColor" className="text-muted-foreground/70" />
                 </marker>
-                <linearGradient id="flowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.8" />
-                  <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.2" />
-                </linearGradient>
+                <marker
+                  id="arrow-active"
+                  viewBox="0 0 10 10"
+                  refX="6"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--primary)" />
+                </marker>
               </defs>
 
               {/* Layer Region Demarcations */}
@@ -555,26 +611,41 @@ export function ArchitectureVisualizer() {
                   const dst = TOPOLOGY_NODES.find((n) => n.id === c.to)
                   if (!src || !dst) return null
 
-                  const isVisible =
+                  const sameLayer =
+                    activeLayer === 'all' ||
+                    (src.layer === activeLayer && dst.layer === activeLayer)
+                  const touchesLayer =
                     activeLayer === 'all' ||
                     src.layer === activeLayer ||
                     dst.layer === activeLayer
 
                   const isHighlighted =
-                    selectedNodeId === c.from || selectedNodeId === c.to
+                    touchesLayer &&
+                    (selectedNodeId === c.from || selectedNodeId === c.to)
+
+                  const { x1, y1, x2, y2 } = getEdgeEndpoints(src, dst)
 
                   return (
-                    <g key={i} className={`transition-opacity duration-200 ${isVisible ? 'opacity-100' : 'opacity-10'}`}>
+                    <g
+                      key={i}
+                      className={`transition-opacity duration-200 ${
+                        sameLayer
+                          ? 'opacity-100'
+                          : touchesLayer
+                          ? 'opacity-40'
+                          : 'opacity-10'
+                      }`}
+                    >
                       <line
-                        x1={src.x + 65}
-                        y1={src.y + 25}
-                        x2={dst.x + 65}
-                        y2={dst.y + 25}
+                        x1={x1}
+                        y1={y1}
+                        x2={x2}
+                        y2={y2}
                         stroke={isHighlighted ? 'var(--primary)' : 'var(--border)'}
                         strokeWidth={isHighlighted ? '2' : '1.2'}
                         strokeDasharray={isHighlighted ? '4 3' : '3 3'}
                         className={isHighlighted ? 'animate-pulse' : ''}
-                        markerEnd="url(#arrow)"
+                        markerEnd={isHighlighted ? 'url(#arrow-active)' : 'url(#arrow)'}
                       />
                     </g>
                   )
@@ -617,8 +688,8 @@ export function ArchitectureVisualizer() {
                     <rect
                       x="0"
                       y="0"
-                      width="130"
-                      height="50"
+                      width={NODE_WIDTH}
+                      height={NODE_HEIGHT}
                       fill={isSelected ? 'var(--background)' : 'var(--card)'}
                       stroke={isSelected ? 'var(--primary)' : 'var(--border)'}
                       strokeWidth={isSelected ? '2' : '1'}
@@ -627,7 +698,7 @@ export function ArchitectureVisualizer() {
 
                     {/* Active Accent Tag */}
                     {isSelected && (
-                      <rect x="0" y="0" width="3" height="50" fill="var(--primary)" />
+                      <rect x="0" y="0" width="3" height={NODE_HEIGHT} fill="var(--primary)" />
                     )}
 
                     {/* Node Text */}
@@ -651,13 +722,7 @@ export function ArchitectureVisualizer() {
                       cx="118"
                       cy="15"
                       r="3.5"
-                      className={
-                        node.status === 'Synced'
-                          ? 'fill-emerald-500'
-                          : node.status === 'Running'
-                          ? 'fill-blue-500'
-                          : 'fill-purple-500'
-                      }
+                      className={STATUS_DOT_CLASSES[node.status]}
                     />
                   </g>
                 )
@@ -675,7 +740,9 @@ export function ArchitectureVisualizer() {
               <span className="font-mono text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">
                 Node Inspector
               </span>
-              <span className="flex items-center gap-1 border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-emerald-600 dark:text-emerald-400 uppercase">
+              <span
+                className={`flex items-center gap-1 border px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase ${STATUS_BADGE_CLASSES[selectedNode.status]}`}
+              >
                 <CheckCircle2Icon className="size-2.5" />
                 {selectedNode.status}
               </span>

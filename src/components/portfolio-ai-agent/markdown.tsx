@@ -78,13 +78,18 @@ export function MarkdownMessage({ content }: { content: string }) {
 
         if (firstLine.startsWith('#')) {
           const text = firstLine.replace(/^#+\s*/, '')
+          const rest = lines.slice(1)
           return (
-            <h4
-              key={blockIdx}
-              className="pt-1 font-heading text-sm font-semibold tracking-tight text-foreground sm:text-base"
-            >
-              {renderInlineParts(parseInline(text))}
-            </h4>
+            <div key={blockIdx} className="space-y-2">
+              <h4 className="pt-1 font-heading text-sm font-semibold tracking-tight text-foreground sm:text-base">
+                {renderInlineParts(parseInline(text))}
+              </h4>
+              {rest.length > 0 && (
+                <p className="text-xs leading-relaxed text-card-foreground/90 sm:text-sm">
+                  {renderInlineParts(parseInline(rest.join(' ')))}
+                </p>
+              )}
+            </div>
           )
         }
 

@@ -38,7 +38,7 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
   }
 ]
 
-const certLines = RESUME_DATA.certifications
+const certLines = (RESUME_DATA.certifications ?? [])
   .map((cert) => `* **${cert.title}** — ${cert.issuer} (${cert.issueDate})`)
   .join('\n')
 
@@ -342,8 +342,6 @@ Every credential above is linked to a public verification URL in the Certificati
       'company',
       'companies',
       'role',
-      'trajectory',
-      'background',
       'years'
     ],
     thinkingSteps: [
@@ -460,6 +458,7 @@ ${workLines}
       'cv',
       'linkedin',
       'telegram',
+      'available',
       'availability'
     ],
     thinkingSteps: [
@@ -485,10 +484,18 @@ The fastest way to reach him is email or LinkedIn.`,
   }
 ]
 
-/** Fallback synthesis used when no topic keyword matches. */
+/** Fallback synthesis used for overview/summary inquiries or unmatched queries. */
 export const DEFAULT_TOPIC: KnowledgeTopic = {
   id: 'summary',
-  keywords: [],
+  keywords: [
+    'summarize',
+    'summary',
+    'overview',
+    'core strengths',
+    'who is harshhaa',
+    'about harshhaa',
+    'profile'
+  ],
   thinkingSteps: [
     'Aggregating complete profile data across Platform, AI Infrastructure, and Cloud',
     `Correlating ${PROJECT_COUNT} open-source projects, community publications, and production roles`,

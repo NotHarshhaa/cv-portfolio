@@ -94,27 +94,27 @@ export function CorePillars() {
             />
             <div className="space-y-4">
               {/* Header */}
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex size-10 items-center justify-center border border-border bg-muted/40 text-primary transition-colors group-hover:border-primary/40 group-hover:bg-primary/10">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex size-10 shrink-0 items-center justify-center border border-border bg-muted/40 text-primary transition-colors group-hover:border-primary/40 group-hover:bg-primary/10">
                     <IconComponent className="size-5" />
                   </div>
-                  <div>
-                    <h3 className="font-heading text-lg font-semibold tracking-tight text-foreground">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-xs text-muted-foreground">
-                      {pillar.subtitle}
-                    </p>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <span className="font-mono text-[10px] text-muted-foreground/50 tabular-nums">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <Badge variant="outline" className="font-mono text-[10px] tracking-wider uppercase">
+                      {pillar.badge}
+                    </Badge>
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  <span className="font-mono text-[10px] text-muted-foreground/50 tabular-nums">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <Badge variant="outline" className="font-mono text-[10px] tracking-wider uppercase">
-                    {pillar.badge}
-                  </Badge>
+                <div>
+                  <h3 className="font-heading text-lg font-semibold tracking-tight text-foreground">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {pillar.subtitle}
+                  </p>
                 </div>
               </div>
 

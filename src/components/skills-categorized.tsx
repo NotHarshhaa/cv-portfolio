@@ -188,7 +188,7 @@ export function SkillsCategorized({ skills }: SkillsCategorizedProps) {
   }
 
   return (
-    <ul className="-mx-4 border-t border-border sm:-mx-6">
+    <ul className="-mx-4 border-t border-border sm:-mx-6 2xl:-mx-8">
       {entries.map(([category, categorySkills], index) => {
         const isOther = category === 'Other Skills'
         const isOpen = isOther || expandedCategories.has(category)
@@ -201,7 +201,7 @@ export function SkillsCategorized({ skills }: SkillsCategorizedProps) {
             className={cn(!isLast && 'border-b border-border')}
           >
             {isOther ? (
-              <div className="flex w-full items-center gap-3 px-4 py-4 sm:px-6">
+              <div className="flex w-full items-center gap-3 px-4 py-4 sm:px-6 2xl:px-8">
                 <span className="font-mono text-[10px] tracking-wider text-muted-foreground/50 tabular-nums">
                   {String(index + 1).padStart(2, '0')}
                 </span>
@@ -213,7 +213,7 @@ export function SkillsCategorized({ skills }: SkillsCategorizedProps) {
             ) : (
               <button
                 type="button"
-                className="group flex w-full items-center gap-3 px-4 py-4 text-left transition-colors hover:bg-muted/40 sm:px-6"
+                className="group flex w-full items-center gap-3 px-4 py-4 text-left transition-colors hover:bg-muted/40 sm:px-6 2xl:px-8"
                 onClick={() => toggleCategory(category)}
                 aria-expanded={isOpen}
                 aria-controls={sectionId}

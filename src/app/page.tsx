@@ -74,7 +74,7 @@ export default function Page() {
       <NavigationMenu />
       <main
         id="main-content"
-        className="site-shell relative scroll-my-12 pt-24 pb-8 print:p-12 sm:pt-28"
+        className="site-shell relative scroll-my-12 pt-24 pb-8 xl:pb-12 print:p-12 sm:pt-28"
       >
         <div className="flex w-full flex-col gap-4 print:gap-6">
           <Frame>
@@ -131,7 +131,7 @@ export default function Page() {
                       {data.location}
                     </a>
 
-                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <div className="flex flex-wrap items-center gap-2 pt-1 print:hidden">
                       <Button asChild>
                         <a
                           href={`mailto:${data.contact.email.at}`}
@@ -143,6 +143,12 @@ export default function Page() {
                       </Button>
                       <DownloadResumeButton />
                       <MemoizedButtonLink data={data} />
+                    </div>
+                    <div className="hidden flex-wrap gap-x-4 gap-y-1 pt-1 font-mono text-xs text-muted-foreground print:flex">
+                      <span>{data.contact.email.at}</span>
+                      <span>{data.contact.tel.phoneNumber}</span>
+                      <span>{data.personalWebsiteUrl.url}</span>
+                      <span>github.com/NotHarshhaa</span>
                     </div>
                   </Reveal>
                 </div>
@@ -221,7 +227,7 @@ export default function Page() {
                 Platform • AI Infra • MCP • DevOps
               </span>
             </FrameHeader>
-            <FrameBody className="p-0 sm:p-0">
+            <FrameBody className="p-0 sm:p-0 2xl:p-0">
               <CorePillars />
             </FrameBody>
           </Frame>
@@ -234,7 +240,7 @@ export default function Page() {
                 Production & Open Source
               </span>
             </FrameHeader>
-            <FrameBody className="p-0 sm:p-0">
+            <FrameBody className="p-0 sm:p-0 2xl:p-0">
               <FeaturedProducts />
             </FrameBody>
           </Frame>
@@ -276,7 +282,7 @@ export default function Page() {
                 Verified Industry Credentials
               </span>
             </FrameHeader>
-            <FrameBody className="p-0 sm:p-0">
+            <FrameBody className="p-0 sm:p-0 2xl:p-0">
               <CertificationsSection certifications={data.certifications} />
             </FrameBody>
           </Frame>

@@ -29,22 +29,24 @@ export function Reveal({
 }: RevealProps) {
   const reduceMotion = useReducedMotion()
 
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>
-  }
-
   return (
     <motion.div
       data-reveal
       className={className}
-      initial={{ opacity: 0, y, filter: 'blur(6px)' }}
-      {...(immediate
+      initial={reduceMotion ? false : { opacity: 0, y, filter: 'blur(6px)' }}
+      {...(reduceMotion
+        ? { animate: { opacity: 1, y: 0, filter: 'blur(0px)' } }
+        : immediate
         ? { animate: { opacity: 1, y: 0, filter: 'blur(0px)' } }
         : {
             whileInView: { opacity: 1, y: 0, filter: 'blur(0px)' },
             viewport: { once: true, margin: '-64px' }
           })}
-      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={
+        reduceMotion
+          ? { duration: 0 }
+          : { duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }
+      }
     >
       {children}
     </motion.div>

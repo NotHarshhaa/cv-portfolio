@@ -14,15 +14,17 @@ interface TerminalDrawerProps {
 }
 
 interface CommandHistoryItem {
+  id: number
   command: string
   output: React.ReactNode
 }
 
 export function TerminalDrawer({ open, onOpenChange }: TerminalDrawerProps) {
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
   const [input, setInput] = useState('')
   const [history, setHistory] = useState<CommandHistoryItem[]>([])
   const [historyIndex, setHistoryIndex] = useState<number>(-1)
+  const nextIdRef = useRef(1)
   const inputRef = useRef<HTMLInputElement>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
 
@@ -134,7 +136,16 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
             {RESUME_DATA.projects.slice(0, 6).map((p, idx) => (
               <div key={p.title} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
                 <span className="font-mono text-primary">[{idx + 1}] {p.title}</span>
-                <span className="text-muted-foreground">{p.link?.href}</span>
+                {p.link?.href && (
+                  <a
+                    href={p.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground underline decoration-border underline-offset-2 transition-colors hover:text-primary"
+                  >
+                    {p.link.href}
+                  </a>
+                )}
               </div>
             ))}
           </div>
@@ -146,20 +157,26 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
           <div className="space-y-1 text-xs">
             <p>Email: <a href={`mailto:${RESUME_DATA.contact.email.at}`} className="text-primary underline">{RESUME_DATA.contact.email.at}</a></p>
             <p>Phone: {RESUME_DATA.contact.tel.phoneNumber}</p>
-            <p>GitHub: <a href="https://github.com/NotHarshhaa" target="_blank" rel="noreferrer" className="text-primary underline">github.com/NotHarshhaa</a></p>
-            <p>LinkedIn: <a href="https://linkedin.com/in/harshhaa-vardhan-reddy" target="_blank" rel="noreferrer" className="text-primary underline">linkedin.com/in/harshhaa-vardhan-reddy</a></p>
+            <p>GitHub: <a href="https://github.com/NotHarshhaa" target="_blank" rel="noopener noreferrer" className="text-primary underline">github.com/NotHarshhaa</a></p>
+            <p>LinkedIn: <a href="https://linkedin.com/in/harshhaa-vardhan-reddy" target="_blank" rel="noopener noreferrer" className="text-primary underline">linkedin.com/in/harshhaa-vardhan-reddy</a></p>
           </div>
         )
         break
 
       case 'theme':
-        if (args[0] === 'dark' || args[0] === 'light') {
+        if (args.length === 0) {
+          const next = resolvedTheme === 'dark' ? 'light' : 'dark'
+          setTheme(next)
+          output = <p className="text-xs text-green-500">Theme toggled to {next}</p>
+        } else if (args[0] === 'dark' || args[0] === 'light' || args[0] === 'system') {
           setTheme(args[0])
           output = <p className="text-xs text-green-500">Theme switched to {args[0]}</p>
         } else {
-          const next = theme === 'dark' ? 'light' : 'dark'
-          setTheme(next)
-          output = <p className="text-xs text-green-500">Theme toggled to {next}</p>
+          output = (
+            <p className="text-xs text-destructive">
+              theme: invalid argument &quot;{args[0]}&quot;. Usage: theme [light|dark|system]
+            </p>
+          )
         }
         break
 
@@ -181,7 +198,8 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
         )
     }
 
-    setHistory((prev) => [...prev, { command: raw, output }])
+    const id = nextIdRef.current++
+    setHistory((prev) => [...prev, { id, command: raw, output }])
     setInput('')
     setHistoryIndex(-1)
   }
@@ -258,8 +276,8 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
               <p>Type <span className="text-primary font-semibold">&quot;help&quot;</span> to inspect infrastructure, projects, pods, and skills.</p>
             </div>
 
-            {history.map((item, idx) => (
-              <div key={idx} className="space-y-1.5">
+            {history.map((item) => (
+              <div key={item.id} className="space-y-1.5">
                 <div className="flex items-center gap-2 text-primary font-semibold">
                   <span>harshhaa@cloud-node:~$</span>
                   <span className="text-foreground font-normal">{item.command}</span>

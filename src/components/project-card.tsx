@@ -9,7 +9,7 @@ interface Props {
   tags: readonly string[]
   link?: string
   isNew?: boolean
-  onDeepDive?: () => void
+  onDeepDive?: (title: string) => void
 }
 
 export const ProjectCard = React.memo(function ProjectCard({
@@ -29,7 +29,8 @@ export const ProjectCard = React.memo(function ProjectCard({
       onClick={
         link
           ? (e) => {
-              if ((e.target as HTMLElement).closest('a')) return
+              if ((e.target as HTMLElement).closest('a, button')) return
+              if (window.getSelection()?.toString()) return
               window.open(link, '_blank', 'noopener,noreferrer')
             }
           : undefined
@@ -86,9 +87,9 @@ export const ProjectCard = React.memo(function ProjectCard({
               type="button"
               onClick={(e) => {
                 e.stopPropagation()
-                onDeepDive()
+                onDeepDive(title)
               }}
-              className="inline-flex shrink-0 items-center gap-1.5 self-start border border-border bg-background px-2.5 py-1.5 font-mono text-[11px] font-medium tracking-wide text-muted-foreground transition-all hover:border-primary/60 hover:bg-primary/5 hover:text-primary active:scale-95 sm:self-auto"
+              className="inline-flex shrink-0 items-center gap-1.5 self-start border border-border bg-background px-2.5 py-1.5 font-mono text-[11px] font-medium tracking-wide text-muted-foreground transition-all hover:border-primary/60 hover:bg-primary/5 hover:text-primary active:scale-95 sm:self-auto print:hidden"
               aria-label={`View architecture details for ${title}`}
             >
               <span>[ Architecture ]</span>

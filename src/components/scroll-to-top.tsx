@@ -12,6 +12,7 @@ export function ScrollToTop() {
       setIsVisible(window.scrollY > 300)
     }
 
+    toggleVisibility()
     window.addEventListener('scroll', toggleVisibility, { passive: true })
     return () => window.removeEventListener('scroll', toggleVisibility)
   }, [])
@@ -21,7 +22,7 @@ export function ScrollToTop() {
   return (
     <Button
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className="fixed right-4 bottom-4 z-50 print:hidden md:right-6 md:bottom-6"
+      className="fixed right-4 bottom-4 z-50 print:hidden md:bottom-6 xl:bottom-11"
       style={{ right: 'calc(1rem + var(--removed-body-scroll-bar-size, 0px))' }}
       variant="outline"
       size="icon"

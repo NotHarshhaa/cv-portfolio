@@ -107,6 +107,7 @@ export function PortfolioAIAgent({ open, onOpenChange }: PortfolioAIAgentProps) 
                 variant="ghost"
                 size="icon"
                 onClick={exportTranscript}
+                disabled={isBusy}
                 title="Export transcript as Markdown"
                 aria-label="Export transcript as Markdown"
                 className="size-8 text-muted-foreground hover:text-foreground"

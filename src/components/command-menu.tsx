@@ -94,34 +94,61 @@ export function CommandMenu({ links }: Props) {
 	const [open, setOpen] = React.useState(false)
 	const [recentPages, setRecentPages] = React.useState<Link[]>([])
 	const [copiedUrl, setCopiedUrl] = React.useState<string | null>(null)
-	const { theme, setTheme } = useTheme()
+	const copyTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
+	const { resolvedTheme, setTheme } = useTheme()
 
 	React.useEffect(() => {
 		const down = (e: KeyboardEvent) => {
-			if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
+			if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) {
 				e.preventDefault()
-				setOpen((open) => !open)
+				setOpen((prev) => {
+					const next = !prev
+					if (next) window.dispatchEvent(new CustomEvent('close-overlays'))
+					return next
+				})
 			}
 		}
-		const handleOpen = () => setOpen(true)
+		const handleOpen = () => {
+			window.dispatchEvent(new CustomEvent('close-overlays'))
+			setOpen(true)
+		}
+		const handleClose = () => setOpen(false)
 		document.addEventListener('keydown', down)
 		window.addEventListener('open-command-menu', handleOpen)
+		window.addEventListener('close-command-menu', handleClose)
 		return () => {
 			document.removeEventListener('keydown', down)
 			window.removeEventListener('open-command-menu', handleOpen)
+			window.removeEventListener('close-command-menu', handleClose)
+			if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
 		}
 	}, [])
 
 	React.useEffect(() => {
-		const stored = localStorage.getItem(RECENT_STORAGE_KEY)
-		if (stored) {
-			try {
-				setRecentPages(JSON.parse(stored))
-			} catch {
-				// Invalid JSON, ignore
+		try {
+			const stored = localStorage.getItem(RECENT_STORAGE_KEY)
+			if (stored) {
+				const parsed = JSON.parse(stored)
+				if (Array.isArray(parsed)) {
+					setRecentPages(
+						parsed.filter(
+							(item): item is Link =>
+								Boolean(item) &&
+								typeof item.url === 'string' &&
+								typeof item.title === 'string'
+						)
+					)
+				}
 			}
+		} catch {
+			// Invalid JSON or storage disabled
 		}
 	}, [])
+
+	const openCommandMenu = () => {
+		window.dispatchEvent(new CustomEvent('close-overlays'))
+		setOpen(true)
+	}
 
 	const handleLinkSelect = (link: Link) => {
 		setOpen(false)
@@ -133,7 +160,11 @@ export function CommandMenu({ links }: Props) {
 
 		const updated = [link, ...recentPages.filter((l) => l.url !== link.url)].slice(0, 5)
 		setRecentPages(updated)
-		localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(updated))
+		try {
+			localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(updated))
+		} catch {
+			// Ignore storage quota/privacy errors
+		}
 	}
 
 	const handleSectionSelect = (sectionId: string) => {
@@ -144,14 +175,19 @@ export function CommandMenu({ links }: Props) {
 		}
 	}
 
-	const handleCopyLink = (e: React.MouseEvent, url: string) => {
+	const handleCopyLink = async (e: React.MouseEvent, url: string) => {
 		e.stopPropagation()
 		const textToCopy = url.replace('mailto:', '').replace('tel:', '')
-		void navigator.clipboard.writeText(textToCopy)
-		setCopiedUrl(url)
-		setTimeout(() => {
-			setCopiedUrl(null)
-		}, 2000)
+		try {
+			await navigator.clipboard.writeText(textToCopy)
+			setCopiedUrl(url)
+			if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+			copyTimerRef.current = setTimeout(() => {
+				setCopiedUrl(null)
+			}, 2000)
+		} catch {
+			// Clipboard API unavailable or denied
+		}
 	}
 
 	const handleScrollToTop = () => {
@@ -171,7 +207,7 @@ export function CommandMenu({ links }: Props) {
 			{/* Desktop bottom trigger bar */}
 			<button
 				type='button'
-				onClick={() => setOpen(true)}
+				onClick={openCommandMenu}
 				className='fixed bottom-0 left-0 right-0 z-40 hidden border-t border-border bg-background/90 backdrop-blur-sm py-1.5 px-4 text-center font-mono text-[11px] text-muted-foreground hover:text-foreground hover:bg-muted/30 transition-colors print:hidden right-scroll-bar-position xl:flex items-center justify-center gap-2 cursor-pointer group'
 				style={{ right: 'var(--removed-body-scroll-bar-size, 0px)' }}
 				aria-label='Open command palette'
@@ -192,7 +228,7 @@ export function CommandMenu({ links }: Props) {
 			{/* Mobile floating trigger button */}
 			<button
 				type='button'
-				onClick={() => setOpen(true)}
+				onClick={openCommandMenu}
 				className='fixed right-4 bottom-18 z-50 flex items-center gap-1.5 border border-border bg-background/95 px-2.5 py-1.5 font-mono text-xs shadow-xl backdrop-blur-md hover:border-primary active:bg-muted transition-all print:hidden xl:hidden cursor-pointer group'
 				style={{ right: 'calc(1rem + var(--removed-body-scroll-bar-size, 0px))' }}
 				aria-label='Open command palette'
@@ -261,11 +297,11 @@ export function CommandMenu({ links }: Props) {
 
 						<CommandItem
 							onSelect={() => {
-								setTheme(theme === 'dark' ? 'light' : 'dark')
+								setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
 								setOpen(false)
 							}}
 						>
-							{theme === 'dark' ? (
+							{resolvedTheme === 'dark' ? (
 								<>
 									<SunIcon className='text-amber-500' />
 									<span className='flex-1'>Switch to Light Theme</span>
@@ -281,7 +317,7 @@ export function CommandMenu({ links }: Props) {
 						<CommandItem
 							onSelect={() => {
 								setOpen(false)
-								window.print()
+								setTimeout(() => window.print(), 150)
 							}}
 						>
 							<PrinterIcon />
@@ -321,8 +357,9 @@ export function CommandMenu({ links }: Props) {
 							<CommandSeparator />
 							<CommandGroup heading='Recently Visited'>
 								{recentPages.map((link) => (
-									<CommandItem 
-										key={link.url} 
+									<CommandItem
+										key={link.url}
+										value={`recent-${link.title}-${link.url}`}
 										onSelect={() => handleLinkSelect(link)}
 									>
 										{getLinkIcon(link.url, link.title)}

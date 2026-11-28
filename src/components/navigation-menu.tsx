@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { DropdownMenu } from 'radix-ui'
@@ -100,6 +100,7 @@ export function NavigationMenu() {
   const [isAgentOpen, setIsAgentOpen] = useState(false)
   const [isXl, setIsXl] = useState(false)
   const [is2xl, setIs2xl] = useState(false)
+  const pendingScrollIdRef = useRef<string | null>(null)
 
   useEffect(() => {
     const mqXl = window.matchMedia('(min-width: 1280px)')
@@ -131,46 +132,111 @@ export function NavigationMenu() {
       (target as HTMLElement)?.isContentEditable
 
     const handleKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'j') {
+        e.preventDefault()
+        setIsAgentOpen((prev) => {
+          const next = !prev
+          if (next) {
+            setIsTerminalOpen(false)
+            window.dispatchEvent(new CustomEvent('close-command-menu'))
+          }
+          return next
+        })
+        return
+      }
+
       if (isTypingTarget(e.target)) return
       if (e.key === '`' && !isDialogOpen()) {
         e.preventDefault()
-        setIsTerminalOpen((prev) => !prev)
-      }
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'j') {
-        e.preventDefault()
-        setIsAgentOpen((prev) => !prev)
+        setIsTerminalOpen((prev) => {
+          const next = !prev
+          if (next) {
+            setIsAgentOpen(false)
+            window.dispatchEvent(new CustomEvent('close-command-menu'))
+          }
+          return next
+        })
       }
     }
-    const handleOpenTerminal = () => setIsTerminalOpen(true)
-    const handleOpenAgent = () => setIsAgentOpen(true)
+    const handleOpenTerminal = () => {
+      setIsAgentOpen(false)
+      window.dispatchEvent(new CustomEvent('close-command-menu'))
+      setIsTerminalOpen(true)
+    }
+    const handleOpenAgent = () => {
+      setIsTerminalOpen(false)
+      window.dispatchEvent(new CustomEvent('close-command-menu'))
+      setIsAgentOpen(true)
+    }
+    const handleCloseOverlays = () => {
+      setIsTerminalOpen(false)
+      setIsAgentOpen(false)
+    }
 
     window.addEventListener('keydown', handleKey)
     window.addEventListener('open-terminal', handleOpenTerminal)
     window.addEventListener('open-ai-agent', handleOpenAgent)
+    window.addEventListener('open-command-menu', handleCloseOverlays)
+    window.addEventListener('close-overlays', handleCloseOverlays)
     return () => {
       window.removeEventListener('keydown', handleKey)
       window.removeEventListener('open-terminal', handleOpenTerminal)
       window.removeEventListener('open-ai-agent', handleOpenAgent)
+      window.removeEventListener('open-command-menu', handleCloseOverlays)
+      window.removeEventListener('close-overlays', handleCloseOverlays)
     }
   }, [])
 
   useEffect(() => {
-    if (isOpen) document.body.style.overflow = 'hidden'
-    else document.body.style.overflow = ''
+    if (isOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+      const targetId = pendingScrollIdRef.current
+      if (targetId) {
+        pendingScrollIdRef.current = null
+        requestAnimationFrame(() => {
+          document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' })
+        })
+      }
+    }
     return () => {
       document.body.style.overflow = ''
     }
   }, [isOpen])
 
   useEffect(() => {
+    const visibleRatios = new Map<string, number>()
+
+    const pickActiveSection = () => {
+      if (window.scrollY < 100) {
+        setActiveSection('')
+        return
+      }
+      let bestId = ''
+      let bestRatio = -1
+      for (const { id } of allSections) {
+        const ratio = visibleRatios.get(id)
+        if (ratio !== undefined && ratio > bestRatio) {
+          bestRatio = ratio
+          bestId = id
+        }
+      }
+      if (bestId) setActiveSection(bestId)
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible?.target.id) setActiveSection(visible.target.id)
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visibleRatios.set(entry.target.id, entry.intersectionRatio)
+          } else {
+            visibleRatios.delete(entry.target.id)
+          }
+        })
+        pickActiveSection()
       },
-      { rootMargin: '-30% 0px -50% 0px', threshold: [0, 0.25, 0.5, 1] }
+      { rootMargin: '-25% 0px -45% 0px', threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] }
     )
 
     allSections.forEach(({ id }) => {
@@ -178,20 +244,24 @@ export function NavigationMenu() {
       if (el) observer.observe(el)
     })
 
-    return () => observer.disconnect()
+    window.addEventListener('scroll', pickActiveSection, { passive: true })
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', pickActiveSection)
+    }
   }, [])
 
   const scrollTo = (id: string) => {
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur()
     }
-    setTimeout(() => {
-      if (document.activeElement instanceof HTMLElement) {
-        document.activeElement.blur()
-      }
-    }, 50)
+    if (isOpen) {
+      pendingScrollIdRef.current = id
+      setIsOpen(false)
+      return
+    }
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-    setIsOpen(false)
   }
 
   return (
@@ -351,7 +421,11 @@ export function NavigationMenu() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => setIsAgentOpen(true)}
+              onClick={() => {
+                setIsTerminalOpen(false)
+                window.dispatchEvent(new CustomEvent('close-command-menu'))
+                setIsAgentOpen(true)
+              }}
               className="h-9 gap-1.5 px-2 font-mono text-xs tracking-wider sm:px-2.5"
               aria-label="Ask Harshhaa's AI Agent"
               title="Ask Harshhaa's AI Agent (⌘J)"
@@ -362,7 +436,11 @@ export function NavigationMenu() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => setIsTerminalOpen(true)}
+              onClick={() => {
+                setIsAgentOpen(false)
+                window.dispatchEvent(new CustomEvent('close-command-menu'))
+                setIsTerminalOpen(true)
+              }}
               className="h-9 gap-1.5 px-2 font-mono text-xs tracking-wider sm:px-2.5"
               aria-label="Open CLI Terminal"
               title="Open CLI Terminal (`)"
@@ -478,7 +556,7 @@ export function NavigationMenu() {
                 className="flex items-center justify-center gap-1.5 bg-background px-2 py-2.5 text-xs font-mono text-foreground transition-colors hover:bg-muted/40 active:bg-muted/60"
               >
                 <TerminalIcon className="size-3.5 text-primary" />
-                <span>CLI (` )</span>
+                <span>CLI (`)</span>
               </button>
             </div>
 

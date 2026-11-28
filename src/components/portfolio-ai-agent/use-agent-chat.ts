@@ -53,6 +53,7 @@ export function useAgentChat() {
   const counterRef = useRef(0)
   const phaseRef = useRef<ChatPhase>('idle')
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([])
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const clearTimers = useCallback(() => {
     timersRef.current.forEach(clearTimeout)
@@ -69,6 +70,7 @@ export function useAgentChat() {
     return () => {
       timers.forEach(clearTimeout)
       timers.length = 0
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
     }
   }, [])
 
@@ -201,16 +203,26 @@ export function useAgentChat() {
 
   const reset = useCallback(() => {
     clearTimers()
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
     counterRef.current = 0
+    setCopiedId(null)
     setPending(null)
     setPhaseSafe('idle')
     setMessages([createWelcomeMessage('welcome-reset')])
   }, [clearTimers, setPhaseSafe])
 
-  const copyMessage = useCallback((id: string, text: string) => {
-    void navigator.clipboard.writeText(text)
-    setCopiedId(id)
-    setTimeout(() => setCopiedId((current) => (current === id ? null : current)), 2000)
+  const copyMessage = useCallback(async (id: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopiedId(id)
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+      copyTimerRef.current = setTimeout(
+        () => setCopiedId((current) => (current === id ? null : current)),
+        2000
+      )
+    } catch {
+      // Clipboard API unavailable or permission denied
+    }
   }, [])
 
   /** Downloads the whole conversation as a Markdown file. */
@@ -232,7 +244,7 @@ export function useAgentChat() {
     anchor.href = url
     anchor.download = 'portfolio-agent-transcript.md'
     anchor.click()
-    URL.revokeObjectURL(url)
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
   }, [messages])
 
   return {

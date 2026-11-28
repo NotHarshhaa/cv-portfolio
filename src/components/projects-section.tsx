@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useCallback } from 'react'
 import { ProjectCard } from '@/components/project-card'
 import { ProjectFilter } from '@/components/project-filter'
 import { ProjectDeepDive } from '@/components/project-deep-dive'
@@ -44,10 +44,15 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     })
   }, [safeProjects, searchQuery, selectedTag])
 
-  const handleDeepDive = (project: Project) => {
-    setSelectedProject(project)
-    setIsDeepDiveOpen(true)
-  }
+  const handleDeepDive = useCallback(
+    (title: string) => {
+      const project = safeProjects.find((p) => p.title === title)
+      if (!project) return
+      setSelectedProject(project)
+      setIsDeepDiveOpen(true)
+    },
+    [safeProjects]
+  )
 
   return (
     <div className="space-y-6">
@@ -69,14 +74,28 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             tags={project.techStack}
             link={project.link?.href}
             isNew={project.isNew}
-            onDeepDive={() => handleDeepDive(project)}
+            onDeepDive={handleDeepDive}
           />
         ))}
       </ul>
       {filteredProjects.length === 0 && (
-        <p className="py-8 text-center text-sm text-muted-foreground">
-          No projects found matching your search criteria.
-        </p>
+        <div className="py-8 text-center space-y-3">
+          <p className="text-sm text-muted-foreground">
+            No projects found matching your search criteria.
+          </p>
+          {(searchQuery || selectedTag) && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('')
+                setSelectedTag(null)
+              }}
+              className="border border-border bg-background px-3 py-1.5 font-mono text-xs text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+            >
+              Reset filters
+            </button>
+          )}
+        </div>
       )}
 
       <ProjectDeepDive

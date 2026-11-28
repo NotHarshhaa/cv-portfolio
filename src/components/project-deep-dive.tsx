@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -20,14 +20,30 @@ export function ProjectDeepDive({
   onOpenChange
 }: ProjectDeepDiveProps) {
   const [copied, setCopied] = useState(false)
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    setCopied(false)
+  }, [project?.title, open])
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    }
+  }, [])
 
   if (!project) return null
 
-  const handleCopy = () => {
+  const handleCopy = async () => {
     if (project.link?.href) {
-      void navigator.clipboard.writeText(project.link.href)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      try {
+        await navigator.clipboard.writeText(project.link.href)
+        setCopied(true)
+        if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+        copyTimerRef.current = setTimeout(() => setCopied(false), 2000)
+      } catch {
+        // Clipboard API unavailable or permission denied
+      }
     }
   }
 
@@ -36,7 +52,8 @@ export function ProjectDeepDive({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs duration-150 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
         <DialogPrimitive.Content
-          className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xl 2xl:max-w-2xl min-[1792px]:max-w-3xl flex-col border-l border-border bg-background/95 p-6 shadow-2xl backdrop-blur-md duration-200 outline-none sm:p-8 2xl:p-10 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right"
+          className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xl 2xl:max-w-2xl min-[1792px]:max-w-3xl flex-col border-l border-border bg-background/95 p-6 shadow-2xl backdrop-blur-md duration-200 outline-none sm:p-8 2xl:p-10 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right right-scroll-bar-position"
+          style={{ right: 'var(--removed-body-scroll-bar-size, 0px)' }}
           aria-describedby="project-deep-dive-desc"
         >
           <Corners />

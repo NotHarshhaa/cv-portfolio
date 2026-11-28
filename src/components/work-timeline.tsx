@@ -35,7 +35,8 @@ export function WorkTimeline({ work }: WorkTimelineProps) {
             onClick={
               workItem.link
                 ? (e) => {
-                    if ((e.target as HTMLElement).closest('a')) return
+                    if ((e.target as HTMLElement).closest('a, button')) return
+                    if (window.getSelection()?.toString()) return
                     window.open(workItem.link, '_blank', 'noopener,noreferrer')
                   }
                 : undefined
@@ -45,13 +46,13 @@ export function WorkTimeline({ work }: WorkTimelineProps) {
             {!isLast && (
               <span
                 aria-hidden
-                className="absolute top-[47px] bottom-0 left-[15px] hidden w-px bg-border sm:block"
+                className="absolute top-[47px] bottom-0 left-[15px] hidden w-px bg-border sm:block 2xl:top-[55px]"
               />
             )}
             <span
               aria-hidden
               className={cn(
-                'absolute top-[43px] left-[11px] hidden size-2.5 border-2 border-primary sm:block',
+                'absolute top-[43px] left-[11px] hidden size-2.5 border-2 border-primary sm:block 2xl:top-[51px]',
                 index === 0 ? 'bg-primary' : 'bg-background'
               )}
             />

@@ -155,11 +155,11 @@ export function FeaturedProducts() {
               {/* Right Column: Key Metrics & Highlights */}
               <div className="flex flex-col justify-between gap-4 xl:col-span-6 2xl:col-span-6">
                 {/* Metrics */}
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 gap-2 xs:grid-cols-3">
                   {product.metrics.map((metric) => (
                     <div
                       key={metric.label}
-                      className="border border-border bg-card p-3 text-center transition-colors hover:border-primary/40 2xl:p-4"
+                      className="min-w-0 border border-border bg-card p-3 text-center transition-colors hover:border-primary/40 2xl:p-4"
                     >
                       <p className="font-mono text-base font-semibold tabular-nums text-primary sm:text-lg 2xl:text-xl">
                         {metric.value}
