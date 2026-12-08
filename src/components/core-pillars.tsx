@@ -100,10 +100,10 @@ export function CorePillars() {
                     <IconComponent className="size-5" />
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="font-mono text-[10px] text-muted-foreground/50 tabular-nums">
+                    <span className="font-mono text-3xs text-muted-foreground/50 tabular-nums">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    <Badge variant="outline" className="font-mono text-[10px] tracking-wider uppercase">
+                    <Badge variant="outline" className="font-mono text-3xs tracking-wider uppercase">
                       {pillar.badge}
                     </Badge>
                   </div>
@@ -123,7 +123,7 @@ export function CorePillars() {
                 <span className="font-mono text-xs font-semibold text-primary">
                   {pillar.metric.value}
                 </span>
-                <span className="font-mono text-[11px] text-muted-foreground uppercase">
+                <span className="font-mono text-2xs text-muted-foreground uppercase">
                   {pillar.metric.label}
                 </span>
               </div>
@@ -147,7 +147,7 @@ export function CorePillars() {
               {pillar.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="border border-border/70 bg-muted/40 px-2 py-0.5 font-mono text-[10px] text-muted-foreground"
+                  className="border border-border/70 bg-muted/40 px-2 py-0.5 font-mono text-3xs text-muted-foreground"
                 >
                   {tag}
                 </span>

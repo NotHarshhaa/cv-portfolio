@@ -51,7 +51,7 @@ export function ChatInput({
           <span className="hidden sm:inline">Inquire</span>
         </Button>
       </form>
-      <div className="mt-2 flex items-center justify-between font-mono text-[10px] text-muted-foreground">
+      <div className="mt-2 flex items-center justify-between font-mono text-3xs text-muted-foreground">
         <span>Press Enter to inquire</span>
         <span>
           Context: {PROJECT_COUNT} Projects • IDP &amp; AI Infrastructure

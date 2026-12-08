@@ -84,7 +84,7 @@ function CommandInput({
         )}
         {...props}
       />
-      <kbd className="hidden sm:inline-flex items-center gap-1 border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground uppercase select-none">
+      <kbd className="hidden sm:inline-flex items-center gap-1 border border-border bg-background px-1.5 py-0.5 font-mono text-3xs text-muted-foreground uppercase select-none">
         ESC
       </kbd>
     </div>
@@ -128,7 +128,7 @@ function CommandGroup({
     <CommandPrimitive.Group
       data-slot="command-group"
       className={cn(
-        "overflow-hidden p-1 text-foreground **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:font-mono **:[[cmdk-group-heading]]:text-[10px] **:[[cmdk-group-heading]]:font-semibold **:[[cmdk-group-heading]]:tracking-[0.14em] **:[[cmdk-group-heading]]:text-muted-foreground **:[[cmdk-group-heading]]:uppercase **:[[cmdk-group-heading]]:border-b **:[[cmdk-group-heading]]:border-border/30 **:[[cmdk-group-heading]]:bg-muted/15 **:[[cmdk-group-heading]]:mb-1",
+        "overflow-hidden p-1 text-foreground **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:font-mono **:[[cmdk-group-heading]]:text-3xs **:[[cmdk-group-heading]]:font-semibold **:[[cmdk-group-heading]]:tracking-[0.14em] **:[[cmdk-group-heading]]:text-muted-foreground **:[[cmdk-group-heading]]:uppercase **:[[cmdk-group-heading]]:border-b **:[[cmdk-group-heading]]:border-border/30 **:[[cmdk-group-heading]]:bg-muted/15 **:[[cmdk-group-heading]]:mb-1",
         className
       )}
       {...props}
@@ -176,7 +176,7 @@ function CommandShortcut({
     <span
       data-slot="command-shortcut"
       className={cn(
-        "ml-auto border border-border/80 bg-background/80 px-1.5 py-0.5 font-mono text-[10px] tracking-wider text-muted-foreground uppercase group-aria-selected/command-item:border-primary/50 group-aria-selected/command-item:text-primary group-data-[selected=true]/command-item:border-primary/50 group-data-[selected=true]/command-item:text-primary",
+        "ml-auto border border-border/80 bg-background/80 px-1.5 py-0.5 font-mono text-3xs tracking-wider text-muted-foreground uppercase group-aria-selected/command-item:border-primary/50 group-aria-selected/command-item:text-primary group-data-[selected=true]/command-item:border-primary/50 group-data-[selected=true]/command-item:text-primary",
         className
       )}
       {...props}

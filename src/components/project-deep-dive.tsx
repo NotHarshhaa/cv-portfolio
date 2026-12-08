@@ -63,7 +63,7 @@ export function ProjectDeepDive({
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
                 {project.category && (
-                  <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
+                  <span className="font-mono text-3xs tracking-widest text-muted-foreground uppercase">
                     {project.category}
                   </span>
                 )}
@@ -129,7 +129,7 @@ export function ProjectDeepDive({
                       <p className="font-mono text-lg font-semibold tabular-nums text-foreground sm:text-xl">
                         {metric.value}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-muted-foreground uppercase">
+                      <p className="mt-0.5 text-2xs text-muted-foreground uppercase">
                         {metric.label}
                       </p>
                     </div>

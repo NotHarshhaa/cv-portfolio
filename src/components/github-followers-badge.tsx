@@ -49,7 +49,7 @@ export function GithubFollowersBadge({ className }: { className?: string }) {
       ) : (
         <span className="inline-flex items-baseline gap-1 text-xs">
           <AnimatedNumber value={followers} className="font-mono font-medium" />
-          <span className="text-[11px] text-muted-foreground transition-colors group-hover:text-foreground">
+          <span className="text-2xs text-muted-foreground transition-colors group-hover:text-foreground">
             followers
           </span>
         </span>

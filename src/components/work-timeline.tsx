@@ -87,7 +87,7 @@ export function WorkTimeline({ work }: WorkTimelineProps) {
                         <h4 className="text-base font-medium">{job.title}</h4>
                         <div className="flex shrink-0 items-center gap-2">
                           {isCurrent && (
-                            <span className="inline-flex items-center gap-1.5 border border-primary/40 bg-primary/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-primary">
+                            <span className="inline-flex items-center gap-1.5 border border-primary/40 bg-primary/10 px-2 py-0.5 font-mono text-3xs uppercase tracking-[0.12em] text-primary">
                               <span className="relative flex size-1.5">
                                 <span
                                   aria-hidden

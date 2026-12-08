@@ -208,13 +208,13 @@ export function CommandMenu({ links }: Props) {
 			<button
 				type='button'
 				onClick={openCommandMenu}
-				className='fixed bottom-0 left-0 right-0 z-40 hidden border-t border-border bg-background/90 backdrop-blur-sm py-1.5 px-4 text-center font-mono text-[11px] text-muted-foreground hover:text-foreground hover:bg-muted/30 transition-colors print:hidden right-scroll-bar-position xl:flex items-center justify-center gap-2 cursor-pointer group'
+				className='fixed bottom-0 left-0 right-0 z-40 hidden border-t border-border bg-background/90 backdrop-blur-sm py-1.5 px-4 text-center font-mono text-2xs text-muted-foreground hover:text-foreground hover:bg-muted/30 transition-colors print:hidden right-scroll-bar-position xl:flex items-center justify-center gap-2 cursor-pointer group'
 				style={{ right: 'var(--removed-body-scroll-bar-size, 0px)' }}
 				aria-label='Open command palette'
 			>
 				<span className='size-1.5 bg-primary/80 group-hover:bg-primary transition-colors' />
 				<span>Press</span>
-				<kbd className='pointer-events-none inline-flex h-5 select-none items-center gap-1 border border-border bg-muted/60 px-1.5 font-mono text-[10px] font-medium text-foreground group-hover:border-primary/50 transition-colors'>
+				<kbd className='pointer-events-none inline-flex h-5 select-none items-center gap-1 border border-border bg-muted/60 px-1.5 font-mono text-3xs font-medium text-foreground group-hover:border-primary/50 transition-colors'>
 					<span>Ctrl</span>
 					<span className='text-muted-foreground/60'>/</span>
 					<span>⌘</span>
@@ -222,7 +222,7 @@ export function CommandMenu({ links }: Props) {
 				</kbd>
 				<span>to open Command Palette</span>
 				<span className='text-muted-foreground/40 hidden 2xl:inline'>{'//'}</span>
-				<span className='text-[10px] text-muted-foreground/70 hidden 2xl:inline'>Navigate sections, launch tools, search links</span>
+				<span className='text-3xs text-muted-foreground/70 hidden 2xl:inline'>Navigate sections, launch tools, search links</span>
 			</button>
 
 			{/* Mobile floating trigger button */}
@@ -235,24 +235,24 @@ export function CommandMenu({ links }: Props) {
 			>
 				<Corners className='size-1' />
 				<CommandIcon className='size-3.5 text-primary group-hover:scale-110 transition-transform' />
-				<span className='font-semibold text-[11px] tracking-wide text-foreground'>CMD</span>
-				<kbd className='border border-border/80 bg-muted/60 px-1 py-0.5 text-[9px] text-muted-foreground'>⌘K</kbd>
+				<span className='font-semibold text-2xs tracking-wide text-foreground'>CMD</span>
+				<kbd className='border border-border/80 bg-muted/60 px-1 py-0.5 text-4xs text-muted-foreground'>⌘K</kbd>
 			</button>
 
 			{/* Upgraded Command Dialog */}
 			<CommandDialog open={open} onOpenChange={setOpen}>
 				{/* Terminal Header Bar */}
-				<div className='flex items-center justify-between border-b border-border bg-muted/40 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground select-none'>
+				<div className='flex items-center justify-between border-b border-border bg-muted/40 px-3.5 py-2 font-mono text-3xs uppercase tracking-[0.14em] text-muted-foreground select-none'>
 					<div className='flex items-center gap-2'>
 						<span className='relative flex size-2'>
-							<span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75' />
-							<span className='relative inline-flex size-2 rounded-full bg-emerald-500' />
+							<span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75' />
+							<span className='relative inline-flex size-2 rounded-full bg-success' />
 						</span>
 						<span className='text-foreground font-semibold'>HARSHHAA</span>
 						<span className='text-muted-foreground/60'>{'//'}</span>
 						<span>COMMAND PALETTE</span>
 					</div>
-					<div className='flex items-center gap-2 text-[10px] text-muted-foreground'>
+					<div className='flex items-center gap-2 text-3xs text-muted-foreground'>
 						<span className='hidden sm:inline border border-border/80 bg-background/60 px-1.5 py-0.5'>SYS.READY</span>
 						<span className='border border-border/80 bg-background/60 px-1.5 py-0.5'>ESC TO CLOSE</span>
 					</div>
@@ -267,7 +267,7 @@ export function CommandMenu({ links }: Props) {
 								!
 							</div>
 							<p className='text-xs uppercase tracking-wider text-foreground font-semibold'>NO MATCHING COMMANDS FOUND</p>
-							<p className='mt-1 text-[11px] text-muted-foreground'>Try searching for a section name, action, or social link.</p>
+							<p className='mt-1 text-2xs text-muted-foreground'>Try searching for a section name, action, or social link.</p>
 						</div>
 					</CommandEmpty>
 
@@ -303,7 +303,7 @@ export function CommandMenu({ links }: Props) {
 						>
 							{resolvedTheme === 'dark' ? (
 								<>
-									<SunIcon className='text-amber-500' />
+									<SunIcon className='text-warning' />
 									<span className='flex-1'>Switch to Light Theme</span>
 								</>
 							) : (
@@ -344,7 +344,7 @@ export function CommandMenu({ links }: Props) {
 								>
 									<SectionIcon className='text-muted-foreground' />
 									<span className='flex-1'>{section.label}</span>
-									<span className='font-mono text-[10px] text-muted-foreground/60 mr-1'>#{section.id}</span>
+									<span className='font-mono text-3xs text-muted-foreground/60 mr-1'>#{section.id}</span>
 									<CommandShortcut>{section.shortcut}</CommandShortcut>
 								</CommandItem>
 							)
@@ -372,7 +372,7 @@ export function CommandMenu({ links }: Props) {
 											title='Copy address'
 										>
 											{copiedUrl === link.url ? (
-												<CheckIcon className='h-3 w-3 text-emerald-500' />
+												<CheckIcon className='h-3 w-3 text-success' />
 											) : (
 												<CopyIcon className='h-3 w-3' />
 											)}
@@ -410,7 +410,7 @@ export function CommandMenu({ links }: Props) {
 												title='Copy link'
 											>
 												{copiedUrl === link.url ? (
-													<CheckIcon className='h-3 w-3 text-emerald-500' />
+													<CheckIcon className='h-3 w-3 text-success' />
 												) : (
 													<CopyIcon className='h-3 w-3' />
 												)}
@@ -424,25 +424,25 @@ export function CommandMenu({ links }: Props) {
 				</CommandList>
 
 				{/* Bottom Keyboard Hint Footer */}
-				<div className='flex items-center justify-between border-t border-border bg-muted/20 px-3.5 py-2 font-mono text-[10px] text-muted-foreground select-none'>
+				<div className='flex items-center justify-between border-t border-border bg-muted/20 px-3.5 py-2 font-mono text-3xs text-muted-foreground select-none'>
 					<div className='flex items-center gap-3'>
 						<span className='flex items-center gap-1'>
-							<kbd className='border border-border bg-background px-1 py-0.5 text-[9px]'>↑</kbd>
-							<kbd className='border border-border bg-background px-1 py-0.5 text-[9px]'>↓</kbd>
+							<kbd className='border border-border bg-background px-1 py-0.5 text-4xs'>↑</kbd>
+							<kbd className='border border-border bg-background px-1 py-0.5 text-4xs'>↓</kbd>
 							<span className='hidden sm:inline'>NAVIGATE</span>
 						</span>
 						<span className='flex items-center gap-1'>
-							<kbd className='border border-border bg-background px-1.5 py-0.5 text-[9px]'>↵</kbd>
+							<kbd className='border border-border bg-background px-1.5 py-0.5 text-4xs'>↵</kbd>
 							<span>SELECT</span>
 						</span>
 						<span className='hidden sm:flex items-center gap-1'>
-							<kbd className='border border-border bg-background px-1 py-0.5 text-[9px]'>ESC</kbd>
+							<kbd className='border border-border bg-background px-1 py-0.5 text-4xs'>ESC</kbd>
 							<span>CLOSE</span>
 						</span>
 					</div>
 					<div className='flex items-center gap-1.5'>
 						<span className='size-1 bg-primary/70' />
-						<span className='tracking-wider text-[9px] sm:text-[10px]'>SYSTEM v2.6.0</span>
+						<span className='tracking-wider text-4xs sm:text-3xs'>SYSTEM v2.6.0</span>
 					</div>
 				</div>
 			</CommandDialog>

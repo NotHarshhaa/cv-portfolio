@@ -365,7 +365,7 @@ export function NavigationMenu() {
                 >
                   <Corners />
                   <div className="border-b border-border/80 px-2.5 py-1 mb-1">
-                    <span className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                    <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
                       More Sections
                     </span>
                   </div>
@@ -394,7 +394,7 @@ export function NavigationMenu() {
                           >
                             {item.label}
                           </span>
-                          <span className="text-[10px] text-muted-foreground truncate">
+                          <span className="text-3xs text-muted-foreground truncate">
                             {item.subtitle}
                           </span>
                         </div>
@@ -473,10 +473,10 @@ export function NavigationMenu() {
           >
             <Corners />
             <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
-              <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+              <span className="font-mono text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
                 Jump To Section
               </span>
-              <span className="font-mono text-[10px] text-muted-foreground/60">
+              <span className="font-mono text-3xs text-muted-foreground/60">
                 {allSections.length} Sections
               </span>
             </div>
@@ -500,7 +500,7 @@ export function NavigationMenu() {
                     <div className="flex items-center gap-2 min-w-0">
                       <span
                         className={cn(
-                          'font-mono text-[10px] tracking-wider tabular-nums shrink-0',
+                          'font-mono text-3xs tracking-wider tabular-nums shrink-0',
                           active
                             ? 'text-primary font-bold'
                             : 'text-muted-foreground/50'
@@ -562,7 +562,7 @@ export function NavigationMenu() {
 
             {/* Theme Toggle footer */}
             <div className="flex items-center justify-between border-t border-border bg-muted/20 px-4 py-2">
-              <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
+              <span className="font-mono text-2xs text-muted-foreground uppercase tracking-wider">
                 Theme Mode
               </span>
               <ThemeToggle />

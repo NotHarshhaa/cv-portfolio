@@ -202,11 +202,11 @@ export function SkillsCategorized({ skills }: SkillsCategorizedProps) {
           >
             {isOther ? (
               <div className="flex w-full items-center gap-3 px-4 py-4 sm:px-6 2xl:px-8">
-                <span className="font-mono text-[10px] tracking-wider text-muted-foreground/50 tabular-nums">
+                <span className="font-mono text-3xs tracking-wider text-muted-foreground/50 tabular-nums">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <span className="text-sm font-medium">{category}</span>
-                <span className="ml-auto font-mono text-[10px] text-muted-foreground/60 tabular-nums">
+                <span className="ml-auto font-mono text-3xs text-muted-foreground/60 tabular-nums">
                   {categorySkills.length}
                 </span>
               </div>
@@ -218,13 +218,13 @@ export function SkillsCategorized({ skills }: SkillsCategorizedProps) {
                 aria-expanded={isOpen}
                 aria-controls={sectionId}
               >
-                <span className="font-mono text-[10px] tracking-wider text-muted-foreground/50 tabular-nums">
+                <span className="font-mono text-3xs tracking-wider text-muted-foreground/50 tabular-nums">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <span className="text-sm font-medium transition-colors group-hover:text-foreground">
                   {category}
                 </span>
-                <span className="font-mono text-[10px] text-muted-foreground/60 tabular-nums">
+                <span className="font-mono text-3xs text-muted-foreground/60 tabular-nums">
                   ({categorySkills.length})
                 </span>
                 {isOpen ? (
@@ -242,7 +242,7 @@ export function SkillsCategorized({ skills }: SkillsCategorizedProps) {
                 {categorySkills.map((skill) => (
                   <li
                     key={skill}
-                    className="cursor-default border border-border/70 bg-muted/30 px-2 py-1 2xl:px-2.5 2xl:py-1.5 font-mono text-[10px] text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/5 hover:text-foreground sm:text-[11px] 2xl:text-xs"
+                    className="cursor-default border border-border/70 bg-muted/30 px-2 py-1 2xl:px-2.5 2xl:py-1.5 font-mono text-3xs text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/5 hover:text-foreground sm:text-2xs 2xl:text-xs"
                   >
                     {skill}
                   </li>

@@ -82,7 +82,7 @@ export default function Page() {
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2 print:hidden">
                 <GithubFollowersBadge />
                 <ViewsBadge />
-                <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+                <span className="font-mono text-2xs text-muted-foreground tabular-nums">
                   Print ready
                 </span>
               </div>
@@ -92,7 +92,7 @@ export default function Page() {
                 <div className="flex-1 space-y-4">
                   <Reveal immediate>
                     <div>
-                      <div className="inline-flex items-center gap-2.5 border border-primary/30 bg-primary/5 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-primary print:hidden">
+                      <div className="inline-flex items-center gap-2.5 border border-primary/30 bg-primary/5 px-3 py-1.5 font-mono text-2xs uppercase tracking-[0.14em] text-primary print:hidden">
                         <span className="relative flex size-2">
                           <span
                             aria-hidden
@@ -180,7 +180,7 @@ export default function Page() {
                       href="https://github.com/NotHarshhaa"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2.5 inline-flex items-center gap-1.5 border border-border/70 bg-muted/30 px-2 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/5 hover:text-primary print:hidden"
+                      className="mt-2.5 inline-flex items-center gap-1.5 border border-border/70 bg-muted/30 px-2 py-0.5 font-mono text-2xs text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/5 hover:text-primary print:hidden"
                       title="GitHub Profile"
                     >
                       <GitHubIcon className="size-3" />
@@ -223,7 +223,7 @@ export default function Page() {
           <Reveal>
             <Frame id="pillars" className="scroll-mt-28 overflow-visible">
             <FrameHeader label="Core Pillars & Capabilities">
-              <span className="font-mono text-[11px] text-muted-foreground tabular-nums print:hidden">
+              <span className="font-mono text-2xs text-muted-foreground tabular-nums print:hidden">
                 Platform • AI Infra • MCP • DevOps
               </span>
             </FrameHeader>
@@ -236,7 +236,7 @@ export default function Page() {
           <Reveal>
             <Frame id="products" className="scroll-mt-28 overflow-visible">
             <FrameHeader label="Featured AI Products & Platforms">
-              <span className="font-mono text-[11px] text-muted-foreground tabular-nums print:hidden">
+              <span className="font-mono text-2xs text-muted-foreground tabular-nums print:hidden">
                 Production & Open Source
               </span>
             </FrameHeader>
@@ -256,7 +256,7 @@ export default function Page() {
           <Reveal>
             <Frame id="architecture" className="scroll-mt-28 overflow-visible">
             <FrameHeader label="Architecture & Topology">
-              <span className="font-mono text-[11px] text-muted-foreground tabular-nums print:hidden">
+              <span className="font-mono text-2xs text-muted-foreground tabular-nums print:hidden">
                 Interactive Cloud Canvas
               </span>
             </FrameHeader>
@@ -278,7 +278,7 @@ export default function Page() {
           <Reveal>
             <Frame id="certifications" className="scroll-mt-28 overflow-visible">
             <FrameHeader label="Certifications & Credentials">
-              <span className="font-mono text-[11px] text-muted-foreground tabular-nums print:hidden">
+              <span className="font-mono text-2xs text-muted-foreground tabular-nums print:hidden">
                 Verified Industry Credentials
               </span>
             </FrameHeader>
@@ -303,7 +303,7 @@ export default function Page() {
           <Reveal>
             <Frame id="community" className="scroll-mt-28 overflow-visible">
             <FrameHeader label="Open Source & Community Impact">
-              <span className="font-mono text-[11px] text-muted-foreground tabular-nums print:hidden">
+              <span className="font-mono text-2xs text-muted-foreground tabular-nums print:hidden">
                 250k+ Readers Worldwide
               </span>
             </FrameHeader>

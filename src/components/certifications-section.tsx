@@ -30,7 +30,7 @@ export function CertificationsSection({ certifications }: CertificationsSectionP
                   {cert.title}
                 </h3>
                 {cert.badges?.map((b) => (
-                  <Badge key={b} variant="secondary" className="font-mono text-[10px]">
+                  <Badge key={b} variant="secondary" className="font-mono text-3xs">
                     {b}
                   </Badge>
                 ))}
@@ -45,7 +45,7 @@ export function CertificationsSection({ certifications }: CertificationsSectionP
                   {cert.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="border border-border/60 bg-muted/30 px-2 py-0.5 font-mono text-[10px] text-muted-foreground"
+                      className="border border-border/60 bg-muted/30 px-2 py-0.5 font-mono text-3xs text-muted-foreground"
                     >
                       {skill}
                     </span>

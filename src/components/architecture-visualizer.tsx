@@ -415,7 +415,7 @@ const NODE_HEIGHT = 50
 
 const STATUS_BADGE_CLASSES: Record<TopologyNode['status'], string> = {
   Synced:
-    'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+    'border-success/30 bg-success/10 text-success',
   Running: 'border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-400',
   Active: 'border-primary/30 bg-primary/10 text-primary',
   Optimal:
@@ -423,7 +423,7 @@ const STATUS_BADGE_CLASSES: Record<TopologyNode['status'], string> = {
 }
 
 const STATUS_DOT_CLASSES: Record<TopologyNode['status'], string> = {
-  Synced: 'fill-emerald-500',
+  Synced: 'fill-success',
   Running: 'fill-blue-500',
   Active: 'fill-primary',
   Optimal: 'fill-purple-500'
@@ -542,7 +542,7 @@ export function ArchitectureVisualizer() {
         <div className="relative border border-border bg-card/60 p-4 shadow-xs lg:col-span-7 xl:col-span-8 2xl:col-span-7">
           <Corners />
 
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-2xs text-muted-foreground">
             <span className="flex items-center gap-1.5 font-semibold text-foreground">
               <ZapIcon className="size-3 text-primary animate-pulse" />
               <span>LIVE CLOUD ARCHITECTURE CANVAS</span>
@@ -584,22 +584,22 @@ export function ArchitectureVisualizer() {
               {/* Layer Region Demarcations */}
               <g className="text-muted-foreground/15">
                 <rect x="20" y="30" width="540" height="120" rx="0" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeDasharray="3 3" />
-                <text x="35" y="52" className="fill-muted-foreground font-mono text-[10px] uppercase tracking-widest">
+                <text x="35" y="52" className="fill-muted-foreground font-mono text-3xs uppercase tracking-widest">
                   Layer 1: Continuous Delivery & GitOps Pipeline
                 </text>
 
                 <rect x="20" y="180" width="540" height="120" rx="0" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeDasharray="3 3" />
-                <text x="35" y="202" className="fill-muted-foreground font-mono text-[10px] uppercase tracking-widest">
+                <text x="35" y="202" className="fill-muted-foreground font-mono text-3xs uppercase tracking-widest">
                   Layer 2: Multi-Cloud Kubernetes & Network Infrastructure
                 </text>
 
                 <rect x="20" y="330" width="540" height="120" rx="0" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeDasharray="3 3" />
-                <text x="35" y="352" className="fill-muted-foreground font-mono text-[10px] uppercase tracking-widest">
+                <text x="35" y="352" className="fill-muted-foreground font-mono text-3xs uppercase tracking-widest">
                   Layer 3: Autonomous AI Agent & LLMOps Runtime
                 </text>
 
                 <rect x="20" y="480" width="540" height="130" rx="0" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeDasharray="3 3" />
-                <text x="35" y="502" className="fill-muted-foreground font-mono text-[10px] uppercase tracking-widest">
+                <text x="35" y="502" className="fill-muted-foreground font-mono text-3xs uppercase tracking-widest">
                   Layer 4: Unified Observability, SLOs & Telemetry
                 </text>
               </g>
@@ -705,14 +705,14 @@ export function ArchitectureVisualizer() {
                     <text
                       x="10"
                       y="20"
-                      className="fill-foreground font-sans text-[11px] font-semibold tracking-tight"
+                      className="fill-foreground font-sans text-2xs font-semibold tracking-tight"
                     >
                       {node.label.length > 18 ? node.label.slice(0, 16) + '…' : node.label}
                     </text>
                     <text
                       x="10"
                       y="34"
-                      className="fill-muted-foreground font-mono text-[8.5px]"
+                      className="fill-muted-foreground font-mono text-4xs"
                     >
                       {node.sublabel.length > 21 ? node.sublabel.slice(0, 19) + '…' : node.sublabel}
                     </text>
@@ -737,17 +737,17 @@ export function ArchitectureVisualizer() {
 
           <div className="flex items-center justify-between border-b border-border pb-3.5">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">
+              <span className="font-mono text-3xs font-semibold text-muted-foreground uppercase tracking-widest">
                 Node Inspector
               </span>
               <span
-                className={`flex items-center gap-1 border px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase ${STATUS_BADGE_CLASSES[selectedNode.status]}`}
+                className={`flex items-center gap-1 border px-1.5 py-0.5 font-mono text-4xs font-semibold uppercase ${STATUS_BADGE_CLASSES[selectedNode.status]}`}
               >
                 <CheckCircle2Icon className="size-2.5" />
                 {selectedNode.status}
               </span>
             </div>
-            <span className="font-mono text-[10px] text-muted-foreground">
+            <span className="font-mono text-3xs text-muted-foreground">
               Layer: {selectedNode.layer.toUpperCase()}
             </span>
           </div>
@@ -768,12 +768,12 @@ export function ArchitectureVisualizer() {
 
             {/* Tech Stack Badges */}
             <div>
-              <span className="font-mono text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+              <span className="font-mono text-3xs font-semibold text-muted-foreground uppercase tracking-wider">
                 Technology Stack:
               </span>
               <div className="mt-1.5 flex flex-wrap gap-1">
                 {selectedNode.tech.map((t) => (
-                  <Badge key={t} variant="outline" className="font-mono text-[10px]">
+                  <Badge key={t} variant="outline" className="font-mono text-3xs">
                     {t}
                   </Badge>
                 ))}
@@ -782,10 +782,10 @@ export function ArchitectureVisualizer() {
 
             {/* Engineering Specifications */}
             <div>
-              <span className="font-mono text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+              <span className="font-mono text-3xs font-semibold text-muted-foreground uppercase tracking-wider">
                 Architectural Specifications:
               </span>
-              <ul className="mt-1.5 space-y-1.5 text-xs text-muted-foreground 2xl:text-[13px]">
+              <ul className="mt-1.5 space-y-1.5 text-xs text-muted-foreground 2xl:text-13">
                 {selectedNode.specs.map((s, idx) => (
                   <li key={idx} className="flex items-start gap-1.5">
                     <span className="text-primary font-bold">›</span>
@@ -797,13 +797,13 @@ export function ArchitectureVisualizer() {
 
             {/* Live Code / Manifest Preview */}
             <div className="border border-border bg-muted/50 p-3 2xl:p-4">
-              <div className="mb-2 flex items-center justify-between font-mono text-[10px] text-muted-foreground">
+              <div className="mb-2 flex items-center justify-between font-mono text-3xs text-muted-foreground">
                 <div className="flex items-center gap-1 text-primary">
                   <CodeIcon className="size-3" />
                   <span>Config Snippet ({selectedNode.codeSnippet.language})</span>
                 </div>
               </div>
-              <pre className="max-h-36 2xl:max-h-56 overflow-x-auto overflow-y-auto font-mono text-[11px] leading-relaxed text-foreground/90">
+              <pre className="max-h-36 2xl:max-h-56 overflow-x-auto overflow-y-auto font-mono text-2xs leading-relaxed text-foreground/90">
                 <code>{selectedNode.codeSnippet.code}</code>
               </pre>
             </div>

@@ -1,9 +1,6 @@
 import React from 'react'
 import { type Metadata } from 'next'
-import {
-  Instrument_Sans,
-  JetBrains_Mono
-} from 'next/font/google'
+import { Geist_Mono, Instrument_Sans, Space_Grotesk } from 'next/font/google'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { RESUME_DATA } from '@/data/resume-data'
 import { cn } from '@/lib/utils'
@@ -17,9 +14,16 @@ const instrumentSans = Instrument_Sans({
   variable: '--font-instrument-sans'
 })
 
-const jetbrainsMono = JetBrains_Mono({
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  variable: '--font-jetbrains-mono'
+  variable: '--font-space-grotesk',
+  display: 'swap'
+})
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+  display: 'swap'
 })
 
 const SITE_URL = 'https://cv.harshhaareddy.com'
@@ -96,7 +100,8 @@ export default function RootLayout({
       className={cn(
         'min-h-screen font-sans antialiased',
         instrumentSans.variable,
-        jetbrainsMono.variable
+        spaceGrotesk.variable,
+        geistMono.variable
       )}
     >
       <body className="min-h-screen font-sans antialiased">

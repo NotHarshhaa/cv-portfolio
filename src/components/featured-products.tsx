@@ -121,7 +121,7 @@ export function FeaturedProducts() {
 
               <div className="flex flex-wrap gap-1.5 pt-1 sm:pt-0">
                 {product.badges.map((b) => (
-                  <Badge key={b} variant="secondary" className="font-mono text-[10px] tracking-wide 2xl:text-[11px]">
+                  <Badge key={b} variant="secondary" className="font-mono text-3xs tracking-wide 2xl:text-2xs">
                     {b}
                   </Badge>
                 ))}
@@ -133,7 +133,7 @@ export function FeaturedProducts() {
               {/* Left Column: Architecture & CTA */}
               <div className="flex flex-col justify-between gap-4 xl:col-span-6 2xl:col-span-6">
                 <div className="h-full rounded-none border border-border/80 bg-muted/20 p-4 2xl:p-5">
-                  <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-foreground uppercase">
+                  <div className="flex items-center gap-1.5 font-mono text-2xs font-semibold tracking-wider text-foreground uppercase">
                     <SparklesIcon className="size-3 text-primary" />
                     <span>Architecture & Implementation</span>
                   </div>
@@ -164,7 +164,7 @@ export function FeaturedProducts() {
                       <p className="font-mono text-base font-semibold tabular-nums text-primary sm:text-lg 2xl:text-xl">
                         {metric.value}
                       </p>
-                      <p className="mt-0.5 text-[10px] text-muted-foreground uppercase tracking-wider 2xl:text-[11px]">
+                      <p className="mt-0.5 text-3xs text-muted-foreground uppercase tracking-wider 2xl:text-2xs">
                         {metric.label}
                       </p>
                     </div>

@@ -75,7 +75,7 @@ export const ProjectCard = React.memo(function ProjectCard({
             {tags.map((tag) => (
               <li
                 key={tag}
-                className="border border-border/60 bg-muted/30 px-2 py-0.5 font-mono text-[10px] text-muted-foreground"
+                className="border border-border/60 bg-muted/30 px-2 py-0.5 font-mono text-3xs text-muted-foreground"
               >
                 {tag}
               </li>
@@ -89,7 +89,7 @@ export const ProjectCard = React.memo(function ProjectCard({
                 e.stopPropagation()
                 onDeepDive(title)
               }}
-              className="inline-flex shrink-0 items-center gap-1.5 self-start border border-border bg-background px-2.5 py-1.5 font-mono text-[11px] font-medium tracking-wide text-muted-foreground transition-all hover:border-primary/60 hover:bg-primary/5 hover:text-primary active:scale-95 sm:self-auto print:hidden"
+              className="inline-flex shrink-0 items-center gap-1.5 self-start border border-border bg-background px-2.5 py-1.5 font-mono text-2xs font-medium tracking-wide text-muted-foreground transition-all hover:border-primary/60 hover:bg-primary/5 hover:text-primary active:scale-95 sm:self-auto print:hidden"
               aria-label={`View architecture details for ${title}`}
             >
               <span>[ Architecture ]</span>

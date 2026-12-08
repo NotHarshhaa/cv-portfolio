@@ -89,7 +89,7 @@ export function TerminalDrawer({ open, onOpenChange }: TerminalDrawerProps) {
       case 'kubectl':
         if (args[0] === 'get' && args[1] === 'pods') {
           output = (
-            <pre className="overflow-x-auto text-[11px] leading-relaxed text-muted-foreground">
+            <pre className="overflow-x-auto text-2xs leading-relaxed text-muted-foreground">
               {`NAME                                    READY   STATUS    RESTARTS   AGE
 idp-gateway-service-7d8b59c4-xj92k      1/1     Running   0          18d
 mcp-agent-orchestrator-6b8f75-pv82l     1/1     Running   0          6d
@@ -106,7 +106,7 @@ grafana-loki-distributor-84c67bf-kx2    1/1     Running   0          94d`}
       case 'docker':
         if (args[0] === 'ps') {
           output = (
-            <pre className="overflow-x-auto text-[11px] leading-relaxed text-muted-foreground">
+            <pre className="overflow-x-auto text-2xs leading-relaxed text-muted-foreground">
               {`CONTAINER ID   IMAGE                   COMMAND                STATUS         PORTS
 c3b91a084f72   hashicorp/terraform:1.7 "terraform apply"      Up 3 hours     
 e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0.0.0:8000->8000/tcp
@@ -242,14 +242,14 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
           {/* Terminal Title Bar */}
           <div className="flex h-11 items-center justify-between border-b border-border bg-muted/40 px-4 sm:px-6">
             <div className="flex items-center gap-2.5">
-              <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="size-2 rounded-full bg-success animate-pulse" />
               <DialogPrimitive.Title className="text-xs font-semibold tracking-wider uppercase text-foreground">
                 [ harshhaa@cloud-node:~ ]
               </DialogPrimitive.Title>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="hidden font-mono text-[10px] text-muted-foreground sm:inline">
+              <span className="hidden font-mono text-3xs text-muted-foreground sm:inline">
                 press ESC or type &apos;exit&apos;
               </span>
               <DialogPrimitive.Close asChild>
@@ -269,7 +269,7 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
             className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 text-xs"
             onClick={() => inputRef.current?.focus()}
           >
-            <div className="rounded border border-border/60 bg-muted/20 p-3 text-[11px] leading-relaxed text-muted-foreground">
+            <div className="rounded border border-border/60 bg-muted/20 p-3 text-2xs leading-relaxed text-muted-foreground">
               <p className="font-semibold text-foreground">
                 HARSHHAA VARDHAN REDDY // CLOUD & AGENTIC SYSTEMS CLI
               </p>

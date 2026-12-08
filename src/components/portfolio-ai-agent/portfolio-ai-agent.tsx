@@ -87,7 +87,7 @@ export function PortfolioAIAgent({ open, onOpenChange }: PortfolioAIAgentProps) 
                   <DialogPrimitive.Title className="font-heading text-base font-semibold tracking-tight">
                     Ask Harshhaa’s Agent
                   </DialogPrimitive.Title>
-                  <span className="flex items-center gap-1 border border-primary/40 bg-primary/10 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-primary">
+                  <span className="flex items-center gap-1 border border-primary/40 bg-primary/10 px-1.5 py-0.5 font-mono text-4xs font-semibold uppercase text-primary">
                     <span className="size-1.5 animate-pulse bg-primary" />
                     Online
                   </span>
@@ -140,7 +140,7 @@ export function PortfolioAIAgent({ open, onOpenChange }: PortfolioAIAgentProps) 
           {/* Quick Prompt Chips */}
           <div className="border-b border-border bg-muted/40 px-5 py-2.5 sm:px-6">
             <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-              <span className="shrink-0 font-mono text-[10px] uppercase text-muted-foreground">
+              <span className="shrink-0 font-mono text-3xs uppercase text-muted-foreground">
                 Inquire:
               </span>
               {PRESET_QUESTIONS.map((q) => (

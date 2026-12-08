@@ -48,7 +48,7 @@ export function MessageBubble({
         isAgent ? 'items-start' : 'items-end'
       }`}
     >
-      <div className="flex items-center gap-2 font-mono text-[10px] text-muted-foreground">
+      <div className="flex items-center gap-2 font-mono text-3xs text-muted-foreground">
         <span>{isAgent ? 'Harshhaa Agent' : 'You'}</span>
         <span aria-hidden>•</span>
         <span className="tabular-nums">{message.timestamp}</span>
@@ -66,7 +66,7 @@ export function MessageBubble({
       >
         {/* Execution reasoning trace */}
         {hasTrace && (
-          <div className="mb-2.5 border-b border-border pb-2 font-mono text-[11px]">
+          <div className="mb-2.5 border-b border-border pb-2 font-mono text-2xs">
             <button
               type="button"
               onClick={() => setTraceOpen((v) => !v)}
@@ -116,7 +116,7 @@ export function MessageBubble({
           message.citedProjects &&
           message.citedProjects.length > 0 && (
             <div className="mt-3.5 border-t border-border pt-3">
-              <p className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <p className="mb-1.5 font-mono text-3xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Referenced Repositories &amp; Deployments:
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -126,12 +126,12 @@ export function MessageBubble({
                     href={p.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 border border-border bg-muted/40 px-2 py-1 font-mono text-[11px] text-foreground transition-colors hover:border-primary/60 hover:bg-muted"
+                    className="group inline-flex items-center gap-1.5 border border-border bg-muted/40 px-2 py-1 font-mono text-2xs text-foreground transition-colors hover:border-primary/60 hover:bg-muted"
                   >
                     <LayersIcon className="size-3 shrink-0 text-primary" />
                     <span>{p.title}</span>
                     {p.category && (
-                      <span className="text-[9px] text-muted-foreground">
+                      <span className="text-4xs text-muted-foreground">
                         [{p.category}]
                       </span>
                     )}
@@ -148,7 +148,7 @@ export function MessageBubble({
             <button
               type="button"
               onClick={() => onCopy(message.id, message.content)}
-              className="inline-flex items-center gap-1 font-mono text-[10px] text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-1 font-mono text-3xs text-muted-foreground transition-colors hover:text-foreground"
             >
               {copied ? (
                 <>
@@ -178,7 +178,7 @@ export function MessageBubble({
                 key={suggestion}
                 type="button"
                 onClick={() => onSuggestion(suggestion)}
-                className="inline-flex items-center gap-1 border border-border/70 bg-background/60 px-2 py-1 text-left text-[11px] text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                className="inline-flex items-center gap-1 border border-border/70 bg-background/60 px-2 py-1 text-left text-2xs text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
               >
                 <CornerDownRightIcon className="size-3 shrink-0" />
                 <span>{suggestion}</span>
@@ -202,10 +202,10 @@ export function ThinkingIndicator({
 }: ThinkingIndicatorProps) {
   return (
     <div className="flex flex-col items-start gap-1.5">
-      <div className="font-mono text-[10px] text-muted-foreground">
+      <div className="font-mono text-3xs text-muted-foreground">
         Harshhaa Agent • Retrieving…
       </div>
-      <div className="relative w-full max-w-[92%] border border-border bg-card px-4 py-3 font-mono text-[11px] text-muted-foreground shadow-xs">
+      <div className="relative w-full max-w-[92%] border border-border bg-card px-4 py-3 font-mono text-2xs text-muted-foreground shadow-xs">
         <div className="flex items-center gap-2">
           <span
             aria-hidden

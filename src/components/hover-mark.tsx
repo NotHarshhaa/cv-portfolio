@@ -73,7 +73,7 @@ export function HoverMark({
               aria-hidden
               className={cn(
                 'pointer-events-none absolute right-0 bottom-0 z-30 translate-y-1/2',
-                'bg-foreground px-1.5 py-0.5 font-mono text-[10px] leading-none tracking-wide text-background whitespace-nowrap',
+                'bg-foreground px-1.5 py-0.5 font-mono text-3xs leading-none tracking-wide text-background whitespace-nowrap',
                 'opacity-0 transition-opacity duration-150',
                 'group-hover/mark:opacity-100 group-has-[:focus-visible]/mark:opacity-100'
               )}

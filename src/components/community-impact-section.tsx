@@ -72,7 +72,7 @@ export function CommunityImpactSection() {
             >
               <div className="flex items-center justify-between text-muted-foreground mb-2">
                 <IconComponent className="size-4 text-primary" />
-                <span className="font-mono text-[10px] uppercase tracking-wider">
+                <span className="font-mono text-3xs uppercase tracking-wider">
                   Impact
                 </span>
               </div>
