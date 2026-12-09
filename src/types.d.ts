@@ -118,6 +118,8 @@ export interface RoleProfile {
 	id: RoleId
 	/** Short label used on the switcher, e.g. "AI Engineer". */
 	label: string
+	/** Short focus name on the toggle, e.g. "GenAI & Agents". */
+	focusLabel: string
 	/** One-line hint under the switcher label. */
 	hint: string
 	/** Full headline, e.g. "AI Engineer — Generative AI & Agentic Systems". */

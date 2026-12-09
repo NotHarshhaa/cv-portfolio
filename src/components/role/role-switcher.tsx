@@ -23,8 +23,9 @@ export const ROLE_ICONS: Record<RoleId, LucideIcon> = {
 }
 
 /**
- * Large segmented control in the hero: pick which role the CV is tailored to.
- * Arrow keys move between options (radio-group semantics).
+ * Slim "Focus" toggle in the hero. It doesn't swap identities — it changes
+ * which side of the same career the page puts first (summary, bullets,
+ * skills and selected projects). Arrow keys move between options.
  */
 export function RoleSwitcher({ className }: { className?: string }) {
   const { roles, roleId, setRole } = useRole()
@@ -41,21 +42,17 @@ export function RoleSwitcher({ className }: { className?: string }) {
   }
 
   return (
-    <div className={cn('print:hidden', className)}>
-      <div className="mb-2 flex items-center justify-between gap-3">
-        <p className="whitespace-nowrap font-mono text-2xs uppercase tracking-[0.14em] text-muted-foreground">
-          Tailor this CV for
-        </p>
-        <CopyRoleLink />
-      </div>
+    <div className={cn('flex flex-wrap items-center gap-x-3 gap-y-2 print:hidden', className)}>
+      <span id="focus-label" className="font-mono text-2xs uppercase tracking-[0.14em] text-muted-foreground">
+        Focus
+      </span>
       <div
         role="radiogroup"
-        aria-label="Choose the role this CV is tailored for"
-        className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-3"
+        aria-labelledby="focus-label"
+        className="inline-flex items-stretch border border-border bg-muted/20 p-0.5"
       >
         {roles.map((r, index) => {
           const active = r.id === roleId
-          const Icon = ROLE_ICONS[r.id]
           return (
             <button
               key={r.id}
@@ -68,45 +65,32 @@ export function RoleSwitcher({ className }: { className?: string }) {
               tabIndex={active ? 0 : -1}
               onClick={() => setRole(r.id)}
               onKeyDown={(e) => onKeyDown(e, index)}
+              title={r.hint}
               className={cn(
-                'group relative flex items-center gap-3 bg-background px-3.5 py-3 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset sm:py-3.5',
-                active ? 'text-foreground' : 'text-muted-foreground hover:bg-muted/40 hover:text-foreground'
+                'relative px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary/60 sm:px-3',
+                active ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
               )}
             >
               {active && (
                 <motion.span
-                  layoutId="role-switcher-active"
+                  layoutId="role-focus-active"
                   aria-hidden
-                  className="absolute inset-0 border-b-2 border-primary bg-primary/[0.07]"
-                  transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 36 }}
+                  className="absolute inset-0 border border-primary/40 bg-primary/10"
+                  transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 500, damping: 40 }}
                 />
               )}
-              <span
-                className={cn(
-                  'relative flex size-8 shrink-0 items-center justify-center border transition-colors',
-                  active
-                    ? 'border-primary/50 bg-primary/10 text-primary'
-                    : 'border-border bg-muted/30 group-hover:border-primary/30'
-                )}
-              >
-                <Icon className="size-4" />
-              </span>
-              <span className="relative min-w-0">
-                <span className="block text-sm font-semibold tracking-tight">{r.label}</span>
-                <span className="block truncate font-mono text-3xs tracking-wide text-muted-foreground">
-                  {r.hint}
-                </span>
-              </span>
+              <span className="relative">{r.focusLabel}</span>
             </button>
           )
         })}
       </div>
+      <CopyRoleLink />
     </div>
   )
 }
 
 function CopyRoleLink() {
-  const { roleId, role } = useRole()
+  const { roleId } = useRole()
   const [copied, setCopied] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -129,25 +113,18 @@ function CopyRoleLink() {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex items-center gap-1.5 font-mono text-2xs text-muted-foreground transition-colors hover:text-primary"
-      aria-label={`Copy a link to the ${role.label} version of this CV`}
-      title={`Copy link to the ${role.label} CV`}
+      className="inline-flex size-7 items-center justify-center text-muted-foreground transition-colors hover:text-primary"
+      aria-label={copied ? 'Link copied' : 'Copy link to this page with the current focus'}
+      title={copied ? 'Link copied' : 'Copy link'}
     >
-      {copied ? <CheckIcon className="size-3 text-primary" /> : <LinkIcon className="size-3" />}
-      <span aria-live="polite" className="whitespace-nowrap">
-        {copied ? 'Link copied' : (
-          <>
-            Copy link<span className="hidden sm:inline"> to this version</span>
-          </>
-        )}
-      </span>
+      {copied ? <CheckIcon className="size-3.5 text-primary" /> : <LinkIcon className="size-3.5" />}
     </button>
   )
 }
 
 /**
- * Compact dropdown shown in section headers ("Tailored · AI Engineer ▾") so
- * the role can be switched without scrolling back to the top.
+ * Compact dropdown shown in section headers ("Focus: AI DevOps ▾") so
+ * the focus can be switched without scrolling back to the top.
  */
 export function RoleBadge({ className }: { className?: string }) {
   const { roles, role, roleId, setRole } = useRole()
@@ -155,8 +132,7 @@ export function RoleBadge({ className }: { className?: string }) {
 
   return (
     <>
-      <span className="hidden font-mono text-2xs text-muted-foreground print:inline">{role.label}</span>
-      <DropdownMenu.Root>
+            <DropdownMenu.Root>
         <DropdownMenu.Trigger asChild>
           <button
             type="button"
@@ -164,11 +140,11 @@ export function RoleBadge({ className }: { className?: string }) {
               'group inline-flex items-center gap-1.5 border border-border bg-muted/30 px-2 py-1 font-mono text-2xs text-muted-foreground outline-none transition-colors hover:border-primary/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/50 data-[state=open]:border-primary/50 print:hidden',
               className
             )}
-            aria-label={`Tailored for ${role.label}. Change role`}
+            aria-label={`Focus: ${role.focusLabel}. Change focus`}
           >
             <Icon className="size-3 text-primary" />
-            <span className="hidden text-muted-foreground/70 sm:inline">Tailored ·</span>
-            <span className="text-foreground">{role.label}</span>
+            <span className="hidden text-muted-foreground/70 sm:inline">Focus:</span>
+            <span className="text-foreground">{role.focusLabel}</span>
             <ChevronDownIcon className="size-3 opacity-60 transition-transform group-data-[state=open]:rotate-180" />
           </button>
         </DropdownMenu.Trigger>
@@ -189,7 +165,7 @@ export function RoleBadge({ className }: { className?: string }) {
                   >
                     <ItemIcon className="size-3.5 shrink-0" />
                     <span className="flex min-w-0 flex-col">
-                      <span className="font-medium">{r.label}</span>
+                      <span className="font-medium">{r.focusLabel}</span>
                       <span className="truncate font-mono text-3xs text-muted-foreground">{r.hint}</span>
                     </span>
                     <DropdownMenu.ItemIndicator className="ml-auto">

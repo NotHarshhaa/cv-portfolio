@@ -294,7 +294,7 @@ const WORK: Record<RoleId, WorkEntry[]> = {
       badges: ['Client: USAA', 'Hyderabad'],
       jobs: [
         {
-          title: 'DevOps Engineer — AI-enabled DevOps Initiatives',
+          title: 'AI Engineer (DevOps & Generative AI)',
           start: '2023',
           end: 'Present',
           description: [
@@ -318,7 +318,7 @@ const WORK: Record<RoleId, WorkEntry[]> = {
       badges: ['Client: USAA', 'Hyderabad'],
       jobs: [
         {
-          title: 'MLOps & Machine Learning Engineer / DevOps Engineer',
+          title: 'AI Engineer (DevOps & Generative AI)',
           start: '2023',
           end: 'Present',
           description: [
@@ -362,10 +362,19 @@ const WORK: Record<RoleId, WorkEntry[]> = {
 /* Role profiles                                                       */
 /* ------------------------------------------------------------------ */
 
+/** Same facts whichever focus is selected — only the emphasis changes. */
+const SHARED_STATS: RoleProfile['stats'] = [
+  { value: 5, suffix: '+', label: 'Years', description: 'Software, cloud & AI engineering' },
+  { value: 4, label: 'Companies', description: 'TCS, IBM, C360, Digital Lync' },
+  { value: 20, suffix: '+', label: 'MCP Tools', description: 'Enterprise MCP platform' },
+  { value: 250, suffix: '+', label: 'Engineers', description: 'Using the AI toolkit CLI' }
+]
+
 export const ROLES: RoleProfile[] = [
   {
     id: 'ai-engineer',
     label: 'AI Engineer',
+    focusLabel: 'GenAI & Agents',
     hint: 'GenAI · Agents · MCP · RAG',
     headline: 'AI Engineer — Generative AI & Agentic Systems',
     focus: ['Generative AI', 'Multi-Agent Systems', 'Model Context Protocol', 'Production RAG', 'LLMOps'],
@@ -376,12 +385,7 @@ export const ROLES: RoleProfile[] = [
 Proven track record designing tool-enabled agents, secure LLM integrations and context-aware workflows using Python, TypeScript and Go — including an enterprise MCP platform with 20+ tools and an AI toolkit CLI adopted by 250+ engineers.
 
 Combines cloud-native DevOps practice (Kubernetes, AWS, Terraform) with scalable AI system deployment, evaluation and safety guardrails.`,
-    stats: [
-      { value: 5, suffix: '+', label: 'Years', description: 'Software & cloud engineering' },
-      { value: 20, suffix: '+', label: 'MCP Tools', description: 'Enterprise MCP platform' },
-      { value: 250, suffix: '+', label: 'Engineers', description: 'Using the AI toolkit CLI' },
-      { value: 5, label: 'AI Certs', description: 'Anthropic, Microsoft, AWS, Google' }
-    ],
+    stats: SHARED_STATS,
     skillGroups: [
       {
         name: 'AI & Agentic Frameworks',
@@ -410,22 +414,18 @@ Combines cloud-native DevOps practice (Kubernetes, AWS, Terraform) with scalable
   {
     id: 'ai-devops',
     label: 'AI DevOps Engineer',
+    focusLabel: 'AI DevOps',
     hint: 'AWS · Kubernetes · Platform · AIOps',
     headline: 'AI DevOps Engineer — Cloud, Platform & AIOps',
     focus: ['AWS Cloud', 'Kubernetes Platforms', 'CI/CD Automation', 'Infrastructure as Code', 'AIOps'],
     tagline:
       'Reliable AWS, Kubernetes and CI/CD platforms — with AI agents and MCP servers wired into infrastructure and incident workflows.',
-    summary: `DevOps Engineer with 5+ years of experience in AWS cloud, CI/CD automation, Kubernetes platforms, Infrastructure as Code and production observability, with additional experience applying AI to infrastructure and developer workflows.
+    summary: `AI Engineer with a DevOps core — 5+ years across AWS cloud, CI/CD automation, Kubernetes platforms, Infrastructure as Code and production observability, now applying AI to infrastructure and developer workflows.
 
 Hands-on with Jenkins, GitHub Actions, Docker, Amazon EKS, Terraform, Ansible, Python, Linux, Prometheus and Grafana — including mainframe (z/OS) DevOps delivery at enterprise scale.
 
 Builds AI-enabled DevOps integrations using MCP servers and agents for infrastructure tooling, mainframe workflows and incident triage — combining reliable operations with practical automation.`,
-    stats: [
-      { value: 5, suffix: '+', label: 'Years', description: 'Cloud & DevOps engineering' },
-      { value: 4, label: 'Companies', description: 'TCS, IBM, C360, Digital Lync' },
-      { value: 20, suffix: '+', label: 'MCP Tools', description: 'Exposed to AI agents' },
-      { value: 250, suffix: '+', label: 'Engineers', description: 'Using the AI toolkit CLI' }
-    ],
+    stats: SHARED_STATS,
     skillGroups: [
       {
         name: 'AWS & Cloud Infrastructure',
@@ -462,22 +462,18 @@ Builds AI-enabled DevOps integrations using MCP servers and agents for infrastru
   {
     id: 'ml-engineer',
     label: 'ML / MLOps Engineer',
+    focusLabel: 'ML & MLOps',
     hint: 'ML · MLflow · Drift · ML Platforms',
     headline: 'ML / MLOps Engineer — Machine Learning & MLOps Platforms',
     focus: ['Machine Learning', 'MLOps Pipelines', 'Model Monitoring', 'Kubernetes-native ML', 'Model Serving'],
     tagline:
       'Taking ML from notebook to production — reproducible pipelines, experiment tracking, drift monitoring and Kubernetes-native ML platforms.',
-    summary: `Engineer with 5+ years of professional experience in DevOps, cloud infrastructure and automation, complemented by hands-on Machine Learning and MLOps project development.
+    summary: `AI Engineer with 5+ years of professional experience in DevOps, cloud infrastructure and automation, complemented by hands-on Machine Learning and MLOps project development.
 
 Implements ML workflows in Python and Scikit-learn — data preparation, feature engineering, supervised and unsupervised model training and evaluation — with practical exposure to PyTorch and TensorFlow.
 
 Builds MLOps tooling for reproducible project generation, experiment tracking, model deployment, drift detection and Kubernetes-native MLflow operations, backed by AWS, Docker, Kubernetes, CI/CD, IaC and production observability.`,
-    stats: [
-      { value: 5, suffix: '+', label: 'Years', description: 'DevOps, cloud & MLOps' },
-      { value: 4, label: 'ML Projects', description: 'Open-source MLOps tooling' },
-      { value: 4, label: 'Drift Tests', description: 'PSI · KS · JS · Wasserstein' },
-      { value: 5, label: 'ML Task Types', description: 'Generated by the MLOps CLI' }
-    ],
+    stats: SHARED_STATS,
     skillGroups: [
       {
         name: 'Machine Learning',
