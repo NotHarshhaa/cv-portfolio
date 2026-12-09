@@ -100,7 +100,7 @@ export function CommunityImpactSection() {
       {/* Narrative & Channel links */}
       <div className="space-y-4 pt-2">
         <p className="text-sm leading-relaxed text-muted-foreground sm:text-base 2xl:text-lg 2xl:leading-relaxed max-w-4xl 2xl:max-w-5xl">
-          Dedicated to demystifying enterprise Platform Engineering, GitOps automation, and production Agentic AI systems through open-source blueprints and reproducible architectures. Championing developer experience, continuous learning, and practical production engineering for the global tech community.
+          Sharing practical DevOps, cloud and AI engineering — from Kubernetes and Terraform blueprints to MCP servers, AI agents and MLOps tooling — through open-source repositories and in-depth technical writing.
         </p>
 
         <div className="flex flex-wrap gap-2 pt-1">

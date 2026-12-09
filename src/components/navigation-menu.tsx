@@ -13,8 +13,6 @@ import {
   TerminalIcon,
   BotIcon,
   CommandIcon,
-  LayersIcon,
-  CpuIcon,
   AwardIcon,
   UsersIcon,
   GraduationCapIcon
@@ -28,67 +26,40 @@ import { ScrollProgress } from '@/components/scroll-progress'
 
 const desktopNavItems = [
   { id: 'about', label: 'About', visibility: 'flex' },
-  { id: 'pillars', label: 'Pillars', visibility: 'hidden xl:flex' },
-  { id: 'products', label: 'Products', visibility: 'hidden xl:flex' },
   { id: 'work', label: 'Experience', visibility: 'flex' },
-  { id: 'architecture', label: 'Architecture', visibility: 'hidden 2xl:flex' },
   { id: 'skills', label: 'Skills', visibility: 'flex' },
-  { id: 'certifications', label: 'Certifications', visibility: 'hidden 2xl:flex' },
-  { id: 'projects', label: 'Projects', visibility: 'flex' }
+  { id: 'projects', label: 'Projects', visibility: 'flex' },
+  { id: 'certifications', label: 'Certifications', visibility: 'hidden xl:flex' }
 ]
 
 const dropdownSections = [
   {
-    id: 'pillars',
-    label: 'Core Pillars',
-    subtitle: 'Platform, LLMOps & MCP',
-    icon: LayersIcon,
-    hideOn: 'xl:hidden'
-  },
-  {
-    id: 'products',
-    label: 'AI Products',
-    subtitle: 'Autonomous Agents & IDP',
-    icon: BotIcon,
-    hideOn: 'xl:hidden'
-  },
-  {
-    id: 'architecture',
-    label: 'Architecture',
-    subtitle: 'Interactive Cloud Canvas',
-    icon: CpuIcon,
-    hideOn: '2xl:hidden'
-  },
-  {
     id: 'certifications',
     label: 'Certifications',
-    subtitle: 'Verified CNCF, AWS & IaC',
+    subtitle: 'Anthropic, Microsoft, AWS & Google',
     icon: AwardIcon,
-    hideOn: '2xl:hidden'
+    hideOn: 'xl:hidden'
   },
   {
     id: 'community',
     label: 'Community',
-    subtitle: '250k+ Readers Worldwide',
+    subtitle: 'Open source & technical writing',
     icon: UsersIcon
   },
   {
     id: 'education',
     label: 'Education',
-    subtitle: 'Academic Background',
+    subtitle: 'B.Tech, Computer Science',
     icon: GraduationCapIcon
   }
 ]
 
 const allSections = [
   { id: 'about', label: 'About' },
-  { id: 'pillars', label: 'Core Pillars' },
-  { id: 'products', label: 'AI Products' },
   { id: 'work', label: 'Experience' },
-  { id: 'architecture', label: 'Architecture' },
   { id: 'skills', label: 'Skills' },
-  { id: 'certifications', label: 'Certifications' },
   { id: 'projects', label: 'Projects' },
+  { id: 'certifications', label: 'Certifications' },
   { id: 'community', label: 'Community' },
   { id: 'education', label: 'Education' }
 ]
@@ -99,30 +70,24 @@ export function NavigationMenu() {
   const [isTerminalOpen, setIsTerminalOpen] = useState(false)
   const [isAgentOpen, setIsAgentOpen] = useState(false)
   const [isXl, setIsXl] = useState(false)
-  const [is2xl, setIs2xl] = useState(false)
   const pendingScrollIdRef = useRef<string | null>(null)
 
   useEffect(() => {
     const mqXl = window.matchMedia('(min-width: 1280px)')
-    const mq2xl = window.matchMedia('(min-width: 1536px)')
     const update = () => {
       setIsXl(mqXl.matches)
-      setIs2xl(mq2xl.matches)
     }
     update()
     mqXl.addEventListener('change', update)
-    mq2xl.addEventListener('change', update)
     return () => {
       mqXl.removeEventListener('change', update)
-      mq2xl.removeEventListener('change', update)
     }
   }, [])
 
   const isDropdownActive =
     activeSection === 'community' ||
     activeSection === 'education' ||
-    (!is2xl && (activeSection === 'architecture' || activeSection === 'certifications')) ||
-    (!isXl && (activeSection === 'pillars' || activeSection === 'products'))
+    (!isXl && activeSection === 'certifications')
 
   useEffect(() => {
     const isDialogOpen = () =>

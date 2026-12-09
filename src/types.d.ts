@@ -67,7 +67,7 @@ export interface Project {
 	title: string
 	techStack: string[]
 	description: string
-	link: ProjectLink
+	link?: ProjectLink
 	isNew?: boolean
 	category?: string
 	architecture?: string
@@ -87,17 +87,50 @@ export interface CertificationEntry {
 export interface ResumeData {
 	name: string
 	initials: string
-	role?: string
+	about: string
 	location: string
 	locationLink: string
-	about: string
-	summary: string
 	avatar: string
 	personalWebsiteUrl: PersonalWebsiteUrl
 	contact: ContactInfo
 	education: EducationEntry[]
-	work: WorkEntry[]
-	skills: string[]
 	projects: Project[]
 	certifications?: CertificationEntry[]
+}
+
+/* ---------- Role-tailored CV ---------- */
+
+export type RoleId = 'ai-engineer' | 'ai-devops' | 'ml-engineer'
+
+export interface SkillGroup {
+	name: string
+	skills: string[]
+}
+
+export interface RoleStat {
+	value: number
+	suffix?: string
+	label: string
+	description: string
+}
+
+export interface RoleProfile {
+	id: RoleId
+	/** Short label used on the switcher, e.g. "AI Engineer". */
+	label: string
+	/** One-line hint under the switcher label. */
+	hint: string
+	/** Full headline, e.g. "AI Engineer — Generative AI & Agentic Systems". */
+	headline: string
+	/** Rotating focus keywords shown under the name. */
+	focus: string[]
+	/** One-sentence pitch under the headline. */
+	tagline: string
+	/** Professional summary (paragraphs separated by blank lines). */
+	summary: string
+	stats: RoleStat[]
+	skillGroups: SkillGroup[]
+	work: WorkEntry[]
+	/** Projects selected for this role (shown first, with details). */
+	projects: Project[]
 }

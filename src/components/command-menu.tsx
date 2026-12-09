@@ -28,10 +28,7 @@ import {
 	PrinterIcon,
 	TerminalIcon,
 	BotIcon,
-	LayersIcon,
 	UserIcon,
-	CpuIcon,
-	SparklesIcon,
 	BriefcaseIcon,
 	AwardIcon,
 	FolderGit2Icon,
@@ -41,6 +38,8 @@ import {
 } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon, TelegramIcon } from '@/components/icons'
 import { useTheme } from 'next-themes'
+import { useRole } from '@/components/role/role-context'
+import { ROLE_ICONS } from '@/components/role/role-switcher'
 
 interface Link {
 	url: string
@@ -57,15 +56,12 @@ const RECENT_STORAGE_KEY = 'recent_pages'
 // Portfolio main sections with metadata
 const SECTIONS = [
 	{ id: 'about', label: 'About & Overview', icon: UserIcon, shortcut: '01' },
-	{ id: 'pillars', label: 'Engineering Pillars', icon: CpuIcon, shortcut: '02' },
-	{ id: 'products', label: 'Featured Products & Innovations', icon: SparklesIcon, shortcut: '03' },
-	{ id: 'work', label: 'Work Experience & History', icon: BriefcaseIcon, shortcut: '04' },
-	{ id: 'architecture', label: 'Cloud & AI Architecture (Interactive)', icon: LayersIcon, shortcut: '05' },
-	{ id: 'skills', label: 'Technical Skills & Competencies', icon: TerminalIcon, shortcut: '06' },
-	{ id: 'certifications', label: 'Certifications & Credentials', icon: AwardIcon, shortcut: '07' },
-	{ id: 'projects', label: 'Open Source & Featured Projects', icon: FolderGit2Icon, shortcut: '08' },
-	{ id: 'community', label: 'Speaking & Community Leadership', icon: UsersIcon, shortcut: '09' },
-	{ id: 'education', label: 'Education & Background', icon: GraduationCapIcon, shortcut: '10' },
+	{ id: 'work', label: 'Work Experience', icon: BriefcaseIcon, shortcut: '02' },
+	{ id: 'skills', label: 'Technical Skills', icon: TerminalIcon, shortcut: '03' },
+	{ id: 'projects', label: 'Selected & Open-Source Projects', icon: FolderGit2Icon, shortcut: '04' },
+	{ id: 'certifications', label: 'Certifications & Credentials', icon: AwardIcon, shortcut: '05' },
+	{ id: 'community', label: 'Open Source & Community', icon: UsersIcon, shortcut: '06' },
+	{ id: 'education', label: 'Education', icon: GraduationCapIcon, shortcut: '07' },
 ]
 
 // Icon mapping for different link types
@@ -96,6 +92,7 @@ export function CommandMenu({ links }: Props) {
 	const [copiedUrl, setCopiedUrl] = React.useState<string | null>(null)
 	const copyTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
 	const { resolvedTheme, setTheme } = useTheme()
+	const { roles, roleId, setRole } = useRole()
 
 	React.useEffect(() => {
 		const down = (e: KeyboardEvent) => {
@@ -321,7 +318,7 @@ export function CommandMenu({ links }: Props) {
 							}}
 						>
 							<PrinterIcon />
-							<span className='flex-1'>Print Resume / Export PDF</span>
+							<span className='flex-1'>Print Tailored CV / Export PDF</span>
 							<CommandShortcut>⌘P</CommandShortcut>
 						</CommandItem>
 
@@ -330,6 +327,29 @@ export function CommandMenu({ links }: Props) {
 							<span className='flex-1'>Scroll to Top of Page</span>
 							<CommandShortcut>↑</CommandShortcut>
 						</CommandItem>
+					</CommandGroup>
+
+					{/* Role tailoring */}
+					<CommandSeparator />
+					<CommandGroup heading='Tailor CV For Role'>
+						{roles.map((r) => {
+							const RoleIcon = ROLE_ICONS[r.id]
+							return (
+								<CommandItem
+									key={r.id}
+									value={`role ${r.label} ${r.hint}`}
+									onSelect={() => {
+										setRole(r.id)
+										setOpen(false)
+									}}
+								>
+									<RoleIcon className={r.id === roleId ? 'text-primary' : 'text-muted-foreground'} />
+									<span className='flex-1'>{r.label}</span>
+									<span className='font-mono text-3xs text-muted-foreground/60 mr-1'>{r.hint}</span>
+									{r.id === roleId && <CheckIcon className='text-primary' />}
+								</CommandItem>
+							)
+						})}
 					</CommandGroup>
 
 					{/* Navigation / Page Sections */}

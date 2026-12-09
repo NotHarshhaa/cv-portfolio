@@ -9,23 +9,25 @@ import { NavigationMenu } from '@/components/navigation-menu'
 import { Corners } from '@/components/frame'
 import { ScrollToTop } from '@/components/scroll-to-top'
 import { CopyButton } from '@/components/copy-button'
-import { SkillsCategorized } from '@/components/skills-categorized'
 import { DownloadResumeButton } from '@/components/download-resume-button'
-import { StatsSection } from '@/components/stats-section'
-import { ProjectsSection } from '@/components/projects-section'
-import { WorkTimeline } from '@/components/work-timeline'
-import { ArchitectureVisualizer } from '@/components/architecture-visualizer'
-import { CorePillars } from '@/components/core-pillars'
-import { FeaturedProducts } from '@/components/featured-products'
 import { CertificationsSection } from '@/components/certifications-section'
 import { CommunityImpactSection } from '@/components/community-impact-section'
 import { ViewsBadge } from '@/components/views-badge'
 import { GithubFollowersBadge } from '@/components/github-followers-badge'
 import { GitHubIcon } from '@/components/icons'
-import { FlipWords } from '@/components/flip-words'
 import { Reveal } from '@/components/motion/reveal'
 import { Button } from '@/components/ui/button'
 import { SiteFooter } from '@/components/site-footer'
+import { RoleProvider } from '@/components/role/role-context'
+import { RoleBadge, RoleSwitcher } from '@/components/role/role-switcher'
+import {
+  RoleExperience,
+  RoleHeadline,
+  RoleProjects,
+  RoleSkills,
+  RoleSummary
+} from '@/components/role/role-sections'
+import { ROLES } from '@/data/roles'
 import { ArrowRightIcon } from 'lucide-react'
 import {
   BracketTitle,
@@ -36,17 +38,11 @@ import {
 
 const MemoizedButtonLink = React.memo(ButtonLink)
 
-const roles = RESUME_DATA.role
-  ? RESUME_DATA.role.split('•')
-      .map((part) => part.trim())
-      .filter(Boolean)
-  : []
-
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: RESUME_DATA.name,
-  jobTitle: RESUME_DATA.role || 'Platform Engineer',
+  jobTitle: ROLES.map((r) => r.label).join(' / '),
   url: RESUME_DATA.personalWebsiteUrl.url,
   email: RESUME_DATA.contact.email.at,
   telephone: RESUME_DATA.contact.tel.phoneNumber,
@@ -55,12 +51,14 @@ const structuredData = {
     addressLocality: RESUME_DATA.location
   },
   sameAs: RESUME_DATA.contact.social.map((social) => social.url),
-  knowsAbout: RESUME_DATA.skills
+  knowsAbout: Array.from(
+    new Set(ROLES.flatMap((r) => r.skillGroups.flatMap((g) => g.skills)))
+  )
 }
 
 export default function Page() {
   return (
-    <>
+    <RoleProvider>
       <a
         href="#main-content"
         className="sr-only z-[60] focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:border focus:border-border focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium"
@@ -108,18 +106,13 @@ export default function Page() {
                       <h1 className="mt-4 font-heading text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl 2xl:text-6xl">
                         <BracketTitle>{data.name}</BracketTitle>
                       </h1>
-                      {roles.length > 0 && (
-                        <div className="mt-2 flex flex-wrap items-baseline gap-x-2 font-heading text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl 2xl:text-4xl">
-                          <FlipWords words={roles} />
-                        </div>
-                      )}
-                      <p className="mt-3 max-w-2xl text-base text-muted-foreground 2xl:max-w-4xl 2xl:text-lg">
-                        {data.about}
-                      </p>
+                      <RoleHeadline />
                     </div>
                   </Reveal>
 
                   <Reveal immediate delay={0.1} className="space-y-4">
+                    <RoleSwitcher className="max-w-3xl pt-1" />
+
                     <a
                       className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-opacity hover:opacity-70 2xl:text-base"
                       href={data.locationLink}
@@ -195,95 +188,37 @@ export default function Page() {
           <Reveal>
             <Frame id="about" className="scroll-mt-28">
             <FrameHeader label="About">
+              <div className="flex items-center gap-3">
+              <RoleBadge />
               <CopyButton
                 text={data.contact.email.at}
                 label={`email (${data.contact.email.at})`}
                 className="print:hidden"
               />
-            </FrameHeader>
-            <FrameBody className="space-y-6">
-              <div className="space-y-4 max-w-4xl 2xl:max-w-5xl">
-                {data.summary
-                  .split(/\n\n+/)
-                  .filter(Boolean)
-                  .map((paragraph) => (
-                    <p
-                      key={paragraph.slice(0, 40)}
-                      className="text-sm leading-relaxed text-muted-foreground sm:text-base 2xl:text-lg 2xl:leading-relaxed"
-                    >
-                      {paragraph.trim()}
-                    </p>
-                  ))}
               </div>
-              <StatsSection />
-            </FrameBody>
-          </Frame>
-          </Reveal>
-
-          <Reveal>
-            <Frame id="pillars" className="scroll-mt-28 overflow-visible">
-            <FrameHeader label="Core Pillars & Capabilities">
-              <span className="font-mono text-2xs text-muted-foreground tabular-nums print:hidden">
-                Platform • AI Infra • MCP • DevOps
-              </span>
             </FrameHeader>
-            <FrameBody className="p-0 sm:p-0 2xl:p-0">
-              <CorePillars />
-            </FrameBody>
-          </Frame>
-          </Reveal>
-
-          <Reveal>
-            <Frame id="products" className="scroll-mt-28 overflow-visible">
-            <FrameHeader label="Featured AI Products & Platforms">
-              <span className="font-mono text-2xs text-muted-foreground tabular-nums print:hidden">
-                Production & Open Source
-              </span>
-            </FrameHeader>
-            <FrameBody className="p-0 sm:p-0 2xl:p-0">
-              <FeaturedProducts />
+            <FrameBody>
+              <RoleSummary />
             </FrameBody>
           </Frame>
           </Reveal>
 
           <Reveal>
             <Frame id="work" className="scroll-mt-28 overflow-visible">
-            <FrameHeader label="Work Experience" />
-            <WorkTimeline work={data.work} />
-          </Frame>
-          </Reveal>
-
-          <Reveal>
-            <Frame id="architecture" className="scroll-mt-28 overflow-visible">
-            <FrameHeader label="Architecture & Topology">
-              <span className="font-mono text-2xs text-muted-foreground tabular-nums print:hidden">
-                Interactive Cloud Canvas
-              </span>
+            <FrameHeader label="Work Experience">
+              <RoleBadge />
             </FrameHeader>
-            <FrameBody className="py-6 sm:py-8">
-              <ArchitectureVisualizer />
-            </FrameBody>
+            <RoleExperience />
           </Frame>
           </Reveal>
 
           <Reveal>
             <Frame id="skills" className="scroll-mt-28">
-            <FrameHeader label="Skills" />
-            <FrameBody>
-              <SkillsCategorized skills={data.skills} />
-            </FrameBody>
-          </Frame>
-          </Reveal>
-
-          <Reveal>
-            <Frame id="certifications" className="scroll-mt-28 overflow-visible">
-            <FrameHeader label="Certifications & Credentials">
-              <span className="font-mono text-2xs text-muted-foreground tabular-nums print:hidden">
-                Verified Industry Credentials
-              </span>
+            <FrameHeader label="Skills">
+              <RoleBadge />
             </FrameHeader>
-            <FrameBody className="p-0 sm:p-0 2xl:p-0">
-              <CertificationsSection certifications={data.certifications} />
+            <FrameBody>
+              <RoleSkills />
             </FrameBody>
           </Frame>
           </Reveal>
@@ -293,9 +228,24 @@ export default function Page() {
               id="projects"
               className="scroll-mt-28 overflow-visible"
             >
-            <FrameHeader label="Projects" />
+            <FrameHeader label="Projects">
+              <RoleBadge />
+            </FrameHeader>
             <FrameBody>
-              <ProjectsSection projects={data.projects} />
+              <RoleProjects />
+            </FrameBody>
+          </Frame>
+          </Reveal>
+
+          <Reveal>
+            <Frame id="certifications" className="scroll-mt-28 overflow-visible">
+            <FrameHeader label="Certifications & Credentials">
+              <span className="font-mono text-2xs text-muted-foreground tabular-nums print:hidden">
+                AI & Cloud Credentials
+              </span>
+            </FrameHeader>
+            <FrameBody className="p-0 sm:p-0 2xl:p-0">
+              <CertificationsSection certifications={data.certifications} />
             </FrameBody>
           </Frame>
           </Reveal>
@@ -338,6 +288,7 @@ export default function Page() {
                     <p className="text-sm text-foreground/90">
                       {education.degree}
                     </p>
+                    {education.description.length > 0 && (
                     <ul className="space-y-1.5 max-w-4xl 2xl:max-w-5xl">
                       {education.description.map((item, i) => (
                         <li
@@ -348,6 +299,7 @@ export default function Page() {
                         </li>
                       ))}
                     </ul>
+                    )}
                   </div>
                 </li>
               ))}
@@ -384,6 +336,6 @@ export default function Page() {
         />
         <ScrollToTop />
       </main>
-    </>
+    </RoleProvider>
   )
 }

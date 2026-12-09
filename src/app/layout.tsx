@@ -30,26 +30,29 @@ const SITE_URL = 'https://cv.harshhaareddy.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: `CV | ${RESUME_DATA.name}`,
+  title: `${RESUME_DATA.name} — AI Engineer · AI DevOps · MLOps | CV`,
   description: `${RESUME_DATA.about}`,
   alternates: {
     canonical: SITE_URL
   },
   keywords: [
-    'Platform Engineer',
-    'Platform Engineering',
-    'DevOps',
-    'AI Infrastructure',
+    'AI Engineer',
+    'Generative AI Engineer',
     'GenAI',
     'AI Agents',
+    'Multi-Agent Systems',
     'Model Context Protocol',
     'MCP',
+    'RAG',
     'LLMOps',
-    'AI Product Development',
+    'AI DevOps Engineer',
+    'AIOps',
+    'MLOps Engineer',
+    'Machine Learning Engineer',
+    'MLflow',
     'Kubernetes',
-    'Terraform',
     'AWS',
-    'Azure'
+    'Terraform'
   ],
   authors: [{ name: RESUME_DATA.name }],
   creator: RESUME_DATA.name,

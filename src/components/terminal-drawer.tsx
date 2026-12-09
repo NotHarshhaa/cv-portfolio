@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { TerminalIcon, XIcon, CornerDownLeftIcon } from 'lucide-react'
 import { RESUME_DATA } from '@/data/resume-data'
 import { useTheme } from 'next-themes'
+import { useRole } from '@/components/role/role-context'
 
 interface TerminalDrawerProps {
   open: boolean
@@ -21,6 +22,7 @@ interface CommandHistoryItem {
 
 export function TerminalDrawer({ open, onOpenChange }: TerminalDrawerProps) {
   const { resolvedTheme, setTheme } = useTheme()
+  const { role, roles, setRole } = useRole()
   const [input, setInput] = useState('')
   const [history, setHistory] = useState<CommandHistoryItem[]>([])
   const [historyIndex, setHistoryIndex] = useState<number>(-1)
@@ -57,10 +59,12 @@ export function TerminalDrawer({ open, onOpenChange }: TerminalDrawerProps) {
               <span>Inspect simulated production Kubernetes workloads</span>
               <span className="text-primary font-semibold">docker ps</span>
               <span>List running microservice and agent containers</span>
+              <span className="text-primary font-semibold">role [ai|devops|ml]</span>
+              <span>Show or switch the role this CV is tailored for</span>
               <span className="text-primary font-semibold">skills</span>
-              <span>View core platform & AI infrastructure stack</span>
+              <span>View skills for the current role</span>
               <span className="text-primary font-semibold">projects</span>
-              <span>List flagship cloud & DevOps repositories</span>
+              <span>List selected projects for the current role</span>
               <span className="text-primary font-semibold">contact</span>
               <span>Display contact endpoints & social links</span>
               <span className="text-primary font-semibold">theme [light|dark]</span>
@@ -79,9 +83,9 @@ export function TerminalDrawer({ open, onOpenChange }: TerminalDrawerProps) {
         output = (
           <div className="space-y-2 text-xs">
             <p className="font-semibold text-foreground">{RESUME_DATA.name}</p>
-            <p className="text-muted-foreground">{RESUME_DATA.role}</p>
+            <p className="text-primary">{role.headline}</p>
             <p className="text-muted-foreground">Location: {RESUME_DATA.location}</p>
-            <p className="text-muted-foreground">{RESUME_DATA.about}</p>
+            <p className="text-muted-foreground">{role.tagline}</p>
           </div>
         )
         break
@@ -91,7 +95,7 @@ export function TerminalDrawer({ open, onOpenChange }: TerminalDrawerProps) {
           output = (
             <pre className="overflow-x-auto text-2xs leading-relaxed text-muted-foreground">
               {`NAME                                    READY   STATUS    RESTARTS   AGE
-idp-gateway-service-7d8b59c4-xj92k      1/1     Running   0          18d
+mcp-gateway-service-7d8b59c4-xj92k      1/1     Running   0          18d
 mcp-agent-orchestrator-6b8f75-pv82l     1/1     Running   0          6d
 argocd-repo-server-5d68d4f9b8-zmn4q     1/1     Running   0          42d
 prometheus-k8s-operator-0               2/2     Running   0          94d
@@ -118,14 +122,48 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
         }
         break
 
+      case 'role': {
+        const aliases: Record<string, (typeof roles)[number]['id']> = {
+          ai: 'ai-engineer',
+          genai: 'ai-engineer',
+          'ai-engineer': 'ai-engineer',
+          devops: 'ai-devops',
+          aiops: 'ai-devops',
+          'ai-devops': 'ai-devops',
+          ml: 'ml-engineer',
+          mlops: 'ml-engineer',
+          'ml-engineer': 'ml-engineer'
+        }
+        const target = args[0] ? aliases[args[0]] : undefined
+        if (args[0] && !target) {
+          output = <p className="text-xs text-destructive">role: unknown role &quot;{args[0]}&quot;. Usage: role [ai|devops|ml]</p>
+        } else if (target) {
+          setRole(target)
+          const next = roles.find((r) => r.id === target)
+          output = <p className="text-xs text-green-500">CV now tailored for {next?.label}</p>
+        } else {
+          output = (
+            <div className="space-y-1 text-xs">
+              {roles.map((r) => (
+                <p key={r.id} className={r.id === role.id ? 'text-primary' : 'text-muted-foreground'}>
+                  {r.id === role.id ? '●' : '○'} {r.label} <span className="opacity-60">— {r.hint}</span>
+                </p>
+              ))}
+            </div>
+          )
+        }
+        break
+      }
+
       case 'skills':
         output = (
           <div className="space-y-1 text-xs">
-            <p className="font-semibold text-foreground">Core Competencies:</p>
-            <p className="text-muted-foreground">Platform: {RESUME_DATA.skills.slice(0, 6).join(', ')}</p>
-            <p className="text-muted-foreground">Cloud & K8s: AWS, Azure, GCP, Kubernetes, Helm, Docker</p>
-            <p className="text-muted-foreground">IaC & CI/CD: Terraform, Ansible, ArgoCD, GitHub Actions</p>
-            <p className="text-muted-foreground">AI & Agents: MLOps, LLMOps, LangGraph, Model Context Protocol (MCP)</p>
+            <p className="font-semibold text-foreground">{role.label} — Core Skills:</p>
+            {role.skillGroups.map((g) => (
+              <p key={g.name} className="text-muted-foreground">
+                <span className="text-foreground">{g.name}:</span> {g.skills.slice(0, 7).join(', ')}
+              </p>
+            ))}
           </div>
         )
         break
@@ -133,7 +171,7 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
       case 'projects':
         output = (
           <div className="space-y-2 text-xs">
-            {RESUME_DATA.projects.slice(0, 6).map((p, idx) => (
+            {role.projects.map((p, idx) => (
               <div key={p.title} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
                 <span className="font-mono text-primary">[{idx + 1}] {p.title}</span>
                 {p.link?.href && (

@@ -4,18 +4,10 @@ import { LinkIcon } from 'lucide-react'
 export const RESUME_DATA = {
   name: 'Harshhaa Vardhan Reddy',
   initials: 'HR',
-  role: 'Platform Engineering • DevOps • AI Infrastructure • GenAI • AI Agents • MCP • LLMOps • AI Product Development',
+  about:
+    'AI Engineer · AI DevOps Engineer · ML / MLOps Engineer — building agentic AI systems, secure MCP platforms, production RAG, cloud-native infrastructure and MLOps tooling.',
   location: 'Hyderabad, India',
   locationLink: 'https://www.google.com/maps/place/Hyderabad',
-  about:
-    'Building scalable developer platforms, production AI infrastructure, autonomous AI agents, MCP ecosystems, and AI products.',
-  summary: `Senior Platform & DevOps Engineer with 5+ years of hands-on experience engineering Internal Developer Platforms (IDPs), declarative infrastructure as code, enterprise DevOps delivery pipelines, production AI infrastructure, and autonomous AI agents.
-
-Specializing in multi-cloud platform automation across AWS and Azure, Kubernetes orchestration, GitOps with ArgoCD, and developer experience workflows that dramatically accelerate software delivery cycles while maintaining 99.99% availability.
-
-Pioneering modern AI Product Development, LLMOps, and Agentic Systems — building custom Model Context Protocol (MCP) servers, multi-agent workflows with LangGraph, high-throughput model inference serving with vLLM and Ollama, vector search retrieval pipelines, and end-to-end user-facing AI products.
-
-Prolific open-source author and technical educator behind 40+ production blueprints, comprehensive documentation portals, and a global engineering community of over 250,000+ developers leveraging real-world DevOps and AI architectures.`,
   avatar: '/assets/avatar.png',
   personalWebsiteUrl: {
     name: 'Portfolio',
@@ -32,7 +24,7 @@ Prolific open-source author and technical educator behind 40+ production bluepri
     },
     tel: {
       name: 'Phone',
-      phoneNumber: '+917995905634'
+      phoneNumber: '+917674877194'
     },
     social: [
       {
@@ -59,188 +51,125 @@ Prolific open-source author and technical educator behind 40+ production bluepri
   },
   education: [
     {
-      school: 'Jawaharlal Nehru Technological University Hyderabad (JNTUH)',
-      degree: 'Bachelor of Technology, Mechanical Engineering',
-      start: 'Jul, 2015',
-      end: 'Jun, 2020',
-      description: [
-        'Built a strong quantitative foundation in engineering principles, systems dynamics, and algorithmic problem-solving.',
-        'Pivoted computational modeling and systems logic into cloud infrastructure, automated delivery pipelines, and platform engineering.',
-        'Led hands-on technical workshops and collaborative engineering initiatives, fostering an enduring commitment to open-source software delivery.'
-      ]
+      school: 'Jawaharlal Nehru Technological University, Hyderabad (JNTUH)',
+      degree: 'Bachelor of Technology (B.Tech), Computer Science and Engineering',
+      start: '2016',
+      end: '2020',
+      description: []
     }
   ],
-  work: [
-    {
-      company: 'Tata Consultancy Services',
-      link: 'https://www.tcs.com',
-      badges: ['Hybrid', 'Platform & AI Engineering'],
-      jobs: [
-        {
-          title: 'Lead DevOps & Platform Engineer',
-          start: 'Mar, 2023',
-          end: 'Present',
-          description: [
-            'Architected and implemented self-service Internal Developer Platform (IDP) templates with ArgoCD and Kubernetes, enabling squads to spin up ephemeral preview environments in minutes and reducing developer onboarding from 3 weeks to under 2 days.',
-            'Engineered enterprise GitOps CI/CD delivery pipelines using GitHub Actions, ArgoCD, and Helm across multi-region AWS and Azure estates, accelerating deployment frequency by 65% while keeping deployment failure rates under 0.1%.',
-            'Spearheaded internal GenAI developer tools and custom Model Context Protocol (MCP) servers, enabling engineering teams to inspect Kubernetes cluster health and cloud resources using natural language agents.',
-            'Provisioned scalable AI infrastructure and LLMOps pipelines for local LLM inference (vLLM/Ollama) and embedding models with optimized container runtimes and GPU cluster scheduling.',
-            'Implemented distributed observability and SRE monitoring across 80+ microservices with Prometheus, Grafana, OpenTelemetry, and Loki, dropping Mean Time to Detection (MTTD) by 45%.',
-            'Governed multi-account AWS and Azure infrastructure via modular Terraform and policy-as-code, executing FinOps resource rightsizing that yielded 28% monthly cloud cost savings.'
-          ]
-        }
-      ]
-    },
-    {
-      company: 'IBM',
-      link: 'https://www.ibm.com',
-      badges: ['Remote', 'Cloud & DevOps'],
-      jobs: [
-        {
-          title: 'DevOps & Cloud Engineer',
-          start: 'Dec, 2021',
-          end: 'Feb, 2023',
-          description: [
-            'Automated multi-tier AWS cloud infrastructure provisioning (VPCs, EKS clusters, RDS Multi-AZ, ALB) using modular Terraform with DynamoDB state locking, eliminating configuration drift.',
-            'Containerized 25+ microservices with multi-stage Docker builds, shrinking artifact image payloads by 65% and significantly accelerating Jenkins automated build and test cycles.',
-            'Configured AWS EKS cluster networking, IAM Roles for Service Accounts (IRSA), ingress controllers, and Horizontal Pod Autoscalers (HPA) for high-traffic services.',
-            'Automated build, test, and release artifact lifecycles with Jenkins and AWS ECR, integrating automated container vulnerability scanning and blue/green deployment patterns.',
-            'Established SRE disaster recovery runbooks and CloudWatch automated alarms with SNS paging, sustaining 99.95% system uptime across client workloads.'
-          ]
-        }
-      ]
-    },
-    {
-      company: 'DEV Community',
-      link: 'https://dev.to/notharshhaa',
-      badges: ['Community', 'Top Author'],
-      jobs: [
-        {
-          title: 'DevOps & AI Technical Writer / Community Lead',
-          start: 'Aug, 2023',
-          end: 'Present',
-          description: [
-            'Authored deep-dive technical articles on DevOps automation, Kubernetes cluster administration, Terraform, GenAI agents, and Model Context Protocol (MCP).',
-            'Recognized as a Top Author and Community Leader with over 150,000+ reads and thousands of community discussions on real-world platform patterns.',
-            'Created step-by-step hands-on tutorials helping engineers transition from traditional operations to modern Platform Engineering and AI systems.'
-          ]
-        }
-      ]
-    },
-    {
-      company: 'Hashnode',
-      link: 'https://hashnode.com/@prodevopsguy',
-      badges: ['Community', 'Ambassador'],
-      jobs: [
-        {
-          title: 'Platform Engineering & AI Content Creator',
-          start: 'Mar, 2022',
-          end: 'Present',
-          description: [
-            'Published comprehensive architectural guides on GitOps, ArgoCD, LLMOps, autonomous AI agents, and production multi-cloud deployments.',
-            'Cultivated a dedicated readership of 100,000+ engineers, delivering production-ready snippets, architecture diagrams, and open-source blueprints.',
-            'Organized community learning challenges around Kubernetes, Terraform IaC, and emerging Agentic AI tooling.'
-          ]
-        }
-      ]
-    }
-  ],
-  skills: [
-    // Platform Engineering & IDP
-    'Platform Engineering',
-    'Internal Developer Platforms (IDP)',
-    'Backstage',
-    'Developer Experience (DevEx)',
-    'GitOps',
-    'ArgoCD',
-    'Self-Service Portals',
-    'Golden Paths',
-
-    // DevOps & CI/CD
-    'DevOps',
-    'CI/CD Pipelines',
-    'GitHub Actions',
-    'Azure DevOps',
-    'GitLab CI',
-    'Jenkins',
-    'Helm',
-    'Argo Rollouts',
-    'Release Automation',
-
-    // AI Infrastructure & LLMOps
-    'AI Infrastructure',
-    'LLMOps',
-    'MLOps',
-    'vLLM',
-    'Ollama',
-    'MLflow',
-    'Vector Databases (Qdrant/Milvus/pgvector)',
-    'RAG Pipelines',
-    'GPU Cluster Management',
-
-    // GenAI, AI Agents & MCP
-    'Generative AI',
-    'AI Agents',
-    'Agentic AI Systems',
-    'Model Context Protocol (MCP)',
-    'Agent2Agent (A2A)',
-    'LangGraph',
-    'LangChain',
-    'Prompt Engineering',
-    'Context Engineering',
-    'Autonomous Workflows',
-    'AI Automation',
-
-    // AI Product Development
-    'AI Product Development',
-    'Full-Stack AI Apps',
-    'FastAPI',
-    'Next.js AI SDK',
-    'Interactive AI Agents',
-    'Tool Calling & Function Calling',
-    'Semantic Search',
-
-    // Cloud & Containers
-    'Kubernetes (EKS/AKS)',
-    'Docker',
-    'AWS',
-    'Azure',
-    'GCP',
-    'Karpenter',
-    'Container Optimization',
-    'Cloud Infrastructure',
-
-    // Infrastructure as Code
-    'Terraform',
-    'OpenTofu',
-    'Ansible',
-    'Infrastructure as Code (IaC)',
-    'Terragrunt',
-    'Policy as Code (OPA)',
-
-    // Observability & SRE
-    'Prometheus',
-    'Grafana',
-    'OpenTelemetry (OTel)',
-    'Loki',
-    'Alertmanager',
-    'Incident Management',
-    'Observability',
-
-    // Languages & Scripting
-    'Python',
-    'Bash / Shell Scripting',
-    'Go (Golang)',
-    'Linux Administration & Networking',
-    'REST & gRPC APIs',
-
-    // Community & Open Source
-    'Open Source Leadership',
-    'Technical Writing',
-    'Community Mentorship',
-    'DevOps Blueprints'
-  ],
+  /** Open-source library — shown under "All Open Source" in the Projects section. */
   projects: [
+    {
+      title: 'Production RAG Platform',
+      techStack: ['RAG', 'Python', 'Hybrid Retrieval', 'LLM Evaluation'],
+      description:
+        'Build, evaluate and operate production-ready RAG applications with document ingestion, hybrid retrieval, grounded responses, evaluation and observability.',
+      link: {
+        label: 'github.com/NotHarshhaa/production-rag-platform',
+        href: 'https://github.com/NotHarshhaa/production-rag-platform'
+      },
+      category: 'GenAI'
+    },
+    {
+      title: 'RepoSage',
+      techStack: ['RAG', 'Python', 'Embeddings', 'LLMs'],
+      description:
+        'Chat with any public GitHub repository using RAG — clone, index and ask questions about a codebase’s architecture, config and workflows in natural language.',
+      link: {
+        label: 'github.com/NotHarshhaa/reposage',
+        href: 'https://github.com/NotHarshhaa/reposage'
+      },
+      category: 'GenAI'
+    },
+    {
+      title: 'PromptDeck',
+      techStack: ['LLMs', 'Prompt Engineering', 'LLM Evaluation', 'TypeScript'],
+      description:
+        'Open-source platform to build, test, compare and evaluate prompts across OpenAI, Claude, Gemini, Groq, Ollama and more in one workspace.',
+      link: {
+        label: 'github.com/NotHarshhaa/promptdeck',
+        href: 'https://github.com/NotHarshhaa/promptdeck'
+      },
+      category: 'LLMOps'
+    },
+    {
+      title: 'ctxlean',
+      techStack: ['LLMs', 'Context Optimization', 'Token Budgeting'],
+      description:
+        'Reduce LLM context bloat, control token usage and improve latency in AI applications without changing the underlying model.',
+      link: {
+        label: 'github.com/NotHarshhaa/ctxlean',
+        href: 'https://github.com/NotHarshhaa/ctxlean'
+      },
+      category: 'LLMOps'
+    },
+    {
+      title: 'DevOps Agent Kit',
+      techStack: ['Go', 'AutoGen', 'LangGraph', 'Kubernetes', 'AI Agents'],
+      description:
+        'AI-powered reasoning for Kubernetes, Argo CD and Prometheus workflows via a Go CLI, pluggable tool bindings and dual agent brains (AutoGen + LangGraph).',
+      link: {
+        label: 'github.com/NotHarshhaa/devops-agent-kit',
+        href: 'https://github.com/NotHarshhaa/devops-agent-kit'
+      },
+      category: 'AI Agents'
+    },
+    {
+      title: 'Argus Agent',
+      techStack: ['AI Agents', 'HITL', 'DevOps', 'Python'],
+      description:
+        'Model-agnostic AI agent for DevOps and production engineering that observes, reasons, proposes and acts with human approval.',
+      link: {
+        label: 'github.com/NotHarshhaa/argus-agent',
+        href: 'https://github.com/NotHarshhaa/argus-agent'
+      },
+      category: 'AI Agents'
+    },
+    {
+      title: 'KubePilot',
+      techStack: ['Multi-Agent Systems', 'Kubernetes', 'AI Agents'],
+      description:
+        'Multi-agent AI platform that helps teams build, deploy, observe, secure and operate Kubernetes applications through specialised agents.',
+      link: {
+        label: 'github.com/NotHarshhaa/kubepilot',
+        href: 'https://github.com/NotHarshhaa/kubepilot'
+      },
+      category: 'AI Agents'
+    },
+    {
+      title: 'DevOps Agent Skills',
+      techStack: ['Agent Skills', 'Claude', 'DevOps', 'Kubernetes'],
+      description:
+        'Reusable agent skills for incident response, infrastructure auditing, Kubernetes, Terraform, CI/CD, observability and security.',
+      link: {
+        label: 'github.com/NotHarshhaa/devops-skills',
+        href: 'https://github.com/NotHarshhaa/devops-skills'
+      },
+      category: 'AI Agents'
+    },
+    {
+      title: 'MLOps Model Monitoring',
+      techStack: ['MLOps', 'MLflow', 'Python', 'Model Monitoring'],
+      description:
+        'End-to-end MLOps reference project for training, tracking, deploying and monitoring machine-learning models in production.',
+      link: {
+        label: 'github.com/NotHarshhaa/mlops-model-monitoring',
+        href: 'https://github.com/NotHarshhaa/mlops-model-monitoring'
+      },
+      category: 'MLOps'
+    },
+    {
+      title: 'Terraform Cost Predictor',
+      techStack: ['Machine Learning', 'Terraform', 'Python', 'FinOps'],
+      description:
+        'ML-powered tool that analyses Terraform configurations and predicts estimated monthly cloud cost before deployment.',
+      link: {
+        label: 'github.com/NotHarshhaa/terraform-cost-predictor',
+        href: 'https://github.com/NotHarshhaa/terraform-cost-predictor'
+      },
+      category: 'MLOps'
+    },
     {
       title: 'Real-Time DevOps Projects Hub',
       techStack: ['AWS', 'Terraform', 'Docker', 'Kubernetes', 'DevOps', 'ArgoCD'],
@@ -250,7 +179,6 @@ Prolific open-source author and technical educator behind 40+ production bluepri
         label: 'projects.prodevopsguytech.com',
         href: 'https://projects.prodevopsguytech.com'
       },
-      isNew: true,
       category: 'Platform & IDP',
       architecture:
         'Next.js web application deployed via automated GitHub Actions CI/CD workflows, backed by modular Terraform configurations for AWS & Azure multi-cloud sandbox environments.',
@@ -267,31 +195,6 @@ Prolific open-source author and technical educator behind 40+ production bluepri
       ]
     },
     {
-      title: 'DevOps Incident & Diagnostics AI Agent',
-      techStack: ['Python', 'LangGraph', 'MCP', 'Kubernetes', 'FastAPI', 'LLMOps'],
-      description:
-        'Autonomous AI agent powered by LangGraph and Model Context Protocol (MCP) to troubleshoot Kubernetes pod failures, inspect cluster logs, and formulate remediation plans.',
-      link: {
-        label: 'github.com/NotHarshhaa',
-        href: 'https://github.com/NotHarshhaa'
-      },
-      isNew: true,
-      category: 'AI Agents & MCP',
-      architecture:
-        'FastAPI orchestration server integrating LangGraph state machine, local vLLM / Ollama inference, and a custom MCP server connecting directly to Kubernetes API and Prometheus metrics.',
-      highlights: [
-        'Autonomous root cause analysis for CrashLoopBackOff and OOMKilled incidents',
-        'Custom MCP server exposing cluster readouts, logs, and metrics to LLM tools',
-        'Multi-step reasoning with human-in-the-loop remediation approval checkpoints',
-        'Semantic log parsing and anomaly detection with vector embeddings'
-      ],
-      metrics: [
-        { label: 'MTTD Reduction', value: '45%' },
-        { label: 'Protocol', value: 'MCP Native' },
-        { label: 'Framework', value: 'LangGraph' }
-      ]
-    },
-    {
       title: 'Ultimate DevOps & Cloud Docs Portal',
       techStack: ['AWS', 'Azure', 'DevOps', 'Docs', 'Platform Engineering'],
       description:
@@ -300,7 +203,6 @@ Prolific open-source author and technical educator behind 40+ production bluepri
         label: 'docs.prodevopsguytech.com',
         href: 'https://docs.prodevopsguytech.com'
       },
-      isNew: true,
       category: 'Knowledge Platform',
       architecture:
         'Automated documentation portal indexed by topic with CI/CD content validation, automated link integrity checking, and markdown parsing.',
@@ -324,7 +226,6 @@ Prolific open-source author and technical educator behind 40+ production bluepri
         label: 'repos.prodevopsguytech.com',
         href: 'https://repos.prodevopsguytech.com'
       },
-      isNew: true,
       category: 'Open Source Hub',
       architecture:
         'Static catalog powered by GitHub API webhooks and automated metadata synchronization to showcase open-source repositories and scripts.',
@@ -347,7 +248,6 @@ Prolific open-source author and technical educator behind 40+ production bluepri
         label: 'github.com/NotHarshhaa/DevOps-Projects',
         href: 'https://github.com/NotHarshhaa/DevOps-Projects'
       },
-      isNew: true,
       category: 'Hands-on Repository',
       architecture:
         'Monorepo containing end-to-end DevOps project implementations with Dockerfiles, Helm charts, Jenkinsfiles, and GitHub Actions workflows.',
@@ -370,7 +270,6 @@ Prolific open-source author and technical educator behind 40+ production bluepri
         label: 'github.com/NotHarshhaa/AWS-Projects',
         href: 'https://github.com/NotHarshhaa/AWS-Projects'
       },
-      isNew: true,
       category: 'Cloud Engineering',
       architecture:
         'AWS infrastructure blueprints provisioned via Terraform modules spanning VPCs, EKS clusters, ECS Fargate, ALB, RDS, and CloudWatch alarms.',
@@ -393,7 +292,6 @@ Prolific open-source author and technical educator behind 40+ production bluepri
         label: 'github.com/NotHarshhaa/into-the-devops',
         href: 'https://github.com/NotHarshhaa/into-the-devops'
       },
-      isNew: true,
       category: 'Technical Guide',
       architecture:
         'Curated technical knowledge base covering real-world scenario questions, architecture trade-offs, and system design for Platform Engineers.',
@@ -416,7 +314,6 @@ Prolific open-source author and technical educator behind 40+ production bluepri
         label: 'github.com/NotHarshhaa/kubernetes-learning-path',
         href: 'https://github.com/NotHarshhaa/kubernetes-learning-path'
       },
-      isNew: true,
       category: 'Container Orchestration',
       architecture:
         'Curriculum repository with step-by-step declarative manifests, Kustomize overlays, and Helm charts for learning Kubernetes cluster administration.',
@@ -439,7 +336,6 @@ Prolific open-source author and technical educator behind 40+ production bluepri
         label: 'github.com/NotHarshhaa/From-Docker-to-Kubernetes',
         href: 'https://github.com/NotHarshhaa/From-Docker-to-Kubernetes'
       },
-      isNew: true,
       category: 'Containers & Microservices',
       architecture:
         'Hands-on tutorial series guiding engineers from multi-stage Dockerfiles and container optimization to Kubernetes cluster manifests.',
@@ -462,7 +358,6 @@ Prolific open-source author and technical educator behind 40+ production bluepri
         label: 'github.com/NotHarshhaa/devops-monitoring-in-a-box',
         href: 'https://github.com/NotHarshhaa/devops-monitoring-in-a-box'
       },
-      isNew: true,
       category: 'Observability & SRE',
       architecture:
         'Full observability stack packaged with Docker Compose and Kubernetes Helm charts, pre-configured with scrape configs and dashboard JSON templates.',
@@ -485,7 +380,6 @@ Prolific open-source author and technical educator behind 40+ production bluepri
         label: 'github.com/NotHarshhaa/AWS-GCP-Azure-Cloud-Projects-Workshop',
         href: 'https://github.com/NotHarshhaa/AWS-GCP-Azure-Cloud-Projects-Workshop'
       },
-      isNew: true,
       category: 'Multi-Cloud Engineering',
       architecture:
         'Multi-provider Terraform workspaces and deployment scripts standardizing networking, compute, and database architectures across AWS, Azure, and GCP.',
@@ -657,7 +551,7 @@ Prolific open-source author and technical educator behind 40+ production bluepri
       title: 'DevOps Interview Questions',
       techStack: ['DevOps', 'Interview', 'Kubernetes', 'Terraform', 'CI/CD'],
       description:
-        '550+ scenario-based DevOps and Platform Engineering interview questions with in-depth technical explanations.',
+        '2,200+ DevOps, SRE and Platform Engineering interview questions with in-depth technical explanations.',
       link: {
         label: 'github.com/NotHarshhaa/DevOps-Interview-Questions',
         href: 'https://github.com/NotHarshhaa/DevOps-Interview-Questions'
@@ -671,7 +565,7 @@ Prolific open-source author and technical educator behind 40+ production bluepri
         'Detailed answers on CI/CD pipelines, GitOps, and cloud security governance'
       ],
       metrics: [
-        { label: 'Questions', value: '550+' },
+        { label: 'Questions', value: '2,200+' },
         { label: 'Community', value: '10k+ Engineers' }
       ]
     },
@@ -694,7 +588,7 @@ Prolific open-source author and technical educator behind 40+ production bluepri
       ],
       metrics: [
         { label: 'Labs', value: '30+ Practice Tasks' },
-        { label: 'Target', value: 'CKA Certified' }
+        { label: 'Target', value: 'CKA Exam' }
       ]
     },
     {
@@ -766,44 +660,34 @@ Prolific open-source author and technical educator behind 40+ production bluepri
   ],
   certifications: [
     {
-      title: 'Certified Kubernetes Administrator (CKA)',
-      issuer: 'Cloud Native Computing Foundation (CNCF)',
-      issueDate: '2023',
-      credentialUrl: 'https://www.cncf.io/certification/cka/',
-      badges: ['CNCF', 'Active'],
-      skills: ['Kubernetes', 'etcd Backup/Restore', 'Cluster Hardening', 'CoreDNS', 'Network Policies']
+      title: 'Claude Certified Architect, Foundations (CCA)',
+      issuer: 'Anthropic',
+      issueDate: '2026',
+      badges: ['Anthropic', 'GenAI']
     },
     {
-      title: 'AWS Certified Solutions Architect – Associate',
-      issuer: 'Amazon Web Services (AWS)',
-      issueDate: '2022',
-      credentialUrl: 'https://aws.amazon.com/certification/',
-      badges: ['AWS', 'Verified'],
-      skills: ['VPC Peering', 'Amazon EKS', 'RDS Multi-AZ', 'IAM Zero-Trust', 'Route53']
+      title: 'Microsoft Certified: Azure AI Engineer (AI-103)',
+      issuer: 'Microsoft',
+      issueDate: '2026',
+      badges: ['Microsoft', 'AI']
     },
     {
-      title: 'HashiCorp Certified: Terraform Associate',
-      issuer: 'HashiCorp',
-      issueDate: '2023',
-      credentialUrl: 'https://www.credly.com',
-      badges: ['HashiCorp', 'IaC'],
-      skills: ['Terraform Modules', 'Remote State Locking', 'Dynamic Blocks', 'IaC Testing']
+      title: 'AWS Certified AI Practitioner (AIF-C01)',
+      issuer: 'Amazon Web Services',
+      issueDate: '2026',
+      badges: ['AWS', 'AI']
     },
     {
-      title: 'Generative AI & LLM Systems Specialization',
-      issuer: 'DeepLearning.AI & AWS',
-      issueDate: '2024',
-      credentialUrl: 'https://www.deeplearning.ai',
-      badges: ['DeepLearning.AI', 'GenAI'],
-      skills: ['LangGraph', 'LangChain', 'Model Context Protocol (MCP)', 'RAG', 'Prompt Tuning']
+      title: 'Google AI Essentials',
+      issuer: 'Google',
+      issueDate: '2026',
+      badges: ['Google', 'AI']
     },
     {
-      title: 'GitHub Actions & CI/CD Automation Specialist',
-      issuer: 'GitHub',
-      issueDate: '2023',
-      credentialUrl: 'https://github.com',
-      badges: ['GitHub', 'CI/CD'],
-      skills: ['OIDC Keyless Auth', 'Custom Action Workflows', 'Self-Hosted Runners', 'Security Scanning']
+      title: 'Generative AI with Large Language Models',
+      issuer: 'DeepLearning.AI',
+      issueDate: '2025',
+      badges: ['DeepLearning.AI', 'GenAI']
     }
   ]
 }
