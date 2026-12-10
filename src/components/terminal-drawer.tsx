@@ -8,6 +8,7 @@ import { TerminalIcon, XIcon, CornerDownLeftIcon } from 'lucide-react'
 import { RESUME_DATA } from '@/data/resume-data'
 import { useTheme } from 'next-themes'
 import { useRole } from '@/components/role/role-context'
+import { resumePdfUrl } from '@/data/roles'
 
 interface TerminalDrawerProps {
   open: boolean
@@ -61,6 +62,8 @@ export function TerminalDrawer({ open, onOpenChange }: TerminalDrawerProps) {
               <span>List running microservice and agent containers</span>
               <span className="text-primary font-semibold">role [ai|devops|ml]</span>
               <span>Show or switch the role this CV is tailored for</span>
+              <span className="text-primary font-semibold">resume</span>
+              <span>Download links for all three resumes (PDF)</span>
               <span className="text-primary font-semibold">skills</span>
               <span>View skills for the current role</span>
               <span className="text-primary font-semibold">projects</span>
@@ -154,6 +157,24 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
         }
         break
       }
+
+      case 'resume':
+      case 'resumes':
+        output = (
+          <div className="space-y-1 text-xs">
+            {roles.map((r) => (
+              <p key={r.id}>
+                <span className={r.id === role.id ? 'text-primary' : 'text-muted-foreground'}>
+                  {r.id === role.id ? '●' : '○'} {r.resume.title}:
+                </span>{' '}
+                <a href={resumePdfUrl(r)} target="_blank" rel="noopener noreferrer" className="text-primary underline">
+                  download PDF
+                </a>
+              </p>
+            ))}
+          </div>
+        )
+        break
 
       case 'skills':
         output = (

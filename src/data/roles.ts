@@ -409,6 +409,7 @@ Combines cloud-native DevOps practice (Kubernetes, AWS, Terraform) with scalable
       }
     ],
     work: WORK['ai-engineer'],
+    resume: { title: 'AI Engineer Resume', docId: '1C9bssGoVaRhsMVmDlp1hv26UKrC_LE3Mzq9BiKM5guM' },
     projects: [P.aegisMcp, P.autoHeal, P.codeGraphRag, P.agentEval, P.mainframeMcp, P.devopsMcp]
   },
   {
@@ -457,6 +458,7 @@ Builds AI-enabled DevOps integrations using MCP servers and agents for infrastru
       }
     ],
     work: WORK['ai-devops'],
+    resume: { title: 'AI DevOps Engineer Resume', docId: '1E_JZ_ZIXSAeFCJjAZ02kYlNZ6IzHKZHB7xNmYobQdWc' },
     projects: [P.mainframeMcp, P.devopsMcp, P.incidentAgent, P.autoHeal, P.monitoringBox, P.toolsInstaller]
   },
   {
@@ -501,9 +503,20 @@ Builds MLOps tooling for reproducible project generation, experiment tracking, m
       }
     ],
     work: WORK['ml-engineer'],
+    resume: { title: 'ML / MLOps Engineer Resume', docId: '1ekBpnz0SybesEsNtotXeVztdAbtW1mdlquMNopVx7pE' },
     projects: [P.mlopsGenerator, P.driftWatchdog, P.mlflowOperator, P.mlCookbook]
   }
 ]
+
+/** Direct PDF download of a role's resume (Google Docs export). */
+export function resumePdfUrl(role: RoleProfile): string {
+  return `https://docs.google.com/document/d/${role.resume.docId}/export?format=pdf`
+}
+
+/** Read-only view of a role's resume in Google Docs. */
+export function resumeViewUrl(role: RoleProfile): string {
+  return `https://docs.google.com/document/d/${role.resume.docId}/view`
+}
 
 export const DEFAULT_ROLE_ID: RoleId = 'ai-engineer'
 

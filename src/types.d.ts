@@ -135,4 +135,6 @@ export interface RoleProfile {
 	work: WorkEntry[]
 	/** Projects selected for this role (shown first, with details). */
 	projects: Project[]
+	/** The tailored resume for this role (a public Google Doc). */
+	resume: { title: string; docId: string }
 }

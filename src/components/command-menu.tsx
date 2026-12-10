@@ -34,12 +34,14 @@ import {
 	FolderGit2Icon,
 	UsersIcon,
 	GraduationCapIcon,
-	HashIcon
+	HashIcon,
+	DownloadIcon
 } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon, TelegramIcon } from '@/components/icons'
 import { useTheme } from 'next-themes'
 import { useRole } from '@/components/role/role-context'
 import { ROLE_ICONS } from '@/components/role/role-switcher'
+import { resumePdfUrl } from '@/data/roles'
 
 interface Link {
 	url: string
@@ -350,6 +352,25 @@ export function CommandMenu({ links }: Props) {
 								</CommandItem>
 							)
 						})}
+					</CommandGroup>
+
+					{/* Resume downloads */}
+					<CommandSeparator />
+					<CommandGroup heading='Download Resume (PDF)'>
+						{roles.map((r) => (
+							<CommandItem
+								key={`resume-${r.id}`}
+								value={`resume download pdf ${r.label}`}
+								onSelect={() => {
+									window.open(resumePdfUrl(r), '_blank', 'noopener,noreferrer')
+									setOpen(false)
+								}}
+							>
+								<DownloadIcon className={r.id === roleId ? 'text-primary' : 'text-muted-foreground'} />
+								<span className='flex-1'>{r.resume.title}</span>
+								<span className='font-mono text-3xs text-muted-foreground/60 mr-1'>PDF</span>
+							</CommandItem>
+						))}
 					</CommandGroup>
 
 					{/* Navigation / Page Sections */}
