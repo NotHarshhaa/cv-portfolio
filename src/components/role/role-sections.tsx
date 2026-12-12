@@ -1,111 +1,39 @@
 'use client'
 
-import { useMemo, useState, type ReactNode } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, FolderGit2Icon, LayersIcon, StarIcon } from 'lucide-react'
-import { FlipWords } from '@/components/flip-words'
-import { WorkTimeline } from '@/components/work-timeline'
-import { ProjectsSection } from '@/components/projects-section'
+import { useMemo, useState } from 'react'
+import { ArrowUpRightIcon, LayersIcon } from 'lucide-react'
+import { BulletList, CvRow, CvRows, StatGrid, Tags } from '@/components/cv-section'
 import { ProjectDeepDive } from '@/components/project-deep-dive'
-import { CountUp } from '@/components/motion/count-up'
-import { HoverMark } from '@/components/hover-mark'
+import { ProjectsSection } from '@/components/projects-section'
+import { Button } from '@/components/ui/button'
 import { RESUME_DATA } from '@/data/resume-data'
 import { cn } from '@/lib/utils'
 import type { Project } from '@/types'
 import { useRole } from './role-context'
-
-/** Cross-fades its children whenever the active role changes. */
-function RoleFade({ children, className }: { children: ReactNode; className?: string }) {
-  const { roleId } = useRole()
-  const reduceMotion = useReducedMotion()
-  return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={roleId}
-        className={className}
-        initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-        transition={{ duration: 0.18, ease: 'easeOut' }}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
-  )
-}
-
-/* ---------------- Hero ---------------- */
-
-export function RoleHeadline() {
-  const { role } = useRole()
-  return (
-    <div>
-      <h2 className="mt-2 font-heading text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl 2xl:text-4xl">
-        <span className="sr-only">Role: </span>
-        {role.headline.split(' — ')[0]}
-        <span className="hidden text-base font-normal text-muted-foreground print:inline">
-          {' — '}
-          {role.headline.split(' — ')[1]}
-        </span>
-      </h2>
-      <div className="mt-1 flex flex-wrap items-baseline gap-x-2 font-heading text-lg font-medium tracking-tight text-muted-foreground sm:text-xl 2xl:text-2xl print:hidden">
-        {/* Keyed so the cycle restarts at the first keyword on role change */}
-        <FlipWords key={role.id} words={role.focus} />
-      </div>
-      <p className="mt-1 hidden font-mono text-xs text-muted-foreground print:block">
-        {role.focus.join(' · ')}
-      </p>
-      <RoleFade>
-        <p className="mt-3 max-w-2xl text-base text-muted-foreground 2xl:max-w-4xl 2xl:text-lg">
-          {role.tagline}
-        </p>
-      </RoleFade>
-    </div>
-  )
-}
 
 /* ---------------- About ---------------- */
 
 export function RoleSummary() {
   const { role } = useRole()
   return (
-    <RoleFade className="space-y-6">
-      <div className="max-w-4xl space-y-4 2xl:max-w-5xl">
-        {role.summary
-          .split(/\n\n+/)
-          .filter(Boolean)
-          .map((paragraph) => (
-            <p
-              key={paragraph.slice(0, 40)}
-              className="text-sm leading-relaxed text-muted-foreground sm:text-base 2xl:text-lg 2xl:leading-relaxed"
-            >
-              {paragraph.trim()}
-            </p>
-          ))}
-      </div>
-      <div className="grid grid-cols-2 border border-border md:grid-cols-4">
-        {role.stats.map((stat, index) => (
-          <div
-            key={stat.label}
-            className={cn(
-              'px-4 py-5 transition-colors hover:bg-muted/30 2xl:px-6 2xl:py-6',
-              index % 2 === 0 && 'border-r border-border',
-              index < 2 && 'border-b border-border md:border-b-0',
-              index < 3 ? 'md:border-r md:border-border' : 'md:border-r-0'
-            )}
-          >
-            <p className="font-mono text-2xl font-semibold tracking-tight text-primary tabular-nums sm:text-3xl 2xl:text-4xl">
-              <CountUp value={stat.value} />
-              {stat.suffix}
-            </p>
-            <p className="mt-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              {stat.label}
-            </p>
-            <p className="mt-0.5 text-xs text-muted-foreground/80">{stat.description}</p>
-          </div>
+    <div className="space-y-5">
+      <p className="font-heading text-2xl leading-snug font-medium tracking-tight text-pretty print:text-lg">
+        {role.tagline}
+      </p>
+      <div className="max-w-[70ch] print:max-w-none space-y-3 leading-relaxed text-pretty">
+        {role.summary.split(/\n\n+/).map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
-    </RoleFade>
+      <Tags items={role.focus} />
+      <StatGrid
+        stats={role.stats.map(({ value, suffix = '', label, description }) => ({
+          value: `${value}${suffix}`,
+          label,
+          description
+        }))}
+      />
+    </div>
   )
 }
 
@@ -114,9 +42,48 @@ export function RoleSummary() {
 export function RoleExperience() {
   const { role } = useRole()
   return (
-    <RoleFade>
-      <WorkTimeline work={role.work} />
-    </RoleFade>
+    <CvRows>
+      {role.work.flatMap(({ company, link, badges, jobs }) =>
+        jobs.map((job) => (
+          <CvRow
+            key={`${company}-${job.title}`}
+            aside={
+              <>
+                <p
+                  className={cn(
+                    'font-medium tabular-nums',
+                    job.end === 'Present' ? 'text-primary' : 'text-foreground'
+                  )}
+                >
+                  {job.start} – {job.end}
+                </p>
+                {badges.map((badge) => (
+                  <p key={badge}>{badge}</p>
+                ))}
+              </>
+            }
+          >
+            <h3 className="text-lg leading-snug font-semibold">{job.title}</h3>
+            <p className="mt-0.5 mb-3 text-muted-foreground">
+              {link ? (
+                <a
+                  href={link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-primary hover:underline"
+                >
+                  {company}
+                  <ArrowUpRightIcon aria-hidden className="size-4 print:hidden" />
+                </a>
+              ) : (
+                company
+              )}
+            </p>
+            <BulletList items={job.description} />
+          </CvRow>
+        ))
+      )}
+    </CvRows>
   )
 }
 
@@ -125,36 +92,20 @@ export function RoleExperience() {
 export function RoleSkills() {
   const { role } = useRole()
   return (
-    <RoleFade>
-      <ul className="-mx-4 -my-6 sm:-mx-6 sm:-my-8 2xl:-mx-8 2xl:-my-9">
-        {role.skillGroups.map((group, index) => (
-          <li
-            key={group.name}
-            className={cn(
-              'grid gap-3 px-4 py-5 sm:grid-cols-[13rem_1fr] sm:gap-6 sm:px-6 xl:grid-cols-[16rem_1fr] 2xl:px-8',
-              index < role.skillGroups.length - 1 && 'border-b border-border'
-            )}
-          >
-            <div className="flex items-baseline gap-3">
-              <span className="font-mono text-3xs tracking-wider text-muted-foreground/50 tabular-nums">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <h3 className="text-sm font-medium">{group.name}</h3>
-            </div>
-            <ul className="flex flex-wrap gap-1.5 2xl:gap-2">
-              {group.skills.map((skill) => (
-                <li
-                  key={skill}
-                  className="cursor-default border border-border/70 bg-muted/30 px-2 py-1 font-mono text-2xs text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/5 hover:text-foreground 2xl:px-2.5 2xl:py-1.5 2xl:text-xs"
-                >
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
-    </RoleFade>
+    <CvRows>
+      {role.skillGroups.map((group) => (
+        <CvRow
+          key={group.name}
+          aside={
+            <h3 className="font-sans text-base leading-snug font-medium tracking-normal text-foreground">
+              {group.name}
+            </h3>
+          }
+        >
+          <Tags items={group.skills} />
+        </CvRow>
+      ))}
+    </CvRows>
   )
 }
 
@@ -172,45 +123,37 @@ export function RoleProjects() {
     return RESUME_DATA.projects.filter((p) => !selected.has(p.title.toLowerCase()))
   }, [role.projects])
 
-  const tabs: { id: ProjectTab; label: string; count: number; icon: typeof StarIcon }[] = [
-    { id: 'selected', label: `Selected for ${role.label}`, count: role.projects.length, icon: StarIcon },
-    { id: 'library', label: 'Open-Source Library', count: library.length, icon: FolderGit2Icon }
+  const tabs: { id: ProjectTab; label: string; count: number }[] = [
+    { id: 'selected', label: 'Selected', count: role.projects.length },
+    { id: 'library', label: 'Open-source library', count: library.length }
   ]
 
   return (
-    <div className="space-y-6">
-      <div role="tablist" aria-label="Project lists" className="flex flex-wrap gap-px border border-border bg-border print:hidden">
-        {tabs.map((t) => {
-          const active = tab === t.id
-          const Icon = t.icon
-          return (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setTab(t.id)}
-              className={cn(
-                'flex flex-1 items-center justify-center gap-2 bg-background px-3 py-2.5 font-mono text-xs transition-colors',
-                active ? 'bg-primary/[0.07] text-primary' : 'text-muted-foreground hover:bg-muted/40 hover:text-foreground'
-              )}
-            >
-              <Icon className="size-3.5" />
-              <span>{t.label}</span>
-              <span className="tabular-nums opacity-60">({t.count})</span>
-            </button>
-          )
-        })}
+    <div className="space-y-4">
+      <div role="group" aria-label="Project lists" className="flex flex-wrap gap-2 print:hidden">
+        {tabs.map((t) => (
+          <Button
+            key={t.id}
+            variant="outline"
+            aria-pressed={tab === t.id}
+            onClick={() => setTab(t.id)}
+            className="aria-pressed:border-primary aria-pressed:text-primary"
+          >
+            {t.label}
+            <span className="text-muted-foreground tabular-nums">{t.count}</span>
+          </Button>
+        ))}
       </div>
 
+      {/* Stays mounted so the selected projects print whichever list is open */}
       <div className={cn(tab !== 'selected' && 'hidden print:block')}>
-        <RoleFade>
-          <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            {role.projects.map((project) => (
-              <SelectedProjectCard key={project.title} project={project} onDeepDive={() => setDeepDive(project)} />
-            ))}
-          </ul>
-        </RoleFade>
+        <CvRows>
+          {role.projects.map((project) => (
+            <CvRow key={project.title} aside={project.category}>
+              <SelectedProject project={project} onDeepDive={() => setDeepDive(project)} />
+            </CvRow>
+          ))}
+        </CvRows>
       </div>
 
       {tab === 'library' && (
@@ -228,93 +171,45 @@ export function RoleProjects() {
   )
 }
 
-function SelectedProjectCard({ project, onDeepDive }: { project: Project; onDeepDive: () => void }) {
+function SelectedProject({ project, onDeepDive }: { project: Project; onDeepDive: () => void }) {
   const link = project.link?.href
   return (
-    <HoverMark
-      as="li"
-      label={link ? 'Open repo' : undefined}
-      disabled={!link}
-      className="h-full border border-border bg-background/60 transition-colors duration-200 hover:border-primary/40"
-      onClick={
-        link
-          ? (e) => {
-              if ((e.target as HTMLElement).closest('a, button')) return
-              if (window.getSelection()?.toString()) return
-              window.open(link, '_blank', 'noopener,noreferrer')
-            }
-          : undefined
-      }
-    >
-      <span
-        aria-hidden
-        className="absolute top-0 left-0 z-20 h-0.5 w-0 bg-primary transition-all duration-300 group-hover/mark:w-full"
-      />
-      <div className="flex h-full flex-col gap-3 px-4 py-5 sm:px-5 sm:py-6">
-        <div className="space-y-1">
-          {project.category && (
-            <p className="font-mono text-3xs uppercase tracking-[0.14em] text-primary">{project.category}</p>
-          )}
+    <div className="space-y-3">
+      <div>
+        <h3 className="text-lg leading-snug font-semibold">
           {link ? (
-            <a
-              href={link}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-start gap-1.5 text-base font-medium transition-colors hover:text-primary"
-            >
+            <a href={link} target="_blank" rel="noreferrer" className="hover:text-primary hover:underline">
               {project.title}
-              <ArrowUpRight className="mt-1 size-3.5 shrink-0 opacity-40 transition-opacity group-hover/mark:opacity-100" />
+              <ArrowUpRightIcon
+                aria-hidden
+                className="ml-1 inline size-4 text-muted-foreground print:hidden"
+              />
             </a>
           ) : (
-            <h3 className="text-base font-medium">{project.title}</h3>
+            project.title
           )}
-          {link && (
-            <p className="hidden font-mono text-xs text-muted-foreground print:block">
-              {link.replace('https://', '')}
-            </p>
-          )}
-        </div>
-
-        <p className="text-sm leading-relaxed text-muted-foreground">{project.description}</p>
-
-        {project.highlights && project.highlights.length > 0 && (
-          <ul className="space-y-1.5">
-            {project.highlights.map((h) => (
-              <li key={h} className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                <span aria-hidden className="mt-1.5 size-1 shrink-0 bg-primary" />
-                <span>{h}</span>
-              </li>
-            ))}
-          </ul>
+        </h3>
+        {link && (
+          <p className="hidden text-sm text-muted-foreground print:block">
+            {link.replace('https://', '')}
+          </p>
         )}
-
-        <div className="mt-auto flex flex-col gap-3 pt-2 sm:flex-row sm:items-end sm:justify-between">
-          <ul className="flex flex-wrap gap-1.5">
-            {project.techStack.map((tag) => (
-              <li
-                key={tag}
-                className="border border-border/60 bg-muted/30 px-2 py-0.5 font-mono text-3xs text-muted-foreground"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-          {project.architecture && (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation()
-                onDeepDive()
-              }}
-              className="inline-flex shrink-0 items-center gap-1.5 self-start border border-border bg-background px-2.5 py-1.5 font-mono text-2xs font-medium tracking-wide text-muted-foreground transition-all hover:border-primary/60 hover:bg-primary/5 hover:text-primary active:scale-95 sm:self-auto print:hidden"
-              aria-label={`View architecture details for ${project.title}`}
-            >
-              <LayersIcon className="size-3" />
-              <span>Architecture</span>
-            </button>
-          )}
-        </div>
+        <p className="mt-1 leading-relaxed text-pretty text-muted-foreground">{project.description}</p>
       </div>
-    </HoverMark>
+      {project.highlights && <BulletList items={project.highlights} />}
+      <Tags items={project.techStack} />
+      {project.architecture && (
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={onDeepDive}
+          aria-label={`View architecture of ${project.title}`}
+          className="print:hidden"
+        >
+          <LayersIcon />
+          Architecture
+        </Button>
+      )}
+    </div>
   )
 }

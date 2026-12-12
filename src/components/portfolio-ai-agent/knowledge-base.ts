@@ -75,7 +75,7 @@ export const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
 
 ${roleLines}
 
-Use the **"Tailor this CV for"** switcher at the top of the page (or type \`role ai|devops|ml\` in the terminal) to see the summary, experience, skills and projects tailored for each one. The URL updates too, so a tailored link can be shared.`,
+Use the **focus** switcher at the top of the page (or type \`role ai|devops|ml\` in the terminal) to see the summary, experience, skills and projects tailored for each one. The URL updates too, so a tailored link can be shared.`,
     citedProjects: [],
     suggestions: [
       'What has he built with AI agents and Model Context Protocol (MCP)?',

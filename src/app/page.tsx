@@ -1,42 +1,20 @@
-import React from 'react'
-import Image from 'next/image'
-import { ButtonLink } from '@/components/button-link'
-import { CommandMenu } from '@/components/command-menu'
-import { GlobeIcon } from 'lucide-react'
 import { data } from '@/constants'
 import { RESUME_DATA } from '@/data/resume-data'
-import { NavigationMenu } from '@/components/navigation-menu'
-import { Corners } from '@/components/frame'
-import { ScrollToTop } from '@/components/scroll-to-top'
-import { CopyButton } from '@/components/copy-button'
-import { DownloadResumeButton } from '@/components/download-resume-button'
+import { ROLES } from '@/data/roles'
 import { CertificationsSection } from '@/components/certifications-section'
+import { CommandMenu } from '@/components/command-menu'
 import { CommunityImpactSection } from '@/components/community-impact-section'
-import { ViewsBadge } from '@/components/views-badge'
-import { GithubFollowersBadge } from '@/components/github-followers-badge'
-import { GitHubIcon } from '@/components/icons'
-import { Reveal } from '@/components/motion/reveal'
-import { Button } from '@/components/ui/button'
-import { SiteFooter } from '@/components/site-footer'
+import { BulletList, CvRow, CvRows, CvSection } from '@/components/cv-section'
+import { CvToolbar } from '@/components/cv-toolbar'
+import { PageOverlays } from '@/components/page-overlays'
+import { Profile } from '@/components/profile'
 import { RoleProvider } from '@/components/role/role-context'
-import { RoleBadge, RoleSwitcher } from '@/components/role/role-switcher'
 import {
   RoleExperience,
-  RoleHeadline,
   RoleProjects,
   RoleSkills,
   RoleSummary
 } from '@/components/role/role-sections'
-import { ROLES } from '@/data/roles'
-import { ArrowRightIcon } from 'lucide-react'
-import {
-  BracketTitle,
-  Frame,
-  FrameBody,
-  FrameHeader
-} from '@/components/frame'
-
-const MemoizedButtonLink = React.memo(ButtonLink)
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -56,12 +34,20 @@ const structuredData = {
   )
 }
 
+const commandLinks = [
+  { url: data.personalWebsiteUrl.url, title: data.personalWebsiteUrl.name },
+  { url: `mailto:${data.contact.email.at}`, title: data.contact.email.name },
+  { url: `tel:${data.contact.tel.phoneNumber}`, title: data.contact.tel.name },
+  ...data.contact.social.map(({ url, name }) => ({ url, title: name })),
+  { url: data.contact.link.url, title: data.contact.link.name }
+]
+
 export default function Page() {
   return (
     <RoleProvider>
       <a
         href="#main-content"
-        className="sr-only z-[60] focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:border focus:border-border focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium"
+        className="sr-only z-60 rounded-xl border border-border bg-card px-4 py-2 font-medium focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Skip to main content
       </a>
@@ -69,273 +55,67 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <NavigationMenu />
-      <main
-        id="main-content"
-        className="site-shell relative scroll-my-12 pt-24 pb-8 xl:pb-12 print:p-12 sm:pt-28"
-      >
-        <div className="flex w-full flex-col gap-4 print:gap-6">
-          <Frame>
-            <FrameHeader label="CV / Resume">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 print:hidden">
-                <GithubFollowersBadge />
-                <ViewsBadge />
-                <span className="font-mono text-2xs text-muted-foreground tabular-nums">
-                  Print ready
-                </span>
-              </div>
-            </FrameHeader>
-            <FrameBody className="py-8 sm:py-10 2xl:py-12">
-              <div className="flex flex-col-reverse items-start gap-6 sm:flex-row sm:items-center sm:justify-between 2xl:gap-10">
-                <div className="flex-1 space-y-4">
-                  <Reveal immediate>
-                    <div>
-                      <div className="inline-flex items-center gap-2.5 border border-primary/30 bg-primary/5 px-3 py-1.5 font-mono text-2xs uppercase tracking-[0.14em] text-primary print:hidden">
-                        <span className="relative flex size-2">
-                          <span
-                            aria-hidden
-                            className="absolute inline-flex size-full animate-ping bg-primary opacity-50"
-                          />
-                          <span
-                            aria-hidden
-                            className="relative inline-flex size-2 bg-primary"
-                          />
-                        </span>
-                        Open to new opportunities
-                      </div>
-                      <h1 className="mt-4 font-heading text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl 2xl:text-6xl">
-                        <BracketTitle>{data.name}</BracketTitle>
-                      </h1>
-                      <RoleHeadline />
-                    </div>
-                  </Reveal>
 
-                  <Reveal immediate delay={0.1} className="space-y-4">
-                    <RoleSwitcher className="max-w-3xl pt-1" />
-
-                    <a
-                      className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-opacity hover:opacity-70 2xl:text-base"
-                      href={data.locationLink}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`View ${data.location} on Google Maps`}
-                    >
-                      <GlobeIcon className="size-4" aria-hidden="true" />
-                      {data.location}
-                    </a>
-
-                    <div className="flex flex-wrap items-center gap-2 pt-1 print:hidden">
-                      <Button asChild>
-                        <a
-                          href={`mailto:${data.contact.email.at}`}
-                          aria-label="Email Harshhaa"
-                        >
-                          <span>Get in Touch</span>
-                          <ArrowRightIcon data-icon="inline-end" />
-                        </a>
-                      </Button>
-                      <DownloadResumeButton />
-                      <MemoizedButtonLink data={data} />
-                    </div>
-                    <div className="hidden flex-wrap gap-x-4 gap-y-1 pt-1 font-mono text-xs text-muted-foreground print:flex">
-                      <span>{data.contact.email.at}</span>
-                      <span>{data.contact.tel.phoneNumber}</span>
-                      <span>{data.personalWebsiteUrl.url}</span>
-                      <span>github.com/NotHarshhaa</span>
-                    </div>
-                  </Reveal>
-                </div>
-
-                <Reveal immediate delay={0.15} className="shrink-0">
-                  <div className="flex flex-col items-center">
-                    <a
-                      href="https://github.com/NotHarshhaa"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block focus:outline-none"
-                      aria-label="Visit GitHub profile"
-                    >
-                      <span className="relative block box-glow">
-                        <Corners />
-                        <div className="relative size-28 overflow-hidden border border-border bg-muted sm:size-32 2xl:size-36">
-                          <Image
-                            src={RESUME_DATA.avatar}
-                            alt={RESUME_DATA.name}
-                            width={144}
-                            height={144}
-                            priority
-                            className="size-full object-cover grayscale-[30%] transition-all duration-500 hover:grayscale-0"
-                          />
-                        </div>
-                      </span>
-                    </a>
-                    <a
-                      href="https://github.com/NotHarshhaa"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2.5 inline-flex items-center gap-1.5 border border-border/70 bg-muted/30 px-2 py-0.5 font-mono text-2xs text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/5 hover:text-primary print:hidden"
-                      title="GitHub Profile"
-                    >
-                      <GitHubIcon className="size-3" />
-                      <span>@NotHarshhaa</span>
-                    </a>
-                  </div>
-                </Reveal>
-              </div>
-            </FrameBody>
-          </Frame>
-
-          <Reveal>
-            <Frame id="about" className="scroll-mt-28">
-            <FrameHeader label="About">
-              <div className="flex items-center gap-3">
-              <RoleBadge />
-              <CopyButton
-                text={data.contact.email.at}
-                label={`email (${data.contact.email.at})`}
-                className="print:hidden"
-              />
-              </div>
-            </FrameHeader>
-            <FrameBody>
-              <RoleSummary />
-            </FrameBody>
-          </Frame>
-          </Reveal>
-
-          <Reveal>
-            <Frame id="work" className="scroll-mt-28 overflow-visible">
-            <FrameHeader label="Work Experience">
-              <RoleBadge />
-            </FrameHeader>
-            <RoleExperience />
-          </Frame>
-          </Reveal>
-
-          <Reveal>
-            <Frame id="skills" className="scroll-mt-28">
-            <FrameHeader label="Skills">
-              <RoleBadge />
-            </FrameHeader>
-            <FrameBody>
-              <RoleSkills />
-            </FrameBody>
-          </Frame>
-          </Reveal>
-
-          <Reveal className="print-force-new-page">
-            <Frame
-              id="projects"
-              className="scroll-mt-28 overflow-visible"
-            >
-            <FrameHeader label="Projects">
-              <RoleBadge />
-            </FrameHeader>
-            <FrameBody>
-              <RoleProjects />
-            </FrameBody>
-          </Frame>
-          </Reveal>
-
-          <Reveal>
-            <Frame id="certifications" className="scroll-mt-28 overflow-visible">
-            <FrameHeader label="Certifications & Credentials">
-              <span className="font-mono text-2xs text-muted-foreground tabular-nums print:hidden">
-                AI & Cloud Credentials
-              </span>
-            </FrameHeader>
-            <FrameBody className="p-0 sm:p-0 2xl:p-0">
-              <CertificationsSection certifications={data.certifications} />
-            </FrameBody>
-          </Frame>
-          </Reveal>
-
-          <Reveal>
-            <Frame id="community" className="scroll-mt-28 overflow-visible">
-            <FrameHeader label="Open Source & Community Impact">
-              <span className="font-mono text-2xs text-muted-foreground tabular-nums print:hidden">
-                250k+ Readers Worldwide
-              </span>
-            </FrameHeader>
-            <FrameBody>
-              <CommunityImpactSection />
-            </FrameBody>
-          </Frame>
-          </Reveal>
-
-          <Reveal>
-            <Frame id="education" className="scroll-mt-28 overflow-visible">
-            <FrameHeader label="Education" />
-            <ul>
-              {data.education.map((education, index) => (
-                <li
-                  key={education.school}
-                  className={
-                    index < data.education.length - 1
-                      ? 'border-b border-border'
-                      : undefined
-                  }
-                >
-                  <div className="space-y-3 px-4 py-6 sm:px-6 sm:py-8">
-                    <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                      <h3 className="text-base font-medium">
-                        {education.school}
-                      </h3>
-                      <time className="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
-                        {education.start} — {education.end}
-                      </time>
-                    </div>
-                    <p className="text-sm text-foreground/90">
-                      {education.degree}
-                    </p>
-                    {education.description.length > 0 && (
-                    <ul className="space-y-1.5 max-w-4xl 2xl:max-w-5xl">
-                      {education.description.map((item, i) => (
-                        <li
-                          key={i}
-                          className="text-sm leading-relaxed text-muted-foreground"
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Frame>
-          </Reveal>
-
-          <SiteFooter />
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-4 px-4 pt-6 sm:px-6 sm:pt-10 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-14 lg:pt-0 print:block print:p-0">
+        <div>
+          <Profile />
         </div>
 
-        <CommandMenu
-          links={[
-            {
-              url: data.personalWebsiteUrl.url,
-              title: data.personalWebsiteUrl.name
-            },
-            {
-              url: `mailto:${data.contact.email.at}`,
-              title: data.contact.email.name
-            },
-            {
-              url: `tel:${data.contact.tel.phoneNumber}`,
-              title: data.contact.tel.name
-            },
-            ...data.contact.social.map((socialMediaLink) => ({
-              url: socialMediaLink.url,
-              title: socialMediaLink.name
-            })),
-            {
-              url: data.contact.link.url,
-              title: data.contact.link.name
-            }
-          ]}
-        />
-        <ScrollToTop />
-      </main>
+        <main id="main-content" className="min-w-0">
+          <CvToolbar />
+          <div className="space-y-12 pt-5 pb-16 print:space-y-6 print:pb-0">
+            <CvSection id="about" title="About">
+              <RoleSummary />
+            </CvSection>
+
+            <CvSection id="work" title="Work experience">
+              <RoleExperience />
+            </CvSection>
+
+            <CvSection id="skills" title="Skills">
+              <RoleSkills />
+            </CvSection>
+
+            <CvSection id="projects" title="Projects">
+              <RoleProjects />
+            </CvSection>
+
+            <CvSection id="certifications" title="Certifications">
+              <CertificationsSection certifications={data.certifications ?? []} />
+            </CvSection>
+
+            <CvSection id="education" title="Education">
+              <CvRows>
+                {data.education.map(({ school, degree, start, end, description }) => (
+                  <CvRow
+                    key={school}
+                    aside={
+                      <p className="font-medium text-foreground tabular-nums">
+                        {start} – {end}
+                      </p>
+                    }
+                  >
+                    <h3 className="text-lg leading-snug font-semibold">{degree}</h3>
+                    <p className="mt-0.5 text-muted-foreground">{school}</p>
+                    {description.length > 0 && (
+                      <div className="mt-3">
+                        <BulletList items={description} />
+                      </div>
+                    )}
+                  </CvRow>
+                ))}
+              </CvRows>
+            </CvSection>
+
+            <CvSection id="community" title="Open source & community">
+              <CommunityImpactSection />
+            </CvSection>
+          </div>
+        </main>
+      </div>
+
+      <PageOverlays />
+      <CommandMenu links={commandLinks} />
     </RoleProvider>
   )
 }

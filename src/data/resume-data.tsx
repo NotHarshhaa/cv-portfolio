@@ -16,7 +16,7 @@ export const RESUME_DATA = {
   contact: {
     link: {
       name: 'Other Links',
-      url: 'https://link.harshhaareddy.com'
+      url: 'https://links.harshhaareddy.com'
     },
     email: {
       name: 'Email',

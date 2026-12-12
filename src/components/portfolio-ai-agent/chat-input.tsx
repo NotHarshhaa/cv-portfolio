@@ -3,7 +3,6 @@
 import React from 'react'
 import { SendIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { PROJECT_COUNT } from './knowledge-base'
 
 interface ChatInputProps {
   value: string
@@ -35,28 +34,21 @@ export function ChatInput({
             type="text"
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            placeholder="Ask about Kubernetes, Terraform, LLMOps, GitOps, or skills..."
+            placeholder="Ask about skills or projects"
             disabled={disabled}
             aria-label="Ask the portfolio agent a question"
-            className="w-full border border-border bg-muted/40 px-3.5 py-2.5 font-sans text-xs text-foreground transition-colors placeholder:text-muted-foreground/70 focus:border-primary focus:bg-background focus:outline-none disabled:opacity-60 sm:text-sm"
+            className="w-full h-11 rounded-xl border border-input bg-card px-4 text-base text-foreground transition-colors placeholder:text-muted-foreground disabled:opacity-60"
           />
         </div>
         <Button
           type="submit"
-          size="sm"
           disabled={!value.trim() || disabled}
-          className="h-10 gap-1.5 px-4 font-mono text-xs font-semibold uppercase"
+          className="gap-2"
         >
-          <SendIcon className="size-3.5" />
-          <span className="hidden sm:inline">Inquire</span>
+          <SendIcon />
+          <span className="hidden sm:inline">Ask</span>
         </Button>
       </form>
-      <div className="mt-2 flex items-center justify-between font-mono text-3xs text-muted-foreground">
-        <span>Press Enter to inquire</span>
-        <span>
-          Context: {PROJECT_COUNT} Projects • IDP &amp; AI Infrastructure
-        </span>
-      </div>
     </div>
   )
 }

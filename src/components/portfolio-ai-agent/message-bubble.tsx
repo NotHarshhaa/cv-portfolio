@@ -48,7 +48,7 @@ export function MessageBubble({
         isAgent ? 'items-start' : 'items-end'
       }`}
     >
-      <div className="flex items-center gap-2 font-mono text-3xs text-muted-foreground">
+      <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <span>{isAgent ? 'Harshhaa Agent' : 'You'}</span>
         <span aria-hidden>•</span>
         <span className="tabular-nums">{message.timestamp}</span>
@@ -58,7 +58,7 @@ export function MessageBubble({
       </div>
 
       <div
-        className={`relative max-w-[92%] border p-3.5 text-xs leading-relaxed sm:p-4 sm:text-sm ${
+        className={`relative max-w-[92%] rounded-2xl border p-4 text-sm leading-relaxed sm:text-base ${
           isAgent
             ? 'border-border bg-card text-card-foreground shadow-xs'
             : 'border-primary/30 bg-primary/5 text-foreground'
@@ -66,7 +66,7 @@ export function MessageBubble({
       >
         {/* Execution reasoning trace */}
         {hasTrace && (
-          <div className="mb-2.5 border-b border-border pb-2 font-mono text-2xs">
+          <div className="mb-2.5 border-b border-border pb-2 text-sm">
             <button
               type="button"
               onClick={() => setTraceOpen((v) => !v)}
@@ -74,7 +74,7 @@ export function MessageBubble({
               aria-expanded={traceOpen}
             >
               <TerminalIcon className="size-3 shrink-0" />
-              <span>Execution Reasoning Trace</span>
+              <span>Reasoning</span>
               <ChevronDownIcon
                 className={`ml-auto size-3 transition-transform duration-200 ${
                   traceOpen ? 'rotate-180' : ''
@@ -116,8 +116,8 @@ export function MessageBubble({
           message.citedProjects &&
           message.citedProjects.length > 0 && (
             <div className="mt-3.5 border-t border-border pt-3">
-              <p className="mb-1.5 font-mono text-3xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Referenced Repositories &amp; Deployments:
+              <p className="mb-1.5 text-sm font-medium">
+                Related projects
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {message.citedProjects.map((p, idx) => (
@@ -126,7 +126,7 @@ export function MessageBubble({
                     href={p.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 border border-border bg-muted/40 px-2 py-1 font-mono text-2xs text-foreground transition-colors hover:border-primary/60 hover:bg-muted"
+                    className="group inline-flex items-center gap-1.5 rounded-lg border border-border bg-muted/40 px-2.5 py-1.5 text-sm text-foreground transition-colors hover:border-primary/60 hover:bg-muted"
                   >
                     <LayersIcon className="size-3 shrink-0 text-primary" />
                     <span>{p.title}</span>
@@ -148,7 +148,7 @@ export function MessageBubble({
             <button
               type="button"
               onClick={() => onCopy(message.id, message.content)}
-              className="inline-flex items-center gap-1 font-mono text-3xs text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {copied ? (
                 <>
@@ -178,7 +178,7 @@ export function MessageBubble({
                 key={suggestion}
                 type="button"
                 onClick={() => onSuggestion(suggestion)}
-                className="inline-flex items-center gap-1 border border-border/70 bg-background/60 px-2 py-1 text-left text-2xs text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                className="inline-flex items-center gap-1 rounded-xl border border-border bg-card px-3 py-2 text-left text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
               >
                 <CornerDownRightIcon className="size-3 shrink-0" />
                 <span>{suggestion}</span>
@@ -202,16 +202,16 @@ export function ThinkingIndicator({
 }: ThinkingIndicatorProps) {
   return (
     <div className="flex flex-col items-start gap-1.5">
-      <div className="font-mono text-3xs text-muted-foreground">
+      <div className="text-sm text-muted-foreground">
         Harshhaa Agent • Retrieving…
       </div>
-      <div className="relative w-full max-w-[92%] border border-border bg-card px-4 py-3 font-mono text-2xs text-muted-foreground shadow-xs">
+      <div className="relative w-full max-w-[92%] rounded-2xl border border-border bg-card px-4 py-3 text-sm text-muted-foreground shadow-xs">
         <div className="flex items-center gap-2">
           <span
             aria-hidden
-            className="size-2 shrink-0 animate-ping bg-primary"
+            className="size-2 shrink-0 animate-pulse rounded-full bg-primary"
           />
-          <span className="text-primary">Executing reasoning trace…</span>
+          <span className="text-primary">Thinking…</span>
         </div>
         <div className="mt-2 space-y-1">
           {steps.slice(0, visibleSteps).map((step, idx) => (

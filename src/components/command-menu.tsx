@@ -11,10 +11,7 @@ import {
 	CommandSeparator,
 	CommandShortcut
 } from '@/components/ui/command'
-import { Button } from './ui/button'
-import { Corners } from '@/components/frame'
 import { 
-	CommandIcon, 
 	SunIcon, 
 	MoonIcon, 
 	MailIcon, 
@@ -57,13 +54,13 @@ const RECENT_STORAGE_KEY = 'recent_pages'
 
 // Portfolio main sections with metadata
 const SECTIONS = [
-	{ id: 'about', label: 'About & Overview', icon: UserIcon, shortcut: '01' },
-	{ id: 'work', label: 'Work Experience', icon: BriefcaseIcon, shortcut: '02' },
-	{ id: 'skills', label: 'Technical Skills', icon: TerminalIcon, shortcut: '03' },
-	{ id: 'projects', label: 'Selected & Open-Source Projects', icon: FolderGit2Icon, shortcut: '04' },
-	{ id: 'certifications', label: 'Certifications & Credentials', icon: AwardIcon, shortcut: '05' },
-	{ id: 'community', label: 'Open Source & Community', icon: UsersIcon, shortcut: '06' },
-	{ id: 'education', label: 'Education', icon: GraduationCapIcon, shortcut: '07' },
+	{ id: 'about', label: 'About & Overview', icon: UserIcon },
+	{ id: 'work', label: 'Work Experience', icon: BriefcaseIcon },
+	{ id: 'skills', label: 'Technical Skills', icon: TerminalIcon },
+	{ id: 'projects', label: 'Selected & Open-Source Projects', icon: FolderGit2Icon },
+	{ id: 'certifications', label: 'Certifications & Credentials', icon: AwardIcon },
+	{ id: 'education', label: 'Education', icon: GraduationCapIcon },
+	{ id: 'community', label: 'Open Source & Community', icon: UsersIcon },
 ]
 
 // Icon mapping for different link types
@@ -144,11 +141,6 @@ export function CommandMenu({ links }: Props) {
 		}
 	}, [])
 
-	const openCommandMenu = () => {
-		window.dispatchEvent(new CustomEvent('close-overlays'))
-		setOpen(true)
-	}
-
 	const handleLinkSelect = (link: Link) => {
 		setOpen(false)
 		if (link.url.startsWith('mailto:') || link.url.startsWith('tel:')) {
@@ -202,215 +194,191 @@ export function CommandMenu({ links }: Props) {
 	}, {})
 
 	return (
-		<>
-			{/* Desktop bottom trigger bar */}
-			<button
-				type='button'
-				onClick={openCommandMenu}
-				className='fixed bottom-0 left-0 right-0 z-40 hidden border-t border-border bg-background/90 backdrop-blur-sm py-1.5 px-4 text-center font-mono text-2xs text-muted-foreground hover:text-foreground hover:bg-muted/30 transition-colors print:hidden right-scroll-bar-position xl:flex items-center justify-center gap-2 cursor-pointer group'
-				style={{ right: 'var(--removed-body-scroll-bar-size, 0px)' }}
-				aria-label='Open command palette'
-			>
-				<span className='size-1.5 bg-primary/80 group-hover:bg-primary transition-colors' />
-				<span>Press</span>
-				<kbd className='pointer-events-none inline-flex h-5 select-none items-center gap-1 border border-border bg-muted/60 px-1.5 font-mono text-3xs font-medium text-foreground group-hover:border-primary/50 transition-colors'>
-					<span>Ctrl</span>
-					<span className='text-muted-foreground/60'>/</span>
-					<span>⌘</span>
-					<span>K</span>
-				</kbd>
-				<span>to open Command Palette</span>
-				<span className='text-muted-foreground/40 hidden 2xl:inline'>{'//'}</span>
-				<span className='text-3xs text-muted-foreground/70 hidden 2xl:inline'>Navigate sections, launch tools, search links</span>
-			</button>
+		<CommandDialog open={open} onOpenChange={setOpen}>
+			<CommandInput placeholder='Search sections, actions, and links' />
 
-			{/* Mobile floating trigger button */}
-			<button
-				type='button'
-				onClick={openCommandMenu}
-				className='fixed right-4 bottom-18 z-50 flex items-center gap-1.5 border border-border bg-background/95 px-2.5 py-1.5 font-mono text-xs shadow-xl backdrop-blur-md hover:border-primary active:bg-muted transition-all print:hidden xl:hidden cursor-pointer group'
-				style={{ right: 'calc(1rem + var(--removed-body-scroll-bar-size, 0px))' }}
-				aria-label='Open command palette'
-			>
-				<Corners className='size-1' />
-				<CommandIcon className='size-3.5 text-primary group-hover:scale-110 transition-transform' />
-				<span className='font-semibold text-2xs tracking-wide text-foreground'>CMD</span>
-				<kbd className='border border-border/80 bg-muted/60 px-1 py-0.5 text-4xs text-muted-foreground'>⌘K</kbd>
-			</button>
+			<CommandList>
+				<CommandEmpty>
+					No matches. Try a section name, action, or link.
+				</CommandEmpty>
 
-			{/* Upgraded Command Dialog */}
-			<CommandDialog open={open} onOpenChange={setOpen}>
-				{/* Terminal Header Bar */}
-				<div className='flex items-center justify-between border-b border-border bg-muted/40 px-3.5 py-2 font-mono text-3xs uppercase tracking-[0.14em] text-muted-foreground select-none'>
-					<div className='flex items-center gap-2'>
-						<span className='relative flex size-2'>
-							<span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75' />
-							<span className='relative inline-flex size-2 rounded-full bg-success' />
-						</span>
-						<span className='text-foreground font-semibold'>HARSHHAA</span>
-						<span className='text-muted-foreground/60'>{'//'}</span>
-						<span>COMMAND PALETTE</span>
-					</div>
-					<div className='flex items-center gap-2 text-3xs text-muted-foreground'>
-						<span className='hidden sm:inline border border-border/80 bg-background/60 px-1.5 py-0.5'>SYS.READY</span>
-						<span className='border border-border/80 bg-background/60 px-1.5 py-0.5'>ESC TO CLOSE</span>
-					</div>
-				</div>
+				{/* System Tools & Actions */}
+				<CommandGroup heading='Tools'>
+					<CommandItem
+						onSelect={() => {
+							setOpen(false)
+							window.dispatchEvent(new CustomEvent('open-ai-agent'))
+						}}
+					>
+						<BotIcon className='text-primary' />
+						<span className='flex-1 font-medium'>Ask Harshhaa’s agent</span>
+						<CommandShortcut>⌘J</CommandShortcut>
+					</CommandItem>
 
-				<CommandInput placeholder='Type a command, search sections, or jump to link...' />
+					<CommandItem
+						onSelect={() => {
+							setOpen(false)
+							window.dispatchEvent(new CustomEvent('open-terminal'))
+						}}
+					>
+						<TerminalIcon />
+						<span className='flex-1 font-medium'>Open terminal</span>
+						<CommandShortcut>`</CommandShortcut>
+					</CommandItem>
 
-				<CommandList>
-					<CommandEmpty>
-						<div className='flex flex-col items-center justify-center py-10 text-center font-mono'>
-							<div className='mb-2 size-8 border border-dashed border-muted-foreground/40 flex items-center justify-center text-muted-foreground'>
-								!
-							</div>
-							<p className='text-xs uppercase tracking-wider text-foreground font-semibold'>NO MATCHING COMMANDS FOUND</p>
-							<p className='mt-1 text-2xs text-muted-foreground'>Try searching for a section name, action, or social link.</p>
-						</div>
-					</CommandEmpty>
+					<CommandItem
+						onSelect={() => {
+							setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
+							setOpen(false)
+						}}
+					>
+						{resolvedTheme === 'dark' ? (
+							<>
+								<SunIcon className='text-warning' />
+								<span className='flex-1'>Switch to light theme</span>
+							</>
+						) : (
+							<>
+								<MoonIcon className='text-muted-foreground' />
+								<span className='flex-1'>Switch to dark theme</span>
+							</>
+						)}
+					</CommandItem>
 
-					{/* System Tools & Actions */}
-					<CommandGroup heading='System Actions & Tools'>
-						<CommandItem
-							onSelect={() => {
-								setOpen(false)
-								window.dispatchEvent(new CustomEvent('open-ai-agent'))
-							}}
-						>
-							<BotIcon className='text-primary' />
-							<span className='flex-1 font-medium'>Ask Harshhaa’s Agent (AI Assistant)</span>
-							<CommandShortcut>⌘J</CommandShortcut>
-						</CommandItem>
+					<CommandItem
+						onSelect={() => {
+							setOpen(false)
+							setTimeout(() => window.print(), 150)
+						}}
+					>
+						<PrinterIcon />
+						<span className='flex-1'>Print this CV</span>
+						<CommandShortcut>⌘P</CommandShortcut>
+					</CommandItem>
 
-						<CommandItem
-							onSelect={() => {
-								setOpen(false)
-								window.dispatchEvent(new CustomEvent('open-terminal'))
-							}}
-						>
-							<TerminalIcon />
-							<span className='flex-1 font-medium'>Open Blueprint Terminal</span>
-							<CommandShortcut>`</CommandShortcut>
-						</CommandItem>
+					<CommandItem onSelect={handleScrollToTop}>
+						<ArrowUpIcon />
+						<span className='flex-1'>Back to top</span>
+						<CommandShortcut>↑</CommandShortcut>
+					</CommandItem>
+				</CommandGroup>
 
-						<CommandItem
-							onSelect={() => {
-								setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
-								setOpen(false)
-							}}
-						>
-							{resolvedTheme === 'dark' ? (
-								<>
-									<SunIcon className='text-warning' />
-									<span className='flex-1'>Switch to Light Theme</span>
-								</>
-							) : (
-								<>
-									<MoonIcon className='text-blue-500' />
-									<span className='flex-1'>Switch to Dark Theme</span>
-								</>
-							)}
-						</CommandItem>
-
-						<CommandItem
-							onSelect={() => {
-								setOpen(false)
-								setTimeout(() => window.print(), 150)
-							}}
-						>
-							<PrinterIcon />
-							<span className='flex-1'>Print Tailored CV / Export PDF</span>
-							<CommandShortcut>⌘P</CommandShortcut>
-						</CommandItem>
-
-						<CommandItem onSelect={handleScrollToTop}>
-							<ArrowUpIcon />
-							<span className='flex-1'>Scroll to Top of Page</span>
-							<CommandShortcut>↑</CommandShortcut>
-						</CommandItem>
-					</CommandGroup>
-
-					{/* Role tailoring */}
-					<CommandSeparator />
-					<CommandGroup heading='Tailor CV For Role'>
-						{roles.map((r) => {
-							const RoleIcon = ROLE_ICONS[r.id]
-							return (
-								<CommandItem
-									key={r.id}
-									value={`role ${r.label} ${r.hint}`}
-									onSelect={() => {
-										setRole(r.id)
-										setOpen(false)
-									}}
-								>
-									<RoleIcon className={r.id === roleId ? 'text-primary' : 'text-muted-foreground'} />
-									<span className='flex-1'>{r.label}</span>
-									<span className='font-mono text-3xs text-muted-foreground/60 mr-1'>{r.hint}</span>
-									{r.id === roleId && <CheckIcon className='text-primary' />}
-								</CommandItem>
-							)
-						})}
-					</CommandGroup>
-
-					{/* Resume downloads */}
-					<CommandSeparator />
-					<CommandGroup heading='Download Resume (PDF)'>
-						{roles.map((r) => (
+				{/* Role tailoring */}
+				<CommandSeparator />
+				<CommandGroup heading='CV focus'>
+					{roles.map((r) => {
+						const RoleIcon = ROLE_ICONS[r.id]
+						return (
 							<CommandItem
-								key={`resume-${r.id}`}
-								value={`resume download pdf ${r.label}`}
+								key={r.id}
+								value={`role ${r.label} ${r.hint}`}
 								onSelect={() => {
-									window.open(resumePdfUrl(r), '_blank', 'noopener,noreferrer')
+									setRole(r.id)
 									setOpen(false)
 								}}
 							>
-								<DownloadIcon className={r.id === roleId ? 'text-primary' : 'text-muted-foreground'} />
-								<span className='flex-1'>{r.resume.title}</span>
-								<span className='font-mono text-3xs text-muted-foreground/60 mr-1'>PDF</span>
+								<RoleIcon className={r.id === roleId ? 'text-primary' : 'text-muted-foreground'} />
+								<span className='flex-1'>{r.label}</span>
+								<span className='mr-1 hidden text-sm text-muted-foreground sm:inline'>{r.hint}</span>
+								{r.id === roleId && <CheckIcon className='text-primary' />}
 							</CommandItem>
-						))}
-					</CommandGroup>
+						)
+					})}
+				</CommandGroup>
 
-					{/* Navigation / Page Sections */}
-					<CommandSeparator />
-					<CommandGroup heading='Jump To Section'>
-						{SECTIONS.map((section) => {
-							const SectionIcon = section.icon
-							return (
+				{/* Resume downloads */}
+				<CommandSeparator />
+				<CommandGroup heading='Download resume (PDF)'>
+					{roles.map((r) => (
+						<CommandItem
+							key={`resume-${r.id}`}
+							value={`resume download pdf ${r.label}`}
+							onSelect={() => {
+								window.open(resumePdfUrl(r), '_blank', 'noopener,noreferrer')
+								setOpen(false)
+							}}
+						>
+							<DownloadIcon className={r.id === roleId ? 'text-primary' : 'text-muted-foreground'} />
+							<span className='flex-1'>{r.resume.title}</span>
+							<span className='mr-1 hidden text-sm text-muted-foreground sm:inline'>PDF</span>
+						</CommandItem>
+					))}
+				</CommandGroup>
+
+				{/* Navigation / Page Sections */}
+				<CommandSeparator />
+				<CommandGroup heading='Go to section'>
+					{SECTIONS.map((section) => {
+						const SectionIcon = section.icon
+						return (
+							<CommandItem
+								key={section.id}
+								onSelect={() => handleSectionSelect(section.id)}
+							>
+								<SectionIcon className='text-muted-foreground' />
+								<span className='flex-1'>{section.label}</span>
+							</CommandItem>
+						)
+					})}
+				</CommandGroup>
+
+				{/* Recently Visited */}
+				{recentPages.length > 0 && (
+					<>
+						<CommandSeparator />
+						<CommandGroup heading='Recently visited'>
+							{recentPages.map((link) => (
 								<CommandItem
-									key={section.id}
-									onSelect={() => handleSectionSelect(section.id)}
+									key={link.url}
+									value={`recent-${link.title}-${link.url}`}
+									onSelect={() => handleLinkSelect(link)}
 								>
-									<SectionIcon className='text-muted-foreground' />
-									<span className='flex-1'>{section.label}</span>
-									<span className='font-mono text-3xs text-muted-foreground/60 mr-1'>#{section.id}</span>
-									<CommandShortcut>{section.shortcut}</CommandShortcut>
+									{getLinkIcon(link.url, link.title)}
+									<span className='flex-1'>{link.title}</span>
+									<button
+										type='button'
+										className='inline-flex size-8 items-center justify-center rounded-lg hover:bg-background text-muted-foreground hover:text-foreground transition-colors'
+										onClick={(e) => handleCopyLink(e, link.url)}
+										aria-label={`Copy ${link.title}`}
+										title='Copy address'
+									>
+										{copiedUrl === link.url ? (
+											<CheckIcon className='h-3 w-3 text-success' />
+										) : (
+											<CopyIcon className='h-3 w-3' />
+										)}
+									</button>
+									<ExternalLinkIcon className='ml-1.5 h-3 w-3 opacity-40' />
 								</CommandItem>
-							)
-						})}
-					</CommandGroup>
+							))}
+						</CommandGroup>
+					</>
+				)}
 
-					{/* Recently Visited */}
-					{recentPages.length > 0 && (
-						<>
+				{/* External Links & Socials */}
+				{Object.entries(grouped)
+					.sort(([a], [b]) => {
+						if (a === 'Contact') return -1
+						if (b === 'Contact') return 1
+						return a.localeCompare(b)
+					})
+					.map(([tag, tagLinks]) => (
+						<React.Fragment key={tag}>
 							<CommandSeparator />
-							<CommandGroup heading='Recently Visited'>
-								{recentPages.map((link) => (
-									<CommandItem
-										key={link.url}
-										value={`recent-${link.title}-${link.url}`}
+							<CommandGroup heading={tag}>
+								{tagLinks.map((link) => (
+									<CommandItem 
+										key={link.url} 
 										onSelect={() => handleLinkSelect(link)}
 									>
 										{getLinkIcon(link.url, link.title)}
 										<span className='flex-1'>{link.title}</span>
 										<button
 											type='button'
-											className='inline-flex h-6 w-6 items-center justify-center border border-border/60 bg-background/50 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors'
+											className='inline-flex size-8 items-center justify-center rounded-lg hover:bg-background text-muted-foreground hover:text-foreground transition-colors'
 											onClick={(e) => handleCopyLink(e, link.url)}
 											aria-label={`Copy ${link.title}`}
-											title='Copy address'
+											title='Copy link'
 										>
 											{copiedUrl === link.url ? (
 												<CheckIcon className='h-3 w-3 text-success' />
@@ -422,71 +390,9 @@ export function CommandMenu({ links }: Props) {
 									</CommandItem>
 								))}
 							</CommandGroup>
-						</>
-					)}
-
-					{/* External Links & Socials */}
-					{Object.entries(grouped)
-						.sort(([a], [b]) => {
-							if (a === 'Contact') return -1
-							if (b === 'Contact') return 1
-							return a.localeCompare(b)
-						})
-						.map(([tag, tagLinks]) => (
-							<React.Fragment key={tag}>
-								<CommandSeparator />
-								<CommandGroup heading={tag}>
-									{tagLinks.map((link) => (
-										<CommandItem 
-											key={link.url} 
-											onSelect={() => handleLinkSelect(link)}
-										>
-											{getLinkIcon(link.url, link.title)}
-											<span className='flex-1'>{link.title}</span>
-											<button
-												type='button'
-												className='inline-flex h-6 w-6 items-center justify-center border border-border/60 bg-background/50 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors'
-												onClick={(e) => handleCopyLink(e, link.url)}
-												aria-label={`Copy ${link.title}`}
-												title='Copy link'
-											>
-												{copiedUrl === link.url ? (
-													<CheckIcon className='h-3 w-3 text-success' />
-												) : (
-													<CopyIcon className='h-3 w-3' />
-												)}
-											</button>
-											<ExternalLinkIcon className='ml-1.5 h-3 w-3 opacity-40' />
-										</CommandItem>
-									))}
-								</CommandGroup>
-							</React.Fragment>
-						))}
-				</CommandList>
-
-				{/* Bottom Keyboard Hint Footer */}
-				<div className='flex items-center justify-between border-t border-border bg-muted/20 px-3.5 py-2 font-mono text-3xs text-muted-foreground select-none'>
-					<div className='flex items-center gap-3'>
-						<span className='flex items-center gap-1'>
-							<kbd className='border border-border bg-background px-1 py-0.5 text-4xs'>↑</kbd>
-							<kbd className='border border-border bg-background px-1 py-0.5 text-4xs'>↓</kbd>
-							<span className='hidden sm:inline'>NAVIGATE</span>
-						</span>
-						<span className='flex items-center gap-1'>
-							<kbd className='border border-border bg-background px-1.5 py-0.5 text-4xs'>↵</kbd>
-							<span>SELECT</span>
-						</span>
-						<span className='hidden sm:flex items-center gap-1'>
-							<kbd className='border border-border bg-background px-1 py-0.5 text-4xs'>ESC</kbd>
-							<span>CLOSE</span>
-						</span>
-					</div>
-					<div className='flex items-center gap-1.5'>
-						<span className='size-1 bg-primary/70' />
-						<span className='tracking-wider text-4xs sm:text-3xs'>SYSTEM v2.6.0</span>
-					</div>
-				</div>
-			</CommandDialog>
-		</>
+						</React.Fragment>
+					))}
+			</CommandList>
+		</CommandDialog>
 	)
 }

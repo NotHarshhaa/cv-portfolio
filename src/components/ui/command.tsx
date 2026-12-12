@@ -2,9 +2,9 @@
 
 import * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
+import { SearchIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Corners } from "@/components/frame"
 import {
   Dialog,
   DialogContent,
@@ -21,7 +21,7 @@ function Command({
     <CommandPrimitive
       data-slot="command"
       className={cn(
-        "flex size-full flex-col overflow-hidden bg-background text-foreground",
+        "flex size-full flex-col overflow-hidden text-foreground",
         className
       )}
       {...props}
@@ -50,12 +50,11 @@ function CommandDialog({
       </DialogHeader>
       <DialogContent
         className={cn(
-          "top-[18%] sm:top-[20%] translate-y-0 overflow-visible p-0 border border-border bg-background/95 backdrop-blur-md shadow-2xl rounded-none w-full max-w-[calc(100%-2rem)] sm:max-w-xl md:max-w-2xl ring-0",
+          "top-[18%] sm:top-[20%] translate-y-0 overflow-hidden p-0 border border-border bg-popover shadow-2xl rounded-2xl w-full max-w-[calc(100%-2rem)] sm:max-w-xl md:max-w-2xl ring-0",
           className
         )}
         showCloseButton={showCloseButton}
       >
-        <Corners />
         <Command className="flex size-full flex-col overflow-hidden bg-transparent">
           {children}
         </Command>
@@ -71,21 +70,19 @@ function CommandInput({
   return (
     <div
       data-slot="command-input-wrapper"
-      className="flex items-center gap-2.5 border-b border-border bg-muted/20 px-3.5 py-3 sm:px-4"
+      className="flex items-center gap-2.5 border-b border-border px-4"
     >
-      <span className="flex size-5 shrink-0 items-center justify-center border border-primary/40 bg-primary/10 text-primary font-mono text-xs font-bold select-none">
-        &gt;
-      </span>
+      <SearchIcon aria-hidden className="size-5 shrink-0 text-muted-foreground" />
       <CommandPrimitive.Input
         data-slot="command-input"
         className={cn(
-          "w-full bg-transparent font-mono text-xs sm:text-sm placeholder:text-muted-foreground/60 text-foreground outline-none",
+          "h-14 w-full bg-transparent text-base placeholder:text-muted-foreground text-foreground outline-none",
           className
         )}
         {...props}
       />
-      <kbd className="hidden sm:inline-flex items-center gap-1 border border-border bg-background px-1.5 py-0.5 font-mono text-3xs text-muted-foreground uppercase select-none">
-        ESC
+      <kbd className="hidden sm:inline-flex rounded-md border border-border px-1.5 py-0.5 text-xs text-muted-foreground select-none">
+        Esc
       </kbd>
     </div>
   )
@@ -114,7 +111,7 @@ function CommandEmpty({
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
-      className={cn("py-10 text-center font-mono text-xs text-muted-foreground", className)}
+      className={cn("py-10 text-center text-muted-foreground", className)}
       {...props}
     />
   )
@@ -128,7 +125,7 @@ function CommandGroup({
     <CommandPrimitive.Group
       data-slot="command-group"
       className={cn(
-        "overflow-hidden p-1 text-foreground **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:font-mono **:[[cmdk-group-heading]]:text-3xs **:[[cmdk-group-heading]]:font-semibold **:[[cmdk-group-heading]]:tracking-[0.14em] **:[[cmdk-group-heading]]:text-muted-foreground **:[[cmdk-group-heading]]:uppercase **:[[cmdk-group-heading]]:border-b **:[[cmdk-group-heading]]:border-border/30 **:[[cmdk-group-heading]]:bg-muted/15 **:[[cmdk-group-heading]]:mb-1",
+        "overflow-hidden p-1 text-foreground **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-sm **:[[cmdk-group-heading]]:text-muted-foreground",
         className
       )}
       {...props}
@@ -158,7 +155,7 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex cursor-pointer items-center gap-2.5 rounded-none px-3 py-2 text-xs sm:text-sm outline-none select-none transition-colors border-l-2 border-transparent aria-selected:border-primary aria-selected:bg-muted/60 aria-selected:text-foreground data-[selected=true]:border-primary data-[selected=true]:bg-muted/60 data-[selected=true]:text-foreground data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "group/command-item relative flex cursor-pointer items-center min-h-11 gap-3 rounded-xl px-3 py-1 text-base outline-none select-none data-[selected=true]:bg-muted data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -176,7 +173,7 @@ function CommandShortcut({
     <span
       data-slot="command-shortcut"
       className={cn(
-        "ml-auto border border-border/80 bg-background/80 px-1.5 py-0.5 font-mono text-3xs tracking-wider text-muted-foreground uppercase group-aria-selected/command-item:border-primary/50 group-aria-selected/command-item:text-primary group-data-[selected=true]/command-item:border-primary/50 group-data-[selected=true]/command-item:text-primary",
+        "ml-auto rounded-md border border-border px-1.5 py-0.5 text-xs text-muted-foreground",
         className
       )}
       {...props}

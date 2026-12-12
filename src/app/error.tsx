@@ -2,7 +2,6 @@
 
 import { useEffect } from 'react'
 import { Button } from '@/components/ui/button'
-import { Frame, FrameBody, FrameHeader } from '@/components/frame'
 import { AlertCircleIcon } from 'lucide-react'
 
 export default function Error({
@@ -17,24 +16,15 @@ export default function Error({
   }, [error])
 
   return (
-    <main className="site-shell flex min-h-screen items-center justify-center py-16">
-      <Frame className="w-full max-w-md">
-        <FrameHeader label="Error" />
-        <FrameBody className="space-y-6 text-center">
-          <AlertCircleIcon className="mx-auto size-10 text-destructive" />
-          <div className="space-y-2">
-            <h1 className="font-heading text-2xl font-semibold tracking-tight">
-              Something went wrong
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              An unexpected error occurred. You can try again.
-            </p>
-          </div>
-          <Button onClick={reset} variant="outline">
-            Try again
-          </Button>
-        </FrameBody>
-      </Frame>
+    <main className="flex min-h-screen items-center justify-center p-4">
+      <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 text-center">
+        <AlertCircleIcon aria-hidden className="mx-auto size-10 text-destructive" />
+        <h1 className="mt-4 text-2xl font-semibold">Something went wrong</h1>
+        <p className="mt-1 mb-6 text-muted-foreground">An unexpected error occurred. You can try again.</p>
+        <Button onClick={reset} variant="outline">
+          Try again
+        </Button>
+      </div>
     </main>
   )
 }

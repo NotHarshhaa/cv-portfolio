@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef } from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
-import { Corners } from '@/components/frame'
 import { Button } from '@/components/ui/button'
 import { TerminalIcon, XIcon, CornerDownLeftIcon } from 'lucide-react'
 import { RESUME_DATA } from '@/data/resume-data'
@@ -51,7 +50,7 @@ export function TerminalDrawer({ open, onOpenChange }: TerminalDrawerProps) {
     switch (cmd) {
       case 'help':
         output = (
-          <div className="space-y-1 text-xs">
+          <div className="space-y-1 text-sm">
             <p className="text-muted-foreground">Available commands:</p>
             <div className="grid grid-cols-[9rem_1fr] gap-x-2 gap-y-1 font-mono pt-1">
               <span className="text-primary font-semibold">whoami</span>
@@ -84,7 +83,7 @@ export function TerminalDrawer({ open, onOpenChange }: TerminalDrawerProps) {
       case 'whoami':
       case 'about':
         output = (
-          <div className="space-y-2 text-xs">
+          <div className="space-y-2 text-sm">
             <p className="font-semibold text-foreground">{RESUME_DATA.name}</p>
             <p className="text-primary">{role.headline}</p>
             <p className="text-muted-foreground">Location: {RESUME_DATA.location}</p>
@@ -106,7 +105,7 @@ grafana-loki-distributor-84c67bf-kx2    1/1     Running   0          94d`}
             </pre>
           )
         } else {
-          output = <p className="text-xs text-destructive">kubectl: subcommand not recognized. Try: kubectl get pods</p>
+          output = <p className="text-sm text-destructive">kubectl: subcommand not recognized. Try: kubectl get pods</p>
         }
         break
 
@@ -121,7 +120,7 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
             </pre>
           )
         } else {
-          output = <p className="text-xs text-destructive">docker: subcommand not recognized. Try: docker ps</p>
+          output = <p className="text-sm text-destructive">docker: subcommand not recognized. Try: docker ps</p>
         }
         break
 
@@ -139,14 +138,14 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
         }
         const target = args[0] ? aliases[args[0]] : undefined
         if (args[0] && !target) {
-          output = <p className="text-xs text-destructive">role: unknown role &quot;{args[0]}&quot;. Usage: role [ai|devops|ml]</p>
+          output = <p className="text-sm text-destructive">role: unknown role &quot;{args[0]}&quot;. Usage: role [ai|devops|ml]</p>
         } else if (target) {
           setRole(target)
           const next = roles.find((r) => r.id === target)
-          output = <p className="text-xs text-green-500">CV now tailored for {next?.label}</p>
+          output = <p className="text-sm text-primary">CV now tailored for {next?.label}</p>
         } else {
           output = (
-            <div className="space-y-1 text-xs">
+            <div className="space-y-1 text-sm">
               {roles.map((r) => (
                 <p key={r.id} className={r.id === role.id ? 'text-primary' : 'text-muted-foreground'}>
                   {r.id === role.id ? '●' : '○'} {r.label} <span className="opacity-60">— {r.hint}</span>
@@ -161,7 +160,7 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
       case 'resume':
       case 'resumes':
         output = (
-          <div className="space-y-1 text-xs">
+          <div className="space-y-1 text-sm">
             {roles.map((r) => (
               <p key={r.id}>
                 <span className={r.id === role.id ? 'text-primary' : 'text-muted-foreground'}>
@@ -178,7 +177,7 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
 
       case 'skills':
         output = (
-          <div className="space-y-1 text-xs">
+          <div className="space-y-1 text-sm">
             <p className="font-semibold text-foreground">{role.label} — Core Skills:</p>
             {role.skillGroups.map((g) => (
               <p key={g.name} className="text-muted-foreground">
@@ -191,7 +190,7 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
 
       case 'projects':
         output = (
-          <div className="space-y-2 text-xs">
+          <div className="space-y-2 text-sm">
             {role.projects.map((p, idx) => (
               <div key={p.title} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
                 <span className="font-mono text-primary">[{idx + 1}] {p.title}</span>
@@ -213,7 +212,7 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
 
       case 'contact':
         output = (
-          <div className="space-y-1 text-xs">
+          <div className="space-y-1 text-sm">
             <p>Email: <a href={`mailto:${RESUME_DATA.contact.email.at}`} className="text-primary underline">{RESUME_DATA.contact.email.at}</a></p>
             <p>Phone: {RESUME_DATA.contact.tel.phoneNumber}</p>
             <p>GitHub: <a href="https://github.com/NotHarshhaa" target="_blank" rel="noopener noreferrer" className="text-primary underline">github.com/NotHarshhaa</a></p>
@@ -226,13 +225,13 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
         if (args.length === 0) {
           const next = resolvedTheme === 'dark' ? 'light' : 'dark'
           setTheme(next)
-          output = <p className="text-xs text-green-500">Theme toggled to {next}</p>
+          output = <p className="text-sm text-primary">Theme toggled to {next}</p>
         } else if (args[0] === 'dark' || args[0] === 'light' || args[0] === 'system') {
           setTheme(args[0])
-          output = <p className="text-xs text-green-500">Theme switched to {args[0]}</p>
+          output = <p className="text-sm text-primary">Theme switched to {args[0]}</p>
         } else {
           output = (
-            <p className="text-xs text-destructive">
+            <p className="text-sm text-destructive">
               theme: invalid argument &quot;{args[0]}&quot;. Usage: theme [light|dark|system]
             </p>
           )
@@ -251,7 +250,7 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
 
       default:
         output = (
-          <p className="text-xs text-destructive">
+          <p className="text-sm text-destructive">
             command not found: {cmd}. Type &quot;help&quot; for a list of valid commands.
           </p>
         )
@@ -293,17 +292,15 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs duration-150 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
         <DialogPrimitive.Content
-          className="fixed bottom-0 left-0 right-0 z-50 mx-auto flex h-[82vh] max-h-[640px] 2xl:max-h-[720px] w-full max-w-4xl 2xl:max-w-5xl min-[1792px]:max-w-6xl flex-col border-t border-border bg-background/95 font-mono shadow-2xl backdrop-blur-md duration-200 outline-none sm:bottom-6 sm:h-[70vh] sm:border data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom"
+          className="fixed bottom-0 left-0 right-0 z-50 mx-auto flex h-[82vh] max-h-[640px] 2xl:max-h-[720px] w-full max-w-4xl 2xl:max-w-5xl min-[1792px]:max-w-6xl flex-col overflow-hidden rounded-t-2xl border-t border-border bg-card font-mono shadow-2xl duration-200 outline-none sm:bottom-6 sm:h-[70vh] sm:rounded-2xl sm:border data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom"
           aria-describedby="terminal-drawer-desc"
         >
-          <Corners />
-
           {/* Terminal Title Bar */}
-          <div className="flex h-11 items-center justify-between border-b border-border bg-muted/40 px-4 sm:px-6">
+          <div className="flex h-13 items-center justify-between border-b border-border bg-muted/40 px-4 sm:px-6">
             <div className="flex items-center gap-2.5">
               <span className="size-2 rounded-full bg-success animate-pulse" />
-              <DialogPrimitive.Title className="text-xs font-semibold tracking-wider uppercase text-foreground">
-                [ harshhaa@cloud-node:~ ]
+              <DialogPrimitive.Title className="text-sm font-medium">
+                harshhaa@cloud-node:~
               </DialogPrimitive.Title>
             </div>
 
@@ -312,7 +309,7 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
                 press ESC or type &apos;exit&apos;
               </span>
               <DialogPrimitive.Close asChild>
-                <Button variant="ghost" size="icon-xs" aria-label="Close terminal">
+                <Button variant="ghost" size="icon-sm" aria-label="Close terminal">
                   <XIcon className="size-3.5" />
                 </Button>
               </DialogPrimitive.Close>
@@ -325,10 +322,10 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
 
           {/* Terminal Content Buffer */}
           <div
-            className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 text-xs"
+            className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 text-sm"
             onClick={() => inputRef.current?.focus()}
           >
-            <div className="rounded border border-border/60 bg-muted/20 p-3 text-2xs leading-relaxed text-muted-foreground">
+            <div className="rounded-xl border border-border bg-muted/20 p-3 text-2xs leading-relaxed text-muted-foreground">
               <p className="font-semibold text-foreground">
                 HARSHHAA VARDHAN REDDY // CLOUD & AGENTIC SYSTEMS CLI
               </p>

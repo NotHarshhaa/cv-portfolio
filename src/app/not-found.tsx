@@ -1,28 +1,18 @@
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { Frame, FrameBody, FrameHeader } from '@/components/frame'
 import { FileQuestionIcon } from 'lucide-react'
 
 export default function NotFound() {
   return (
-    <main className="site-shell flex min-h-screen items-center justify-center py-16">
-      <Frame className="w-full max-w-md">
-        <FrameHeader label="404" />
-        <FrameBody className="space-y-6 text-center">
-          <FileQuestionIcon className="mx-auto size-10 text-muted-foreground" />
-          <div className="space-y-2">
-            <h1 className="font-heading text-2xl font-semibold tracking-tight">
-              Page not found
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              The page you are looking for does not exist.
-            </p>
-          </div>
-          <Button variant="outline" asChild>
-            <Link href="/">Back to CV</Link>
-          </Button>
-        </FrameBody>
-      </Frame>
+    <main className="flex min-h-screen items-center justify-center p-4">
+      <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 text-center">
+        <FileQuestionIcon aria-hidden className="mx-auto size-10 text-muted-foreground" />
+        <h1 className="mt-4 text-2xl font-semibold">Page not found</h1>
+        <p className="mt-1 mb-6 text-muted-foreground">The page you are looking for does not exist.</p>
+        <Button variant="outline" asChild>
+          <Link href="/">Back to CV</Link>
+        </Button>
+      </div>
     </main>
   )
 }

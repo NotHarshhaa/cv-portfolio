@@ -1,7 +1,6 @@
 import React from 'react'
 import { type Metadata } from 'next'
 import { Geist_Mono, Instrument_Sans, Space_Grotesk } from 'next/font/google'
-import { TooltipProvider } from '@/components/ui/tooltip'
 import { RESUME_DATA } from '@/data/resume-data'
 import { cn } from '@/lib/utils'
 import { ThemeProvider } from 'next-themes'
@@ -101,23 +100,20 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       className={cn(
-        'min-h-screen font-sans antialiased',
+        'font-sans',
         instrumentSans.variable,
         spaceGrotesk.variable,
         geistMono.variable
       )}
     >
-      <body className="min-h-screen font-sans antialiased">
-        <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}`}</style>
-        </noscript>
+      <body className="min-h-screen">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          <TooltipProvider>{children}</TooltipProvider>
+          {children}
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />

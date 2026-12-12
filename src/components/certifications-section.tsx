@@ -1,80 +1,43 @@
-'use client'
-
-import React from 'react'
-import { AwardIcon, ArrowUpRightIcon, CheckCircleIcon } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
+import { ArrowUpRightIcon } from 'lucide-react'
+import { CvRow, CvRows, Tags } from '@/components/cv-section'
 import type { CertificationEntry } from '@/types'
 
-interface CertificationsSectionProps {
-  certifications?: CertificationEntry[]
-}
-
-export function CertificationsSection({ certifications }: CertificationsSectionProps) {
-  if (!certifications || certifications.length === 0) return null
-
+export function CertificationsSection({ certifications }: { certifications: CertificationEntry[] }) {
   return (
-    <ul className="grid grid-cols-1 gap-px bg-border md:grid-cols-2 xl:grid-cols-3">
-      {certifications.map((cert) => (
-        <li
-          key={cert.title}
-          className="group flex flex-col bg-background p-4 transition-colors hover:bg-muted/30 sm:p-5 2xl:p-6"
-        >
-          <div className="flex min-w-0 flex-1 items-start gap-3.5">
-            <div className="flex size-9 shrink-0 items-center justify-center border border-border bg-muted/40 text-primary transition-colors group-hover:border-primary/40 group-hover:bg-primary/10">
-              <AwardIcon className="size-4.5" />
-            </div>
-
-            <div className="min-w-0 flex-1 space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-sm font-semibold tracking-tight text-foreground sm:text-base">
-                  {cert.title}
-                </h3>
-                {cert.badges?.map((b) => (
-                  <Badge key={b} variant="secondary" className="font-mono text-3xs">
-                    {b}
-                  </Badge>
-                ))}
+    <CvRows>
+      {certifications.map((cert) => {
+        // The issuer is already shown, so skip badges that repeat it
+        const tags = [
+          ...(cert.badges ?? []).filter((badge) => !cert.issuer.includes(badge)),
+          ...(cert.skills ?? [])
+        ]
+        return (
+          <CvRow
+            key={cert.title}
+            aside={<p className="font-medium text-foreground tabular-nums">{cert.issueDate}</p>}
+          >
+            <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+              <div>
+                <h3 className="text-lg leading-snug font-semibold">{cert.title}</h3>
+                <p className="mt-0.5 text-muted-foreground">{cert.issuer}</p>
+                {cert.credentialUrl && (
+                  <a
+                    href={cert.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Verify credential for ${cert.title}`}
+                    className="mt-1 inline-flex items-center gap-1 text-primary hover:underline"
+                  >
+                    Verify
+                    <ArrowUpRightIcon aria-hidden className="size-4" />
+                  </a>
+                )}
               </div>
-
-              <p className="text-xs text-muted-foreground sm:text-sm">
-                {cert.issuer}
-              </p>
-
-              {cert.skills && cert.skills.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {cert.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="border border-border/60 bg-muted/30 px-2 py-0.5 font-mono text-3xs text-muted-foreground"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              )}
+              <Tags items={tags} />
             </div>
-          </div>
-
-          <div className="mt-4 flex items-center justify-between gap-3 border-t border-border/60 pt-3">
-            <span className="font-mono text-xs text-muted-foreground tabular-nums">
-              {cert.issueDate}
-            </span>
-            {cert.credentialUrl && (
-              <a
-                href={cert.credentialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-mono text-xs text-primary hover:underline"
-                aria-label={`Verify credential for ${cert.title}`}
-              >
-                <CheckCircleIcon className="size-3 text-primary" />
-                <span>Verify</span>
-                <ArrowUpRightIcon className="size-3 opacity-60 transition-opacity group-hover:opacity-100" />
-              </a>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
+          </CvRow>
+        )
+      })}
+    </CvRows>
   )
 }

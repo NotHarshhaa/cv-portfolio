@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Corners } from '@/components/frame'
 import { ExternalLinkIcon, XIcon, CheckIcon, CopyIcon, LayersIcon } from 'lucide-react'
 import type { Project } from '@/types'
 
@@ -52,18 +51,15 @@ export function ProjectDeepDive({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs duration-150 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
         <DialogPrimitive.Content
-          className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xl 2xl:max-w-2xl min-[1792px]:max-w-3xl flex-col border-l border-border bg-background/95 p-6 shadow-2xl backdrop-blur-md duration-200 outline-none sm:p-8 2xl:p-10 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right right-scroll-bar-position"
-          style={{ right: 'var(--removed-body-scroll-bar-size, 0px)' }}
+          className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xl 2xl:max-w-2xl min-[1792px]:max-w-3xl flex-col border-l border-border bg-background p-6 shadow-2xl duration-200 outline-none sm:p-8 2xl:p-10 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right"
           aria-describedby="project-deep-dive-desc"
         >
-          <Corners />
-
           {/* Header */}
           <div className="flex items-start justify-between gap-4 border-b border-border pb-5">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
                 {project.category && (
-                  <span className="font-mono text-3xs tracking-widest text-muted-foreground uppercase">
+                  <span className="text-sm text-muted-foreground">
                     {project.category}
                   </span>
                 )}
@@ -90,12 +86,12 @@ export function ProjectDeepDive({
           <div className="flex-1 space-y-6 overflow-y-auto py-6 pr-1">
             {/* Overview */}
             <div className="space-y-2">
-              <h3 className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
+              <h3 className="text-base font-semibold">
                 Overview
               </h3>
               <p
                 id="project-deep-dive-desc"
-                className="text-sm leading-relaxed text-muted-foreground"
+                className="leading-relaxed"
               >
                 {project.description}
               </p>
@@ -103,12 +99,12 @@ export function ProjectDeepDive({
 
             {/* Architecture Section */}
             {project.architecture && (
-              <div className="space-y-2 rounded-none border border-border/80 bg-muted/30 p-4">
-                <div className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase">
-                  <LayersIcon className="size-3.5 text-primary" />
-                  <span>Architecture & Infrastructure</span>
+              <div className="space-y-2 rounded-2xl border border-border bg-card p-4">
+                <div className="flex items-center gap-2 font-heading font-semibold">
+                  <LayersIcon className="size-4 text-primary" />
+                  <span>Architecture</span>
                 </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">
+                <p className="leading-relaxed">
                   {project.architecture}
                 </p>
               </div>
@@ -117,19 +113,19 @@ export function ProjectDeepDive({
             {/* Metrics */}
             {project.metrics && project.metrics.length > 0 && (
               <div className="space-y-2">
-                <h3 className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
-                  Key Metrics
+                <h3 className="text-base font-semibold">
+                  Key metrics
                 </h3>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {project.metrics.map((metric) => (
                     <div
                       key={metric.label}
-                      className="border border-border bg-card p-3 text-center"
+                      className="rounded-2xl border border-border bg-card p-3"
                     >
-                      <p className="font-mono text-lg font-semibold tabular-nums text-foreground sm:text-xl">
+                      <p className="font-heading text-lg font-semibold">
                         {metric.value}
                       </p>
-                      <p className="mt-0.5 text-2xs text-muted-foreground uppercase">
+                      <p className="mt-0.5 text-sm text-muted-foreground">
                         {metric.label}
                       </p>
                     </div>
@@ -141,16 +137,16 @@ export function ProjectDeepDive({
             {/* Highlights */}
             {project.highlights && project.highlights.length > 0 && (
               <div className="space-y-2">
-                <h3 className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
-                  Engineering Highlights
+                <h3 className="text-base font-semibold">
+                  Highlights
                 </h3>
                 <ul className="space-y-2">
                   {project.highlights.map((highlight, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground"
+                      className="flex items-start gap-2.5 leading-relaxed"
                     >
-                      <span className="mt-1.5 size-1.5 shrink-0 bg-primary" />
+                      <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" />
                       <span>{highlight}</span>
                     </li>
                   ))}
@@ -160,12 +156,12 @@ export function ProjectDeepDive({
 
             {/* Tech Stack */}
             <div className="space-y-2">
-              <h3 className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
+              <h3 className="text-base font-semibold">
                 Technologies
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {project.techStack.map((tech) => (
-                  <Badge key={tech} variant="outline">
+                  <Badge key={tech} variant="secondary">
                     {tech}
                   </Badge>
                 ))}
@@ -174,8 +170,8 @@ export function ProjectDeepDive({
           </div>
 
           {/* Footer Actions */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-            <Button
+          <div className="empty:hidden flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+            {project.link?.href && <Button
               variant="outline"
               size="sm"
               onClick={handleCopy}
@@ -183,16 +179,16 @@ export function ProjectDeepDive({
             >
               {copied ? (
                 <>
-                  <CheckIcon className="size-3.5 text-green-500" />
+                  <CheckIcon className="size-3.5 text-primary" />
                   <span>Copied</span>
                 </>
               ) : (
                 <>
                   <CopyIcon className="size-3.5" />
-                  <span>Copy Link</span>
+                  <span>Copy link</span>
                 </>
               )}
-            </Button>
+            </Button>}
 
             {project.link?.href && (
               <Button size="sm" asChild className="gap-1.5">
@@ -201,7 +197,7 @@ export function ProjectDeepDive({
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <span>Open Resource</span>
+                  <span>Open project</span>
                   <ExternalLinkIcon className="size-3.5" />
                 </a>
               </Button>

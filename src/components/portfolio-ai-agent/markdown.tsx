@@ -28,7 +28,7 @@ export function renderInlineParts(parts: InlinePart[]) {
       return (
         <code
           key={idx}
-          className="border border-border bg-muted/80 px-1.5 py-0.5 font-mono text-2xs text-primary"
+          className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-2xs text-primary"
         >
           {part.text}
         </code>
