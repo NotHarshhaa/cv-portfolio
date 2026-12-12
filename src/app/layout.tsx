@@ -1,6 +1,6 @@
 import React from 'react'
 import { type Metadata } from 'next'
-import { Geist_Mono, Instrument_Sans, Space_Grotesk } from 'next/font/google'
+import { Geist_Mono, Instrument_Sans, Funnel_Display } from 'next/font/google'
 import { RESUME_DATA } from '@/data/resume-data'
 import { cn } from '@/lib/utils'
 import { ThemeProvider } from 'next-themes'
@@ -13,9 +13,9 @@ const instrumentSans = Instrument_Sans({
   variable: '--font-instrument-sans'
 })
 
-const spaceGrotesk = Space_Grotesk({
+const funnelDisplay = Funnel_Display({
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  variable: '--font-funnel-display',
   display: 'swap'
 })
 
@@ -102,7 +102,7 @@ export default function RootLayout({
       className={cn(
         'font-sans',
         instrumentSans.variable,
-        spaceGrotesk.variable,
+        funnelDisplay.variable,
         geistMono.variable
       )}
     >

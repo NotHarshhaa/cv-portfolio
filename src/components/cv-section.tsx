@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { cn } from '@/lib/utils'
 
 export function CvSection({
   id,
@@ -12,7 +11,7 @@ export function CvSection({
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-40 lg:scroll-mt-44">
-      <h2 id={`${id}-title`} className="mb-3 text-xl font-semibold">
+      <h2 id={`${id}-title`} className="mb-5 text-2xl font-semibold sm:text-3xl print:mb-2 print:text-lg">
         {title}
       </h2>
       {children}
@@ -20,32 +19,17 @@ export function CvSection({
   )
 }
 
-export function CvCard({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div
-      className={cn(
-        'rounded-2xl border border-border bg-card print:rounded-none print:border-0 print:bg-transparent',
-        className
-      )}
-    >
-      {children}
-    </div>
-  )
-}
-
-/** A card of rows that all share the same two columns. */
+/** Ruled rows that all share the same two columns. */
 export function CvRows({ children }: { children: ReactNode }) {
   return (
-    <CvCard>
-      <ul className="divide-y divide-border">{children}</ul>
-    </CvCard>
+    <ul className="divide-y divide-border border-y border-border">{children}</ul>
   )
 }
 
 /** Dates or labels on the left, details on the right. */
 export function CvRow({ aside, children }: { aside: ReactNode; children: ReactNode }) {
   return (
-    <li className="grid gap-x-6 gap-y-2 p-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:p-6 print:grid-cols-[8.5rem_minmax(0,1fr)] print:px-0 print:py-3">
+    <li className="grid gap-x-6 gap-y-2 py-6 sm:grid-cols-[10rem_minmax(0,1fr)] sm:py-7 print:grid-cols-[8.5rem_minmax(0,1fr)] print:px-0 print:py-3">
       <div className="text-sm text-muted-foreground sm:pt-0.5">{aside}</div>
       <div className="min-w-0">{children}</div>
     </li>
@@ -102,21 +86,19 @@ export interface Stat {
 
 export function StatGrid({ stats }: { stats: Stat[] }) {
   return (
-    <CvCard className="overflow-hidden">
-      <dl className="-mr-px -mb-px grid grid-cols-2 xl:grid-cols-4 print:grid-cols-4">
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-7 border-t border-border pt-6 xl:grid-cols-4 print:grid-cols-4 print:pt-2">
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="flex flex-col border-r border-b border-border p-5 print:border-0 print:p-0 print:pr-4"
+            className="flex flex-col"
           >
-            <dt className="order-2 mt-1 font-medium">{stat.label}</dt>
-            <dd className="order-1 font-heading text-2xl font-semibold text-primary">{stat.value}</dd>
+            <dt className="order-2 mt-2 font-medium">{stat.label}</dt>
+            <dd className="order-1 font-heading text-4xl leading-none font-semibold text-primary print:text-xl">{stat.value}</dd>
             <dd className="order-3 mt-0.5 text-sm leading-snug text-muted-foreground">
               {stat.description}
             </dd>
           </div>
         ))}
-      </dl>
-    </CvCard>
+    </dl>
   )
 }

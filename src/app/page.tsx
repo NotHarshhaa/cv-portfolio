@@ -56,14 +56,12 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-4 px-4 pt-6 sm:px-6 sm:pt-10 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-14 lg:pt-0 print:block print:p-0">
-        <div>
-          <Profile />
-        </div>
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-6 p-3 sm:p-4 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-14 xl:gap-20 print:block print:p-0">
+        <Profile />
 
         <main id="main-content" className="min-w-0">
           <CvToolbar />
-          <div className="space-y-12 pt-5 pb-16 print:space-y-6 print:pb-0">
+          <div className="space-y-16 pt-8 pb-16 print:space-y-6 print:pb-0">
             <CvSection id="about" title="About">
               <RoleSummary />
             </CvSection>
@@ -95,7 +93,7 @@ export default function Page() {
                       </p>
                     }
                   >
-                    <h3 className="text-lg leading-snug font-semibold">{degree}</h3>
+                    <h3 className="text-xl leading-snug font-semibold">{degree}</h3>
                     <p className="mt-0.5 text-muted-foreground">{school}</p>
                     {description.length > 0 && (
                       <div className="mt-3">

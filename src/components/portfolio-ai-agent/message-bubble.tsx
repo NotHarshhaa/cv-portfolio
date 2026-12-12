@@ -178,7 +178,7 @@ export function MessageBubble({
                 key={suggestion}
                 type="button"
                 onClick={() => onSuggestion(suggestion)}
-                className="inline-flex items-center gap-1 rounded-xl border border-border bg-card px-3 py-2 text-left text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                className="inline-flex items-center gap-1 rounded-xl border border-border bg-card px-3 py-2 text-left text-sm text-muted-foreground transition-colors hover:bg-muted/50 hover:text-primary"
               >
                 <CornerDownRightIcon className="size-3 shrink-0" />
                 <span>{suggestion}</span>
@@ -205,7 +205,7 @@ export function ThinkingIndicator({
       <div className="text-sm text-muted-foreground">
         Harshhaa Agent • Retrieving…
       </div>
-      <div className="relative w-full max-w-[92%] rounded-2xl border border-border bg-card px-4 py-3 text-sm text-muted-foreground shadow-xs">
+      <div className="relative w-full max-w-[92%] rounded-2xl bg-card px-4 py-3 text-sm text-muted-foreground shadow-xs">
         <div className="flex items-center gap-2">
           <span
             aria-hidden

@@ -49,12 +49,12 @@ export function CvToolbar() {
   }, [active])
 
   return (
-    <div className="sticky top-0 z-20 -mx-4 bg-background px-4 pt-4 pb-3 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 lg:pt-8 print:hidden">
+    <div className="sticky top-0 z-20 -mx-3 border-b border-border bg-background px-3 pt-3 sm:-mx-4 sm:px-4 lg:mx-0 lg:px-0 lg:pt-4 print:hidden">
       <RoleSwitcher />
       <nav
         ref={navRef}
         aria-label="CV sections"
-        className="no-scrollbar relative -mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0.5"
+        className="no-scrollbar relative -mx-3 mt-2 -mb-px flex gap-6 overflow-x-auto px-3 sm:mx-0 sm:px-0"
       >
         {SECTIONS.map(({ id, label }) => (
           <a
@@ -62,10 +62,10 @@ export function CvToolbar() {
             href={`#${id}`}
             aria-current={active === id ? 'true' : undefined}
             className={cn(
-              'flex h-10 shrink-0 items-center rounded-full border px-3.5 text-sm font-medium transition-colors',
+              'flex h-11 shrink-0 items-center border-b-2 font-medium transition-colors focus-visible:-outline-offset-2',
               active === id
-                ? 'border-foreground bg-foreground text-background'
-                : 'border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground'
+                ? 'border-primary text-primary'
+                : 'border-transparent text-muted-foreground hover:text-foreground'
             )}
           >
             {label}

@@ -4,37 +4,56 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Same palette as links.harshhaareddy.com */
+/* Shared palette with the links, portfolio and blog sites */
 :root {
   color-scheme: light;
-  --background: oklch(0.975 0.004 150);
-  --foreground: oklch(0.2 0.012 155);
-  --card: oklch(1 0 0);
+  --background: oklch(0.995 0.002 200);
+  --foreground: oklch(0.22 0.025 210);
+  --card: oklch(0.968 0.006 200);
   --popover: oklch(1 0 0);
-  --primary: oklch(0.5 0.115 158);
-  --primary-foreground: oklch(1 0 0);
-  --muted: oklch(0.955 0.008 150);
-  --muted-foreground: oklch(0.49 0.016 155);
+  --primary: oklch(0.46 0.085 205);
+  --primary-foreground: oklch(0.99 0.005 200);
+  --muted: oklch(0.935 0.011 200);
+  --muted-foreground: oklch(0.47 0.022 210);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0.008 150);
-  --input: oklch(0.83 0.012 150);
+  --border: oklch(0.895 0.01 205);
+  --input: oklch(0.81 0.016 205);
   --warning: oklch(0.64 0.15 65);
 }
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.16 0.008 160);
-  --foreground: oklch(0.96 0.005 150);
-  --card: oklch(0.205 0.01 160);
-  --popover: oklch(0.205 0.01 160);
-  --primary: oklch(0.78 0.14 160);
-  --primary-foreground: oklch(0.18 0.03 160);
-  --muted: oklch(0.25 0.012 160);
-  --muted-foreground: oklch(0.72 0.014 155);
+  --background: oklch(0.17 0.014 212);
+  --foreground: oklch(0.96 0.006 200);
+  --card: oklch(0.215 0.017 211);
+  --popover: oklch(0.225 0.018 211);
+  --primary: oklch(0.83 0.095 192);
+  --primary-foreground: oklch(0.2 0.03 210);
+  --muted: oklch(0.262 0.019 211);
+  --muted-foreground: oklch(0.74 0.018 205);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(0.3 0.012 160);
-  --input: oklch(0.38 0.014 160);
+  --border: oklch(0.31 0.018 210);
+  --input: oklch(0.4 0.02 210);
   --warning: oklch(0.8 0.14 75);
+}
+
+/* The deep teal of the portrait's backdrop. Anything placed inside picks up
+   these colours, so ordinary buttons and lists work on it unchanged. */
+@utility panel {
+  color-scheme: dark;
+  --background: oklch(0.3 0.048 210);
+  --foreground: oklch(0.975 0.006 200);
+  --card: oklch(0.35 0.05 209);
+  --muted: oklch(0.4 0.048 208);
+  --muted-foreground: oklch(0.84 0.028 200);
+  --border: oklch(0.43 0.045 208);
+  --input: oklch(0.54 0.045 206);
+  --primary: oklch(0.9 0.065 192);
+  --primary-foreground: oklch(0.25 0.042 210);
+  --ring: var(--primary);
+  --signal: var(--primary);
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 @theme inline {
@@ -68,7 +87,7 @@
   --text-2xs--line-height: 1.5;
 
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-space-grotesk), var(--font-instrument-sans), sans-serif;
+  --font-heading: var(--font-funnel-display), var(--font-instrument-sans), sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -99,7 +118,7 @@
   }
 
   ::selection {
-    background-color: color-mix(in oklch, var(--primary) 30%, transparent);
+    background-color: color-mix(in oklab, var(--primary) 30%, transparent);
   }
 
   :focus-visible {
@@ -142,7 +161,18 @@
     --foreground: black;
     --card: white;
     --muted-foreground: oklch(0.38 0 0);
-    --primary: oklch(0.4 0.1 158);
+    --primary: oklch(0.4 0.08 205);
+    --border: oklch(0.85 0 0);
+  }
+
+  .panel {
+    color-scheme: light;
+    --background: white;
+    --foreground: black;
+    --card: white;
+    --muted: white;
+    --muted-foreground: oklch(0.38 0 0);
+    --primary: oklch(0.4 0.08 205);
     --border: oklch(0.85 0 0);
   }
 

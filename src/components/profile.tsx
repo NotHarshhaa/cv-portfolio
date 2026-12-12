@@ -52,46 +52,55 @@ export function Profile() {
   const [title, specialty] = role.headline.split(' — ')
 
   return (
-    <header className="no-scrollbar lg:sticky lg:top-0 lg:max-h-dvh lg:overflow-y-auto lg:py-8 print:static print:max-h-none print:p-0">
-      <div className="flex items-start justify-between gap-4 print:hidden">
-        <Image
-          src={data.avatar}
-          alt=""
-          width={88}
-          height={88}
-          priority
-          className="size-22 rounded-3xl object-cover"
-        />
+    <header className="panel no-scrollbar relative flex flex-col overflow-hidden rounded-3xl lg:sticky lg:top-4 lg:h-[calc(100dvh-2rem)] lg:overflow-y-auto print:static print:h-auto print:overflow-visible print:rounded-none">
+      {/* The portrait's teal backdrop fades into the panel: sideways on phones, downwards on desktop */}
+      <Image
+        src={data.avatar}
+        alt=""
+        width={704}
+        height={704}
+        priority
+        sizes="(min-width: 1024px) 352px, 60vw"
+        className="absolute top-0 right-0 h-68 w-3/5 max-w-72 object-cover object-top mask-l-from-60% mask-b-from-70% lg:relative lg:h-auto lg:min-h-48 lg:w-full lg:max-w-none lg:flex-1 lg:mask-l-from-100% lg:mask-b-from-60% print:hidden"
+      />
+      <div className="absolute top-4 left-4 z-10 lg:right-4 lg:left-auto print:hidden">
         <PageActions />
       </div>
 
-      <h1 className="mt-5 text-3xl leading-tight font-semibold print:mt-0">{data.name}</h1>
-      <p className="mt-2 text-lg leading-snug font-medium text-primary">{title}</p>
-      <p className="text-muted-foreground">{specialty}</p>
-      <a
-        href={data.locationLink}
-        target="_blank"
-        rel="noreferrer"
-        className="mt-2 inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground hover:underline"
-      >
-        <MapPinIcon aria-hidden className="size-4" />
-        {data.location}
-      </a>
-
-      <div className="mt-5 print:hidden">
-        <DownloadResumeButton />
-        <p className="mt-2 text-center text-sm text-muted-foreground">Open to new opportunities</p>
+      <div className="relative flex min-h-72 flex-col justify-end p-5 pb-0 sm:p-6 sm:pb-0 lg:-mt-16 lg:min-h-0 print:min-h-0 print:p-0">
+        <h1 className="max-w-[9ch] text-4xl leading-[1.02] font-semibold lg:max-w-none print:max-w-none">
+          {data.name}
+        </h1>
+        <p className="mt-2.5 text-lg leading-snug font-medium text-primary">{title}</p>
+        <p className="text-muted-foreground">{specialty}</p>
       </div>
 
-      <ul className="mt-4 overflow-hidden rounded-2xl border border-border bg-card print:mt-2 print:flex print:flex-wrap print:gap-x-5 print:rounded-none print:border-0">
+      <div className="p-5 pt-4 sm:p-6 sm:pt-4 print:p-0">
+        <div className="print:hidden">
+          <DownloadResumeButton />
+        </div>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-muted-foreground">
+          <a
+            href={data.locationLink}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 hover:text-foreground hover:underline"
+          >
+            <MapPinIcon aria-hidden className="size-4" />
+            {data.location}
+          </a>
+          <span className="print:hidden">Open to new opportunities</span>
+        </div>
+
+      <ul className="mt-4 border-t border-border print:mt-2 print:flex print:flex-wrap print:gap-x-5 print:rounded-none print:border-0">
         {CONTACTS.map(({ name, value, url, icon: Icon }) => (
-          <li key={url} className="flex border-b border-border last:border-b-0 print:border-0">
+          <li key={url} className="flex border-b border-border print:border-0">
             <a
               href={url}
               target={url.startsWith('http') ? '_blank' : undefined}
               rel={url.startsWith('http') ? 'noreferrer' : undefined}
               title={name}
-              className="flex min-h-11 min-w-0 flex-1 items-center gap-3 px-4 transition-colors hover:bg-muted focus-visible:-outline-offset-2 print:min-h-0 print:px-0"
+              className="flex min-h-11 min-w-0 flex-1 items-center gap-3 transition-colors hover:text-primary print:min-h-0"
             >
               <Icon aria-hidden className="size-4.5 shrink-0 text-primary print:hidden" />
               <span className="sr-only">{name}: </span>
@@ -102,7 +111,7 @@ export function Profile() {
         ))}
       </ul>
 
-      <ul className="mt-3 grid grid-cols-4 gap-2 print:mt-0 print:flex print:flex-wrap print:gap-x-5">
+      <ul className="mt-4 grid grid-cols-4 gap-2 print:mt-0 print:flex print:flex-wrap print:gap-x-5">
         {social.map(({ name, url, icon: Icon }) => (
           <li key={url}>
             <a
@@ -111,7 +120,7 @@ export function Profile() {
               rel="noreferrer"
               aria-label={name}
               title={name}
-              className="flex h-11 items-center justify-center rounded-2xl border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary print:h-auto print:border-0"
+              className="flex h-11 items-center justify-center rounded-full bg-card transition-colors hover:bg-primary hover:text-primary-foreground print:h-auto print:border-0"
             >
               <Icon className="size-4.5 print:hidden" />
               <span className="hidden print:inline">{bareUrl(url)}</span>
@@ -121,17 +130,18 @@ export function Profile() {
       </ul>
 
       <div className="mt-3 grid grid-cols-2 gap-2 print:hidden">
-        <Button variant="outline" onClick={() => openTool('open-ai-agent')}>
+        <Button variant="secondary" onClick={() => openTool('open-ai-agent')}>
           <BotIcon />
           Ask my agent
         </Button>
-        <Button variant="outline" onClick={() => openTool('open-terminal')}>
+        <Button variant="secondary" onClick={() => openTool('open-terminal')}>
           <TerminalIcon />
           Terminal
         </Button>
       </div>
 
       <ProfileCounts />
+      </div>
     </header>
   )
 }
@@ -164,7 +174,7 @@ function CopyEmailButton() {
       onClick={copy}
       aria-label={copied ? 'Email copied' : 'Copy email'}
       title="Copy email"
-      className="flex size-11 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:-outline-offset-2 print:hidden"
+      className="flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-card hover:text-foreground print:hidden"
     >
       {copied ? <CheckIcon className="size-4 text-primary" /> : <CopyIcon className="size-4" />}
     </button>
@@ -179,8 +189,9 @@ function PageActions() {
   return (
     <div className="relative flex gap-2">
       <Button
-        variant="outline"
+        variant="ghost"
         size="icon-round"
+        className="bg-background/80 text-foreground hover:bg-background dark:hover:bg-background"
         onClick={copy}
         aria-label="Copy link to this CV with the current focus"
         title="Copy link"
@@ -188,8 +199,9 @@ function PageActions() {
         {copied ? <CheckIcon className="text-primary" /> : <Share2Icon />}
       </Button>
       <Button
-        variant="outline"
+        variant="ghost"
         size="icon-round"
+        className="bg-background/80 text-foreground hover:bg-background dark:hover:bg-background"
         onClick={() => openTool('open-command-menu')}
         aria-label="Open command menu"
         title="Command menu (Ctrl K)"
@@ -198,8 +210,9 @@ function PageActions() {
       </Button>
       {/* Icons swap through the `dark` class, which avoids a hydration mismatch. */}
       <Button
-        variant="outline"
+        variant="ghost"
         size="icon-round"
+        className="bg-background/80 text-foreground hover:bg-background dark:hover:bg-background"
         onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
         aria-label="Toggle theme"
         title="Toggle theme"
@@ -209,7 +222,7 @@ function PageActions() {
       </Button>
       <span
         role="status"
-        className="absolute top-full right-0 mt-2 text-sm whitespace-nowrap text-muted-foreground"
+        className="absolute top-full left-0 mt-2 lg:right-0 lg:left-auto text-sm whitespace-nowrap text-muted-foreground"
       >
         {copied ? 'Link copied' : ''}
       </span>

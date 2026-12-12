@@ -144,7 +144,7 @@ export function PortfolioAIAgent({ open, onOpenChange }: PortfolioAIAgentProps) 
                   type="button"
                   onClick={() => handleSend(q.prompt)}
                   disabled={isBusy}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-2 text-sm text-muted-foreground transition-all hover:border-primary/50 hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-2 text-sm text-muted-foreground transition-all hover:bg-muted/50 hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
                 >
                   <SparklesIcon className="size-2.5 shrink-0 text-primary" />
                   <span>{q.label}</span>

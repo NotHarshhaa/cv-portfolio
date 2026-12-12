@@ -37,7 +37,7 @@ export function ChatInput({
             placeholder="Ask about skills or projects"
             disabled={disabled}
             aria-label="Ask the portfolio agent a question"
-            className="w-full h-11 rounded-xl border border-input bg-card px-4 text-base text-foreground transition-colors placeholder:text-muted-foreground disabled:opacity-60"
+            className="w-full h-11 rounded-xl border border-input bg-background px-4 text-base text-foreground transition-colors placeholder:text-muted-foreground disabled:opacity-60"
           />
         </div>
         <Button

@@ -16,11 +16,11 @@ import { useRole } from './role-context'
 export function RoleSummary() {
   const { role } = useRole()
   return (
-    <div className="space-y-5">
-      <p className="font-heading text-2xl leading-snug font-medium tracking-tight text-pretty print:text-lg">
+    <div className="space-y-6">
+      <p className="font-heading text-2xl leading-tight font-medium tracking-tight text-balance sm:text-4xl sm:leading-[1.15] print:text-lg">
         {role.tagline}
       </p>
-      <div className="max-w-[70ch] print:max-w-none space-y-3 leading-relaxed text-pretty">
+      <div className="max-w-[68ch] print:max-w-none space-y-3 text-lg print:text-base leading-relaxed text-pretty">
         {role.summary.split(/\n\n+/).map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -63,7 +63,7 @@ export function RoleExperience() {
               </>
             }
           >
-            <h3 className="text-lg leading-snug font-semibold">{job.title}</h3>
+            <h3 className="text-xl leading-snug font-semibold">{job.title}</h3>
             <p className="mt-0.5 mb-3 text-muted-foreground">
               {link ? (
                 <a
@@ -134,13 +134,13 @@ export function RoleProjects() {
         {tabs.map((t) => (
           <Button
             key={t.id}
-            variant="outline"
+            variant="secondary"
             aria-pressed={tab === t.id}
             onClick={() => setTab(t.id)}
-            className="aria-pressed:border-primary aria-pressed:text-primary"
+            className="rounded-full aria-pressed:bg-primary aria-pressed:text-primary-foreground"
           >
             {t.label}
-            <span className="text-muted-foreground tabular-nums">{t.count}</span>
+            <span className="tabular-nums opacity-70">{t.count}</span>
           </Button>
         ))}
       </div>
@@ -176,7 +176,7 @@ function SelectedProject({ project, onDeepDive }: { project: Project; onDeepDive
   return (
     <div className="space-y-3">
       <div>
-        <h3 className="text-lg leading-snug font-semibold">
+        <h3 className="text-xl leading-snug font-semibold">
           {link ? (
             <a href={link} target="_blank" rel="noreferrer" className="hover:text-primary hover:underline">
               {project.title}

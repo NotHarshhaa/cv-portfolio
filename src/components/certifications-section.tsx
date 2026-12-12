@@ -18,7 +18,7 @@ export function CertificationsSection({ certifications }: { certifications: Cert
           >
             <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
               <div>
-                <h3 className="text-lg leading-snug font-semibold">{cert.title}</h3>
+                <h3 className="text-xl leading-snug font-semibold">{cert.title}</h3>
                 <p className="mt-0.5 text-muted-foreground">{cert.issuer}</p>
                 {cert.credentialUrl && (
                   <a

@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import type { Project } from '@/types'
 
 const fieldClass =
-  'h-11 w-full rounded-xl border border-input bg-card text-base placeholder:text-muted-foreground'
+  'h-11 w-full rounded-xl border border-input bg-background text-base placeholder:text-muted-foreground'
 
 /** Searchable open-source library. */
 export function ProjectsSection({ projects }: { projects: Project[] }) {
@@ -69,7 +69,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
         {visible.map((project) => (
           <li
             key={project.title}
-            className="flex flex-col rounded-2xl border border-border bg-card p-5"
+            className="flex flex-col rounded-2xl bg-card p-5"
           >
             <h3 className="leading-snug font-semibold">
               {project.link ? (

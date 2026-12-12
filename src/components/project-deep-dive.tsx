@@ -99,7 +99,7 @@ export function ProjectDeepDive({
 
             {/* Architecture Section */}
             {project.architecture && (
-              <div className="space-y-2 rounded-2xl border border-border bg-card p-4">
+              <div className="space-y-2 rounded-2xl bg-card p-4">
                 <div className="flex items-center gap-2 font-heading font-semibold">
                   <LayersIcon className="size-4 text-primary" />
                   <span>Architecture</span>
@@ -120,7 +120,7 @@ export function ProjectDeepDive({
                   {project.metrics.map((metric) => (
                     <div
                       key={metric.label}
-                      className="rounded-2xl border border-border bg-card p-3"
+                      className="rounded-2xl bg-card p-3"
                     >
                       <p className="font-heading text-lg font-semibold">
                         {metric.value}
