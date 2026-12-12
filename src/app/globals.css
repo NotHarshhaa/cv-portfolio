@@ -3,6 +3,8 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Wide enough for the side panel and tall enough for the full-width portrait */
+@custom-variant tall (@media (min-width: 64rem) and (min-height: 880px));
 
 /* Shared palette with the links, portfolio and blog sites */
 :root {

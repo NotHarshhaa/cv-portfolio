@@ -61,14 +61,14 @@ export function Profile() {
         height={704}
         priority
         sizes="(min-width: 1024px) 352px, 60vw"
-        className="absolute top-0 right-0 h-68 w-3/5 max-w-72 object-cover object-top mask-l-from-60% mask-b-from-70% lg:relative lg:h-auto lg:min-h-48 lg:w-full lg:max-w-none lg:flex-1 lg:mask-l-from-100% lg:mask-b-from-60% print:hidden"
+        className="absolute top-0 right-0 h-68 w-3/5 max-w-72 object-cover object-top mask-l-from-60% mask-b-from-70% mask-b-to-97% mask-no-repeat tall:relative tall:h-auto tall:min-h-48 tall:w-full tall:max-w-none tall:flex-1 tall:mask-l-from-100% tall:mask-b-from-60% print:hidden"
       />
-      <div className="absolute top-4 left-4 z-10 lg:right-4 lg:left-auto print:hidden">
+      <div className="absolute top-4 left-4 z-10 tall:right-4 tall:left-auto print:hidden">
         <PageActions />
       </div>
 
-      <div className="relative flex min-h-72 flex-col justify-end p-5 pb-0 sm:p-6 sm:pb-0 lg:-mt-16 lg:min-h-0 print:min-h-0 print:p-0">
-        <h1 className="max-w-[9ch] text-4xl leading-[1.02] font-semibold lg:max-w-none print:max-w-none">
+      <div className="relative flex min-h-72 flex-col justify-end p-5 pb-0 sm:p-6 sm:pb-0 tall:-mt-16 tall:min-h-0 print:min-h-0 print:p-0">
+        <h1 className="max-w-[9ch] text-4xl leading-[1.02] font-semibold tall:max-w-none print:max-w-none">
           {data.name}
         </h1>
         <p className="mt-2.5 text-lg leading-snug font-medium text-primary">{title}</p>
@@ -222,7 +222,7 @@ function PageActions() {
       </Button>
       <span
         role="status"
-        className="absolute top-full left-0 mt-2 lg:right-0 lg:left-auto text-sm whitespace-nowrap text-muted-foreground"
+        className="absolute top-full left-0 mt-2 tall:right-0 tall:left-auto text-sm whitespace-nowrap text-muted-foreground"
       >
         {copied ? 'Link copied' : ''}
       </span>
