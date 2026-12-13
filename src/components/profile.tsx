@@ -53,26 +53,25 @@ export function Profile() {
 
   return (
     <header className="panel no-scrollbar relative flex flex-col overflow-hidden rounded-3xl lg:sticky lg:top-4 lg:h-[calc(100dvh-2rem)] lg:overflow-y-auto print:static print:h-auto print:overflow-visible print:rounded-none">
-      {/* The portrait's teal backdrop fades into the panel: sideways on phones, downwards on desktop */}
-      <Image
-        src={data.avatar}
-        alt=""
-        width={704}
-        height={704}
-        priority
-        sizes="(min-width: 1024px) 352px, 60vw"
-        className="absolute top-0 right-0 h-68 w-3/5 max-w-72 object-cover object-top mask-l-from-60% mask-b-from-70% mask-b-to-97% mask-no-repeat tall:relative tall:h-auto tall:min-h-48 tall:w-full tall:max-w-none tall:flex-1 tall:mask-l-from-100% tall:mask-b-from-60% print:hidden"
-      />
-      <div className="absolute top-4 left-4 z-10 tall:right-4 tall:left-auto print:hidden">
-        <PageActions />
+      <div className="relative flex items-center gap-5 p-5 pb-0 sm:p-6 sm:pb-0 tall:min-h-0 tall:flex-1 tall:flex-col tall:items-stretch print:p-0">
+        <div className="relative size-32 shrink-0 sm:size-44 tall:mr-13 tall:size-auto tall:min-h-40 tall:flex-1 print:hidden">
+          <Image
+            src={data.avatar}
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1024px) 304px, 176px"
+            className="shape-cookie object-contain"
+          />
+        </div>
+        <div className="min-w-0 max-tall:pt-12 print:pt-0">
+          <h1 className="text-3xl leading-[1.05] font-semibold sm:text-4xl">{data.name}</h1>
+          <p className="mt-2 text-lg leading-snug font-medium text-primary">{title}</p>
+          <p className="text-muted-foreground">{specialty}</p>
+        </div>
       </div>
-
-      <div className="relative flex min-h-72 flex-col justify-end p-5 pb-0 sm:p-6 sm:pb-0 tall:-mt-16 tall:min-h-0 print:min-h-0 print:p-0">
-        <h1 className="max-w-[9ch] text-4xl leading-[1.02] font-semibold tall:max-w-none print:max-w-none">
-          {data.name}
-        </h1>
-        <p className="mt-2.5 text-lg leading-snug font-medium text-primary">{title}</p>
-        <p className="text-muted-foreground">{specialty}</p>
+      <div className="absolute top-4 right-4 z-10 print:hidden">
+        <PageActions />
       </div>
 
       <div className="p-5 pt-4 sm:p-6 sm:pt-4 print:p-0">
@@ -92,15 +91,15 @@ export function Profile() {
           <span className="print:hidden">Open to new opportunities</span>
         </div>
 
-      <ul className="mt-4 border-t border-border print:mt-2 print:flex print:flex-wrap print:gap-x-5 print:rounded-none print:border-0">
+      <ul className="group-list mt-4 print:mt-2 print:flex print:flex-wrap print:gap-x-5 print:rounded-none print:border-0">
         {CONTACTS.map(({ name, value, url, icon: Icon }) => (
-          <li key={url} className="flex border-b border-border print:border-0">
+          <li key={url} className="flex print:bg-transparent">
             <a
               href={url}
               target={url.startsWith('http') ? '_blank' : undefined}
               rel={url.startsWith('http') ? 'noreferrer' : undefined}
               title={name}
-              className="flex min-h-11 min-w-0 flex-1 items-center gap-3 transition-colors hover:text-primary print:min-h-0"
+              className="flex min-h-11 min-w-0 flex-1 items-center state-layer gap-3 px-4 print:min-h-0 print:px-0"
             >
               <Icon aria-hidden className="size-4.5 shrink-0 text-primary print:hidden" />
               <span className="sr-only">{name}: </span>
@@ -120,7 +119,7 @@ export function Profile() {
               rel="noreferrer"
               aria-label={name}
               title={name}
-              className="flex h-11 items-center justify-center rounded-full bg-card transition-colors hover:bg-primary hover:text-primary-foreground print:h-auto print:border-0"
+              className="flex h-11 items-center justify-center rounded-3xl bg-tonal text-tonal-foreground transition-[background-color,color,border-radius] duration-200 hover:rounded-2xl hover:bg-primary hover:text-primary-foreground active:rounded-xl print:bg-transparent print:h-auto print:border-0"
             >
               <Icon className="size-4.5 print:hidden" />
               <span className="hidden print:inline">{bareUrl(url)}</span>
@@ -187,11 +186,11 @@ function PageActions() {
   const { copied, copy } = useCopy(() => roleShareUrl(roleId))
 
   return (
-    <div className="relative flex gap-2">
+    <div className="relative flex gap-2 tall:flex-col">
       <Button
         variant="ghost"
         size="icon-round"
-        className="bg-background/80 text-foreground hover:bg-background dark:hover:bg-background"
+        className="bg-tonal text-tonal-foreground hover:bg-card dark:hover:bg-card"
         onClick={copy}
         aria-label="Copy link to this CV with the current focus"
         title="Copy link"
@@ -201,7 +200,7 @@ function PageActions() {
       <Button
         variant="ghost"
         size="icon-round"
-        className="bg-background/80 text-foreground hover:bg-background dark:hover:bg-background"
+        className="bg-tonal text-tonal-foreground hover:bg-card dark:hover:bg-card"
         onClick={() => openTool('open-command-menu')}
         aria-label="Open command menu"
         title="Command menu (Ctrl K)"
@@ -212,7 +211,7 @@ function PageActions() {
       <Button
         variant="ghost"
         size="icon-round"
-        className="bg-background/80 text-foreground hover:bg-background dark:hover:bg-background"
+        className="bg-tonal text-tonal-foreground hover:bg-card dark:hover:bg-card"
         onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
         aria-label="Toggle theme"
         title="Toggle theme"
@@ -222,7 +221,7 @@ function PageActions() {
       </Button>
       <span
         role="status"
-        className="absolute top-full left-0 mt-2 tall:right-0 tall:left-auto text-sm whitespace-nowrap text-muted-foreground"
+        className="absolute top-full mt-2 right-0 left-auto text-sm whitespace-nowrap text-muted-foreground"
       >
         {copied ? 'Link copied' : ''}
       </span>

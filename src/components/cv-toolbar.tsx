@@ -49,7 +49,7 @@ export function CvToolbar() {
   }, [active])
 
   return (
-    <div className="sticky top-0 z-20 -mx-3 border-b border-border bg-background px-3 pt-3 sm:-mx-4 sm:px-4 lg:mx-0 lg:px-0 lg:pt-4 print:hidden">
+    <div className="sticky top-0 z-20 -mx-3 bg-background px-3 pt-3 sm:-mx-4 sm:px-4 lg:mx-0 lg:px-0 lg:pt-4 print:hidden">
       <RoleSwitcher />
       <nav
         ref={navRef}
@@ -62,7 +62,7 @@ export function CvToolbar() {
             href={`#${id}`}
             aria-current={active === id ? 'true' : undefined}
             className={cn(
-              'flex h-11 shrink-0 items-center border-b-2 font-medium transition-colors focus-visible:-outline-offset-2',
+              'flex h-11 shrink-0 items-center border-b-3 font-medium transition-colors focus-visible:-outline-offset-2',
               active === id
                 ? 'border-primary text-primary'
                 : 'border-transparent text-muted-foreground hover:text-foreground'

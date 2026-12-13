@@ -36,7 +36,7 @@ export function RoleSwitcher() {
     <div
       role="radiogroup"
       aria-label="CV focus"
-      className="grid grid-cols-3 gap-1 rounded-full bg-muted p-1"
+      className="grid grid-cols-3 gap-0.5 overflow-hidden rounded-full"
     >
       {roles.map((r, index) => {
         const active = r.id === roleId
@@ -55,10 +55,10 @@ export function RoleSwitcher() {
             onKeyDown={(e) => onKeyDown(e, index)}
             title={r.hint}
             className={cn(
-              'flex h-11 items-center justify-center gap-2 rounded-full px-1 text-sm font-medium whitespace-nowrap transition-colors sm:text-base',
+              'flex h-12 items-center justify-center gap-2 px-1 text-sm font-medium whitespace-nowrap transition-[background-color,color,border-radius] duration-200 focus-visible:-outline-offset-4 sm:text-base',
               active
-                ? 'bg-primary text-primary-foreground'
-                : 'hover:bg-border'
+                ? 'rounded-3xl bg-primary text-primary-foreground'
+                : 'rounded-md bg-tonal text-tonal-foreground hover:bg-tonal/70'
             )}
           >
             <Icon aria-hidden className="hidden size-4.5 sm:block" />

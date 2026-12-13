@@ -6,59 +6,154 @@
 /* Wide enough for the side panel and tall enough for the full-width portrait */
 @custom-variant tall (@media (min-width: 64rem) and (min-height: 880px));
 
-/* Shared palette with the links, portfolio and blog sites */
+/* Material You roles, generated from the teal in the portrait. Shared by all four sites. */
 :root {
   color-scheme: light;
-  --background: oklch(0.995 0.002 200);
-  --foreground: oklch(0.22 0.025 210);
-  --card: oklch(0.968 0.006 200);
-  --popover: oklch(1 0 0);
-  --primary: oklch(0.46 0.085 205);
-  --primary-foreground: oklch(0.99 0.005 200);
-  --muted: oklch(0.935 0.011 200);
-  --muted-foreground: oklch(0.47 0.022 210);
+  --background: #e8f1f2;
+  --foreground: #151d1e;
+  --card: #fafdfd;
+  --popover: #f3f9fa;
+  --primary: #006972;
+  --primary-foreground: #ffffff;
+  --muted: #dce8ea;
+  --muted-foreground: #455557;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.895 0.01 205);
-  --input: oklch(0.81 0.016 205);
+  --border: #c3d5d7;
+  --input: #697a7c;
   --warning: oklch(0.64 0.15 65);
+  --tonal: #c7e9ec;
+  --tonal-foreground: #062327;
+  --primary-container: #a5edf5;
+  --primary-container-foreground: #002023;
+  --tertiary-container: #dae1ff;
+  --tertiary-container-foreground: #14183a;
 }
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.17 0.014 212);
-  --foreground: oklch(0.96 0.006 200);
-  --card: oklch(0.215 0.017 211);
-  --popover: oklch(0.225 0.018 211);
-  --primary: oklch(0.83 0.095 192);
-  --primary-foreground: oklch(0.2 0.03 210);
-  --muted: oklch(0.262 0.019 211);
-  --muted-foreground: oklch(0.74 0.018 205);
+  --background: #0d1516;
+  --foreground: #d9e5e6;
+  --card: #1b2425;
+  --popover: #232d2e;
+  --primary: #7dd4de;
+  --primary-foreground: #00363c;
+  --muted: #2e3839;
+  --muted-foreground: #b8cacc;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(0.31 0.018 210);
-  --input: oklch(0.4 0.02 210);
+  --border: #3a494b;
+  --input: #839496;
   --warning: oklch(0.8 0.14 75);
+  --tonal: #2f4b4f;
+  --tonal-foreground: #c7e9ec;
+  --primary-container: #004f56;
+  --primary-container-foreground: #a5edf5;
+  --tertiary-container: #3d446b;
+  --tertiary-container-foreground: #dae1ff;
 }
 
-/* The deep teal of the portrait's backdrop. Anything placed inside picks up
-   these colours, so ordinary buttons and lists work on it unchanged. */
+/* Primary container: the tinted surface behind the hero, profile and sign-up
+   panels. It redefines the colours for whatever sits inside it. */
 @utility panel {
-  color-scheme: dark;
-  --background: oklch(0.3 0.048 210);
-  --foreground: oklch(0.975 0.006 200);
-  --card: oklch(0.35 0.05 209);
-  --muted: oklch(0.4 0.048 208);
-  --muted-foreground: oklch(0.84 0.028 200);
-  --border: oklch(0.43 0.045 208);
-  --input: oklch(0.54 0.045 206);
-  --primary: oklch(0.9 0.065 192);
-  --primary-foreground: oklch(0.25 0.042 210);
+  --background: #b4e9ef;
+  --foreground: #002023;
+  --card: #d6f5f8;
+  --popover: #d6f5f8;
+  --muted: #98dbe2;
+  --muted-foreground: #17474d;
+  --border: #8bcad1;
+  --input: #35777e;
+  --primary: #004f56;
+  --primary-foreground: #ffffff;
   --ring: var(--primary);
   --signal: var(--primary);
+  --tonal: #93d8e0;
+  --tonal-foreground: #002023;
   background-color: var(--background);
   color: var(--foreground);
+
+  &:is(.dark *) {
+    --background: #0b4047;
+    --foreground: #d5faff;
+    --card: #185259;
+    --popover: #185259;
+    --muted: #245f66;
+    --muted-foreground: #a9d9de;
+    --border: #2b666d;
+    --input: #61a8b0;
+    --primary: #99f0fa;
+    --primary-foreground: #00363c;
+    --tonal: #27646b;
+    --tonal-foreground: #d5faff;
+  }
+}
+
+/* Android Settings style list: separate rows, hairline gaps, one rounded outline */
+@utility group-list {
+  display: grid;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 1.75rem;
+
+  & > * {
+    min-width: 0;
+    border-radius: 0.375rem;
+    background-color: var(--card);
+  }
+
+  & :focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+/* Tiles that step through the container colours of the palette */
+@utility tone-cycle {
+  & > * {
+    border-radius: 1.75rem;
+    background-color: var(--card);
+  }
+  & > :nth-child(4n + 1) {
+    background-color: var(--primary-container);
+  }
+  & > :nth-child(4n + 2) {
+    background-color: var(--tertiary-container);
+  }
+  & > :nth-child(4n + 3) {
+    background-color: var(--tonal);
+  }
+}
+
+/* Material state layer: a light wash of the text colour on hover and press */
+@utility state-layer {
+  transition: background-color 200ms;
+  @media (hover: hover) {
+    &:hover {
+      background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
+    }
+  }
+  &:active {
+    background-color: color-mix(in oklab, var(--foreground) 12%, transparent);
+  }
+}
+
+/* Material's twelve-sided "cookie" */
+@utility shape-cookie {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50.0 0.0L51.7 0.2L53.4 0.9L55.1 1.9L56.6 3.1L58.1 4.3L59.5 5.3L60.9 6.1L62.5 6.5L64.1 6.6L65.9 6.4L67.7 6.1L69.7 5.8L71.6 5.8L73.4 6.0L75.0 6.7L76.4 7.8L77.5 9.2L78.4 10.9L79.2 12.7L79.8 14.5L80.6 16.1L81.4 17.4L82.6 18.6L83.9 19.4L85.5 20.2L87.3 20.8L89.1 21.6L90.8 22.5L92.2 23.6L93.3 25.0L94.0 26.6L94.2 28.4L94.2 30.3L93.9 32.3L93.6 34.1L93.4 35.9L93.5 37.5L93.9 39.1L94.7 40.5L95.7 41.9L96.9 43.4L98.1 44.9L99.1 46.6L99.8 48.3L100.0 50.0L99.8 51.7L99.1 53.4L98.1 55.1L96.9 56.6L95.7 58.1L94.7 59.5L93.9 60.9L93.5 62.5L93.4 64.1L93.6 65.9L93.9 67.7L94.2 69.7L94.2 71.6L94.0 73.4L93.3 75.0L92.2 76.4L90.8 77.5L89.1 78.4L87.3 79.2L85.5 79.8L83.9 80.6L82.6 81.4L81.4 82.6L80.6 83.9L79.8 85.5L79.2 87.3L78.4 89.1L77.5 90.8L76.4 92.2L75.0 93.3L73.4 94.0L71.6 94.2L69.7 94.2L67.7 93.9L65.9 93.6L64.1 93.4L62.5 93.5L60.9 93.9L59.5 94.7L58.1 95.7L56.6 96.9L55.1 98.1L53.4 99.1L51.7 99.8L50.0 100.0L48.3 99.8L46.6 99.1L44.9 98.1L43.4 96.9L41.9 95.7L40.5 94.7L39.1 93.9L37.5 93.5L35.9 93.4L34.1 93.6L32.3 93.9L30.3 94.2L28.4 94.2L26.6 94.0L25.0 93.3L23.6 92.2L22.5 90.8L21.6 89.1L20.8 87.3L20.2 85.5L19.4 83.9L18.6 82.6L17.4 81.4L16.1 80.6L14.5 79.8L12.7 79.2L10.9 78.4L9.2 77.5L7.8 76.4L6.7 75.0L6.0 73.4L5.8 71.6L5.8 69.7L6.1 67.7L6.4 65.9L6.6 64.1L6.5 62.5L6.1 60.9L5.3 59.5L4.3 58.1L3.1 56.6L1.9 55.1L0.9 53.4L0.2 51.7L0.0 50.0L0.2 48.3L0.9 46.6L1.9 44.9L3.1 43.4L4.3 41.9L5.3 40.5L6.1 39.1L6.5 37.5L6.6 35.9L6.4 34.1L6.1 32.3L5.8 30.3L5.8 28.4L6.0 26.6L6.7 25.0L7.8 23.6L9.2 22.5L10.9 21.6L12.7 20.8L14.5 20.2L16.1 19.4L17.4 18.6L18.6 17.4L19.4 16.1L20.2 14.5L20.8 12.7L21.6 10.9L22.5 9.2L23.6 7.8L25.0 6.7L26.6 6.0L28.4 5.8L30.3 5.8L32.3 6.1L34.1 6.4L35.9 6.6L37.5 6.5L39.1 6.1L40.5 5.3L41.9 4.3L43.4 3.1L44.9 1.9L46.6 0.9L48.3 0.2Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 @theme inline {
+  --color-tonal: var(--tonal);
+  --color-tonal-foreground: var(--tonal-foreground);
+  --color-primary-container: var(--primary-container);
+  --color-primary-container-foreground: var(--primary-container-foreground);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-tertiary-container-foreground: var(--tertiary-container-foreground);
+
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.75rem;
+  --radius-3xl: 2.25rem;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -88,8 +183,8 @@
   --text-2xs: 0.8125rem;
   --text-2xs--line-height: 1.5;
 
-  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-funnel-display), var(--font-instrument-sans), sans-serif;
+  --font-sans: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-google-sans), sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -110,7 +205,8 @@
   h2,
   h3 {
     font-family: var(--font-heading);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
+    font-variation-settings: 'ROND' 100;
     text-wrap: balance;
   }
 

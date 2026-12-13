@@ -17,10 +17,10 @@ export function RoleSummary() {
   const { role } = useRole()
   return (
     <div className="space-y-6">
-      <p className="font-heading text-2xl leading-tight font-medium tracking-tight text-balance sm:text-4xl sm:leading-[1.15] print:text-lg">
+      <p className="px-2 print:px-0 font-heading text-2xl leading-tight font-medium tracking-tight text-balance sm:text-4xl sm:leading-[1.15] print:text-lg">
         {role.tagline}
       </p>
-      <div className="max-w-[68ch] print:max-w-none space-y-3 text-lg print:text-base leading-relaxed text-pretty">
+      <div className="max-w-[68ch] px-2 print:px-0 print:max-w-none space-y-3 text-lg print:text-base leading-relaxed text-pretty">
         {role.summary.split(/\n\n+/).map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -137,7 +137,7 @@ export function RoleProjects() {
             variant="secondary"
             aria-pressed={tab === t.id}
             onClick={() => setTab(t.id)}
-            className="rounded-full aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+            className="rounded-xl aria-pressed:rounded-[1.75rem] aria-pressed:bg-primary aria-pressed:text-primary-foreground"
           >
             {t.label}
             <span className="tabular-nums opacity-70">{t.count}</span>

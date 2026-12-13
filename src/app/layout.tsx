@@ -1,6 +1,6 @@
 import React from 'react'
 import { type Metadata } from 'next'
-import { Geist_Mono, Instrument_Sans, Funnel_Display } from 'next/font/google'
+import { Geist_Mono, Google_Sans_Flex } from 'next/font/google'
 import { RESUME_DATA } from '@/data/resume-data'
 import { cn } from '@/lib/utils'
 import { ThemeProvider } from 'next-themes'
@@ -8,14 +8,10 @@ import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import './globals.css'
 
-const instrumentSans = Instrument_Sans({
+const googleSans = Google_Sans_Flex({
   subsets: ['latin'],
-  variable: '--font-instrument-sans'
-})
-
-const funnelDisplay = Funnel_Display({
-  subsets: ['latin'],
-  variable: '--font-funnel-display',
+  axes: ['ROND'],
+  variable: '--font-google-sans',
   display: 'swap'
 })
 
@@ -101,8 +97,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn(
         'font-sans',
-        instrumentSans.variable,
-        funnelDisplay.variable,
+        googleSans.variable,
         geistMono.variable
       )}
     >
