@@ -186,7 +186,7 @@ function PageActions() {
   const { copied, copy } = useCopy(() => roleShareUrl(roleId))
 
   return (
-    <div className="relative flex gap-2 tall:flex-col">
+    <div className="relative flex items-center gap-2 tall:flex-col tall:items-end">
       <Button
         variant="ghost"
         size="icon-round"
@@ -207,18 +207,19 @@ function PageActions() {
       >
         <CommandIcon />
       </Button>
-      {/* Icons swap through the `dark` class, which avoids a hydration mismatch. */}
-      <Button
-        variant="ghost"
-        size="icon-round"
-        className="bg-tonal text-tonal-foreground hover:bg-card dark:hover:bg-card"
+      {/* The `dark` class moves the switch, which avoids a hydration mismatch. */}
+      <button
+        type="button"
         onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
         aria-label="Toggle theme"
         title="Toggle theme"
+        className="theme-switch my-1.5"
       >
-        <MoonIcon className="dark:hidden" />
-        <SunIcon className="hidden dark:block" />
-      </Button>
+        <span>
+          <SunIcon className="dark:hidden" />
+          <MoonIcon className="hidden dark:block" />
+        </span>
+      </button>
       <span
         role="status"
         className="absolute top-full mt-2 right-0 left-auto text-sm whitespace-nowrap text-muted-foreground"

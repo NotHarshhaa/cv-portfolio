@@ -6,9 +6,6 @@ import { ProjectDeepDive } from '@/components/project-deep-dive'
 import { Button } from '@/components/ui/button'
 import type { Project } from '@/types'
 
-const fieldClass =
-  'h-11 w-full rounded-xl border border-input bg-background text-base placeholder:text-muted-foreground'
-
 /** Searchable open-source library. */
 export function ProjectsSection({ projects }: { projects: Project[] }) {
   const [query, setQuery] = useState('')
@@ -30,25 +27,23 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
   return (
     <div className="space-y-3">
       <div className="grid gap-2 sm:grid-cols-[1fr_14rem]">
-        <div className="relative">
-          <SearchIcon
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 text-muted-foreground"
-          />
+        <div className="search-bar">
+          <span aria-hidden>
+            <SearchIcon />
+          </span>
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search projects"
             aria-label="Search projects by name, description, or technology"
-            className={`${fieldClass} pr-3 pl-11`}
           />
         </div>
         <select
           value={tag}
           onChange={(e) => setTag(e.target.value)}
           aria-label="Filter projects by technology"
-          className={`${fieldClass} px-3`}
+          className="h-14 w-full cursor-pointer rounded-3xl border-r-[1rem] border-transparent bg-card px-5 text-base hover:bg-muted"
         >
           <option value="">All technologies</option>
           {tags.map((t) => (
