@@ -20,6 +20,7 @@ import {
 import { useTheme } from 'next-themes'
 import { data } from '@/constants'
 import { DownloadResumeButton } from '@/components/download-resume-button'
+import { OpenToWork } from '@/components/open-to-work'
 import { ProfileCounts } from '@/components/profile-counts'
 import { roleShareUrl, useRole } from '@/components/role/role-context'
 import { Button } from '@/components/ui/button'
@@ -53,16 +54,18 @@ export function Profile() {
 
   return (
     <header className="panel no-scrollbar relative flex flex-col overflow-hidden rounded-3xl lg:sticky lg:top-4 lg:h-[calc(100dvh-2rem)] lg:overflow-y-auto print:static print:h-auto print:overflow-visible print:rounded-none">
-      <div className="relative flex items-center gap-5 p-5 pb-0 sm:p-6 sm:pb-0 tall:min-h-0 tall:flex-1 tall:flex-col tall:items-stretch print:p-0">
+      <div className="relative flex items-center gap-5 p-5 pb-0 sm:p-6 sm:pb-0 tall:min-h-0 tall:flex-1 tall:flex-col tall:items-stretch tall:gap-6 print:p-0">
         <div className="relative size-32 shrink-0 sm:max-lg:size-44 tall:mr-13 tall:size-auto tall:min-h-40 tall:flex-1 print:hidden">
-          <Image
-            src={data.avatar}
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1024px) 304px, 176px"
-            className="shape-cookie object-contain"
-          />
+          <OpenToWork>
+            <Image
+              src={data.avatar}
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1024px) 304px, 176px"
+              className="shape-cookie object-contain"
+            />
+          </OpenToWork>
         </div>
         <div className="min-w-0 pt-13 tall:pt-0 print:pt-0">
           <h1 className="text-3xl leading-[1.05] font-semibold sm:max-lg:text-4xl tall:text-4xl">{data.name}</h1>
