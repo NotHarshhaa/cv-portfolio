@@ -81,7 +81,7 @@ export function Profile() {
         <div className="print:hidden">
           <DownloadResumeButton />
         </div>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-muted-foreground">
+        <div className="mt-3 text-sm text-muted-foreground">
           <a
             href={data.locationLink}
             target="_blank"
@@ -91,7 +91,6 @@ export function Profile() {
             <MapPinIcon aria-hidden className="size-4" />
             {data.location}
           </a>
-          <span className="print:hidden">Open to new opportunities</span>
         </div>
 
       <ul className="group-list mt-4 print:mt-2 print:flex print:flex-wrap print:gap-x-5 print:rounded-none print:border-0">
