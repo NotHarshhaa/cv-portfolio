@@ -24,7 +24,7 @@ export const RESUME_DATA = {
     },
     tel: {
       name: 'Phone',
-      phoneNumber: '+917674877194'
+      phoneNumber: '+917995905634'
     },
     social: [
       {
