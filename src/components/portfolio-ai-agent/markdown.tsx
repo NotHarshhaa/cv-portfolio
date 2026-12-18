@@ -36,14 +36,14 @@ export function renderInlineParts(parts: InlinePart[]) {
     }
     if (part.type === 'bold') {
       return (
-        <strong key={idx} className="font-semibold text-foreground">
+        <strong key={idx} className="font-semibold">
           {part.text}
         </strong>
       )
     }
     if (part.type === 'italic') {
       return (
-        <em key={idx} className="italic text-foreground/90">
+        <em key={idx} className="italic">
           {part.text}
         </em>
       )
@@ -81,11 +81,11 @@ export function MarkdownMessage({ content }: { content: string }) {
           const rest = lines.slice(1)
           return (
             <div key={blockIdx} className="space-y-2">
-              <h4 className="pt-1 font-heading text-sm font-semibold tracking-tight text-foreground sm:text-base">
+              <h4 className="pt-1 font-heading text-lg font-semibold">
                 {renderInlineParts(parseInline(text))}
               </h4>
               {rest.length > 0 && (
-                <p className="text-xs leading-relaxed text-card-foreground/90 sm:text-sm">
+                <p className="leading-relaxed">
                   {renderInlineParts(parseInline(rest.join(' ')))}
                 </p>
               )}
@@ -100,9 +100,9 @@ export function MarkdownMessage({ content }: { content: string }) {
               {lines.map((l, lIdx) => (
                 <li
                   key={lIdx}
-                  className="flex items-start gap-2 text-xs leading-relaxed text-card-foreground/90 sm:text-sm"
+                  className="flex items-start gap-2"
                 >
-                  <span className="mt-1.5 size-1.5 shrink-0 bg-primary" />
+                  <span className="mt-[0.65em] size-1.5 shrink-0 rounded-full bg-primary" />
                   <span className="flex-1">
                     {renderInlineParts(parseInline(l.replace(/^[*\-]\s+/, '')))}
                   </span>
@@ -121,9 +121,9 @@ export function MarkdownMessage({ content }: { content: string }) {
                 return (
                   <li
                     key={lIdx}
-                    className="flex items-start gap-2 text-xs leading-relaxed text-card-foreground/90 sm:text-sm"
+                    className="flex items-start gap-2"
                   >
-                    <span className="shrink-0 font-mono text-xs font-semibold text-primary">
+                    <span className="shrink-0 font-semibold tabular-nums text-primary">
                       {num}.
                     </span>
                     <span className="flex-1">
@@ -147,9 +147,9 @@ export function MarkdownMessage({ content }: { content: string }) {
                   return (
                     <div
                       key={lineIdx}
-                      className="flex items-start gap-2 pl-1 text-xs leading-relaxed text-card-foreground/90 sm:text-sm"
+                      className="flex items-start gap-2 pl-1"
                     >
-                      <span className="mt-1.5 size-1.5 shrink-0 bg-primary" />
+                      <span className="mt-[0.65em] size-1.5 shrink-0 rounded-full bg-primary" />
                       <div className="flex-1">
                         {renderInlineParts(
                           parseInline(line.replace(/^[*\-]\s+/, ''))
@@ -163,9 +163,9 @@ export function MarkdownMessage({ content }: { content: string }) {
                   return (
                     <div
                       key={lineIdx}
-                      className="flex items-start gap-2 pl-1 text-xs leading-relaxed text-card-foreground/90 sm:text-sm"
+                      className="flex items-start gap-2 pl-1"
                     >
-                      <span className="shrink-0 font-mono text-xs font-semibold text-primary">
+                      <span className="shrink-0 font-semibold tabular-nums text-primary">
                         {num}.
                       </span>
                       <div className="flex-1">
@@ -179,7 +179,7 @@ export function MarkdownMessage({ content }: { content: string }) {
                 return (
                   <p
                     key={lineIdx}
-                    className="text-xs leading-relaxed text-card-foreground/90 sm:text-sm"
+                    className="leading-relaxed"
                   >
                     {renderInlineParts(parseInline(line))}
                   </p>
@@ -192,7 +192,7 @@ export function MarkdownMessage({ content }: { content: string }) {
         return (
           <p
             key={blockIdx}
-            className="text-xs leading-relaxed text-card-foreground/90 sm:text-sm"
+            className="leading-relaxed"
           >
             {renderInlineParts(parseInline(lines.join(' ')))}
           </p>

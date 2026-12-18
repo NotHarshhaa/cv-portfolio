@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { Button } from '@/components/ui/button'
-import { TerminalIcon, XIcon, CornerDownLeftIcon } from 'lucide-react'
+import { ChevronRightIcon, CornerDownLeftIcon, TerminalIcon, XIcon } from 'lucide-react'
 import { RESUME_DATA } from '@/data/resume-data'
 import { useTheme } from 'next-themes'
 import { useRole } from '@/components/role/role-context'
@@ -19,6 +19,18 @@ interface CommandHistoryItem {
   command: string
   output: React.ReactNode
 }
+
+const QUICK_COMMANDS = [
+  'help',
+  'whoami',
+  'skills',
+  'projects',
+  'resume',
+  'contact',
+  'kubectl get pods',
+  'docker ps',
+  'clear'
+]
 
 export function TerminalDrawer({ open, onOpenChange }: TerminalDrawerProps) {
   const { resolvedTheme, setTheme } = useTheme()
@@ -52,7 +64,7 @@ export function TerminalDrawer({ open, onOpenChange }: TerminalDrawerProps) {
         output = (
           <div className="space-y-1 text-sm">
             <p className="text-muted-foreground">Available commands:</p>
-            <div className="grid grid-cols-[9rem_1fr] gap-x-2 gap-y-1 font-mono pt-1">
+            <div className="grid gap-x-4 pt-1 sm:grid-cols-[11rem_1fr] sm:gap-y-2 [&>span:nth-child(even)]:mb-3 [&>span:nth-child(even)]:text-muted-foreground sm:[&>span:nth-child(even)]:mb-0">
               <span className="text-primary font-semibold">whoami</span>
               <span>Display identity and engineer profile</span>
               <span className="text-primary font-semibold">kubectl get pods</span>
@@ -95,7 +107,7 @@ export function TerminalDrawer({ open, onOpenChange }: TerminalDrawerProps) {
       case 'kubectl':
         if (args[0] === 'get' && args[1] === 'pods') {
           output = (
-            <pre className="overflow-x-auto text-2xs leading-relaxed text-muted-foreground">
+            <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-2xs leading-relaxed">
               {`NAME                                    READY   STATUS    RESTARTS   AGE
 mcp-gateway-service-7d8b59c4-xj92k      1/1     Running   0          18d
 mcp-agent-orchestrator-6b8f75-pv82l     1/1     Running   0          6d
@@ -112,7 +124,7 @@ grafana-loki-distributor-84c67bf-kx2    1/1     Running   0          94d`}
       case 'docker':
         if (args[0] === 'ps') {
           output = (
-            <pre className="overflow-x-auto text-2xs leading-relaxed text-muted-foreground">
+            <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-2xs leading-relaxed">
               {`CONTAINER ID   IMAGE                   COMMAND                STATUS         PORTS
 c3b91a084f72   hashicorp/terraform:1.7 "terraform apply"      Up 3 hours     
 e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0.0.0:8000->8000/tcp
@@ -290,83 +302,94 @@ e8419b1652f1   langgraph/agent:v2.1    "python agent.py"      Up 5 hours     0.0
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs duration-150 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/40 duration-150 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
         <DialogPrimitive.Content
-          className="fixed bottom-0 left-0 right-0 z-50 mx-auto flex h-[82vh] max-h-[640px] 2xl:max-h-[720px] w-full max-w-4xl 2xl:max-w-5xl min-[1792px]:max-w-6xl flex-col overflow-hidden rounded-t-2xl border-t border-border bg-card font-mono shadow-2xl duration-200 outline-none sm:bottom-6 sm:h-[70vh] sm:rounded-2xl sm:border data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom"
+          className="fixed inset-x-0 bottom-0 z-50 mx-auto flex h-[85dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-[2rem] bg-background shadow-2xl duration-300 outline-none sm:bottom-6 sm:h-[75dvh] sm:max-h-[44rem] sm:w-[calc(100%-3rem)] sm:rounded-[2rem] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom"
           aria-describedby="terminal-drawer-desc"
         >
-          {/* Terminal Title Bar */}
-          <div className="flex h-13 items-center justify-between border-b border-border bg-muted/40 px-4 sm:px-6">
-            <div className="flex items-center gap-2.5">
-              <span className="size-2 rounded-full bg-success animate-pulse" />
-              <DialogPrimitive.Title className="text-sm font-medium">
-                harshhaa@cloud-node:~
+          <div className="flex items-center gap-3 px-4 pt-4 pb-3 sm:px-6 sm:pt-5">
+            <span className="shape-cookie grid size-13 shrink-0 place-items-center bg-primary text-primary-foreground">
+              <TerminalIcon className="size-6" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <DialogPrimitive.Title className="font-heading text-lg font-semibold sm:text-xl">
+                Terminal
               </DialogPrimitive.Title>
+              <p id="terminal-drawer-desc" className="truncate text-sm text-muted-foreground">
+                Explore this CV with commands
+              </p>
             </div>
-
-            <div className="flex items-center gap-2">
-              <span className="hidden font-mono text-3xs text-muted-foreground sm:inline">
-                press ESC or type &apos;exit&apos;
-              </span>
-              <DialogPrimitive.Close asChild>
-                <Button variant="ghost" size="icon-sm" aria-label="Close terminal">
-                  <XIcon className="size-3.5" />
-                </Button>
-              </DialogPrimitive.Close>
-            </div>
+            <DialogPrimitive.Close asChild>
+              <Button variant="secondary" size="icon" aria-label="Close terminal">
+                <XIcon className="size-5" />
+              </Button>
+            </DialogPrimitive.Close>
           </div>
 
-          <p id="terminal-drawer-desc" className="sr-only">
-            Interactive cloud and DevOps terminal emulator for Harshhaa Vardhan Reddy
-          </p>
+          <div className="no-scrollbar flex shrink-0 gap-2 overflow-x-auto px-4 py-1 sm:px-6">
+            {QUICK_COMMANDS.map((command) => (
+              <button
+                key={command}
+                type="button"
+                onClick={() => executeCommand(command)}
+                className="h-10 shrink-0 rounded-xl bg-tonal px-4 font-mono text-sm text-tonal-foreground transition-[background-color,border-radius] hover:bg-tonal/80 active:rounded-2xl"
+              >
+                {command}
+              </button>
+            ))}
+          </div>
 
-          {/* Terminal Content Buffer */}
           <div
-            className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 text-sm"
-            onClick={() => inputRef.current?.focus()}
+            className="mx-4 mt-3 flex-1 space-y-6 overflow-y-auto [scrollbar-color:var(--input)_transparent] [scrollbar-width:thin] rounded-2xl bg-card p-4 font-mono text-sm sm:mx-6 sm:p-6"
+            aria-live="polite"
           >
-            <div className="rounded-xl border border-border bg-muted/20 p-3 text-2xs leading-relaxed text-muted-foreground">
-              <p className="font-semibold text-foreground">
-                HARSHHAA VARDHAN REDDY // CLOUD & AGENTIC SYSTEMS CLI
-              </p>
-              <p>Type <span className="text-primary font-semibold">&quot;help&quot;</span> to inspect infrastructure, projects, pods, and skills.</p>
-            </div>
+            <p className="text-muted-foreground">
+              Type <span className="font-semibold text-primary">help</span> to see every command, or tap
+              one above.
+            </p>
 
             {history.map((item) => (
-              <div key={item.id} className="space-y-1.5">
-                <div className="flex items-center gap-2 text-primary font-semibold">
-                  <span>harshhaa@cloud-node:~$</span>
-                  <span className="text-foreground font-normal">{item.command}</span>
-                </div>
-                <div className="pl-4">{item.output}</div>
+              <div key={item.id} className="space-y-3">
+                <p className="w-fit max-w-full rounded-xl bg-primary-container px-3 py-1.5 break-words text-primary-container-foreground">
+                  <span aria-hidden className="mr-2 opacity-70">$</span>
+                  {item.command}
+                </p>
+                <div className="px-1 break-words">{item.output}</div>
               </div>
             ))}
 
-            {/* Active Command Input Line */}
-            <div className="flex items-center gap-2 pt-1 text-primary font-semibold">
-              <span className="shrink-0">harshhaa@cloud-node:~$</span>
+            <div ref={bottomRef} />
+          </div>
+
+          <div className="px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6">
+            <div className="search-bar font-mono">
+              <span aria-hidden>
+                <ChevronRightIcon />
+              </span>
               <input
                 ref={inputRef}
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                className="flex-1 bg-transparent text-foreground font-normal outline-none"
-                placeholder="type a command... (e.g. help, kubectl get pods, skills)"
+                aria-label="Terminal command"
+                placeholder="Type a command"
+                autoCapitalize="none"
                 autoComplete="off"
+                autoCorrect="off"
                 spellCheck={false}
               />
-              <button
-                type="button"
-                onClick={() => executeCommand(input)}
-                className="text-muted-foreground hover:text-foreground opacity-60 hover:opacity-100"
-                aria-label="Submit command"
-              >
-                <CornerDownLeftIcon className="size-3.5" />
-              </button>
+              <div className="shrink-0">
+                <Button
+                  size="icon"
+                  onClick={() => executeCommand(input)}
+                  disabled={!input.trim()}
+                  aria-label="Run command"
+                >
+                  <CornerDownLeftIcon className="size-5" />
+                </Button>
+              </div>
             </div>
-
-            <div ref={bottomRef} />
           </div>
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>

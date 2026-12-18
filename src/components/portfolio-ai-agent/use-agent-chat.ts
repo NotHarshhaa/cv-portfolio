@@ -10,7 +10,7 @@ const WELCOME_CONTENT = `Hello! I am **Harshhaa's Portfolio Agent**.
 
 I have complete indexation of Harshhaa's **production experience**, **${PROJECT_COUNT} repositories**, **Kubernetes architectures**, **Terraform cloud setups**, and **Agentic AI systems**.
 
-Select a preset inquiry below or type any question to evaluate his qualifications — responses stream in live with an execution reasoning trace.`
+Pick a question above or type any question to evaluate his qualifications — responses stream in live with an execution reasoning trace.`
 
 const RESET_CONTENT = `Conversation buffer reset. How else can I assist in reviewing Harshhaa's platform engineering and AI background?`
 

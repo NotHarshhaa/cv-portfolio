@@ -67,26 +67,22 @@ export function PortfolioAIAgent({ open, onOpenChange }: PortfolioAIAgentProps) 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs duration-150 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/40 duration-150 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
         <DialogPrimitive.Content
-          className="fixed inset-y-0 right-0 z-50 flex w-full max-w-2xl 2xl:max-w-3xl min-[1792px]:max-w-4xl flex-col border-l border-border bg-background font-sans shadow-2xl duration-200 outline-none sm:max-w-2xl 2xl:max-w-3xl min-[1792px]:max-w-4xl data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:slide-in-from-right"
+          className="fixed inset-y-0 right-0 z-50 flex w-full flex-col overflow-hidden bg-background font-sans shadow-2xl duration-300 outline-none sm:inset-y-3 sm:right-3 sm:w-[calc(100%-1.5rem)] sm:max-w-2xl sm:rounded-[2rem] data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:slide-in-from-right"
           aria-describedby="portfolio-agent-desc"
         >
           {/* Header */}
-          <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-4 sm:px-6">
+          <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-3 sm:px-6 sm:pt-5">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="hidden size-9 shrink-0 items-center justify-center rounded-xl bg-tonal text-tonal-foreground sm:flex">
-                <BotIcon className="size-5" />
+              <div className="shape-cookie hidden size-13 shrink-0 place-items-center bg-primary text-primary-foreground min-[480px]:grid">
+                <BotIcon className="size-6" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <DialogPrimitive.Title className="font-heading text-base font-semibold tracking-tight whitespace-nowrap">
+                  <DialogPrimitive.Title className="truncate font-heading text-lg font-semibold sm:text-xl">
                     Ask Harshhaa’s Agent
                   </DialogPrimitive.Title>
-                  <span className="flex items-center gap-1.5 text-sm text-primary">
-                    <span className="size-1.5 rounded-full bg-primary" />
-                    Online
-                  </span>
                 </div>
                 <p
                   id="portfolio-agent-desc"
@@ -97,56 +93,50 @@ export function PortfolioAIAgent({ open, onOpenChange }: PortfolioAIAgentProps) 
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center sm:gap-1.5">
+            <div className="flex shrink-0 items-center gap-1.5">
               <Button
-                variant="ghost"
+                variant="secondary"
                 size="icon"
                 onClick={exportTranscript}
                 disabled={isBusy}
                 title="Export transcript as Markdown"
                 aria-label="Export transcript as Markdown"
-                className="size-10 text-muted-foreground hover:text-foreground"
               >
-                <DownloadIcon className="size-3.5" />
+                <DownloadIcon className="size-4.5" />
               </Button>
               <Button
-                variant="ghost"
+                variant="secondary"
                 size="icon"
                 onClick={reset}
                 title="Reset conversation"
                 aria-label="Reset conversation"
-                className="size-10 text-muted-foreground hover:text-foreground"
               >
-                <RotateCcwIcon className="size-3.5" />
+                <RotateCcwIcon className="size-4.5" />
               </Button>
               <DialogPrimitive.Close asChild>
                 <Button
-                  variant="ghost"
+                  variant="secondary"
                   size="icon"
-                  className="size-10"
                   aria-label="Close Agent Drawer"
                 >
-                  <XIcon className="size-4" />
+                  <XIcon className="size-5" />
                 </Button>
               </DialogPrimitive.Close>
             </div>
           </div>
 
           {/* Quick Prompt Chips */}
-          <div className="border-b border-border bg-muted/40 px-5 py-2.5 sm:px-6">
-            <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-              <span className="shrink-0 text-sm text-muted-foreground">
-                Try:
-              </span>
+          <div className="pb-2">
+            <div className="no-scrollbar flex items-center gap-2 overflow-x-auto px-4 py-1 sm:px-6">
               {PRESET_QUESTIONS.map((q) => (
                 <button
                   key={q.label}
                   type="button"
                   onClick={() => handleSend(q.prompt)}
                   disabled={isBusy}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-2 text-sm text-muted-foreground transition-all hover:bg-muted/50 hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
+                  className="inline-flex shrink-0 items-center h-10 gap-2 rounded-xl bg-tonal px-4 text-sm font-medium text-tonal-foreground transition-[background-color,border-radius] hover:bg-tonal/80 active:rounded-2xl disabled:pointer-events-none disabled:opacity-50"
                 >
-                  <SparklesIcon className="size-2.5 shrink-0 text-primary" />
+                  <SparklesIcon className="size-4 shrink-0 text-primary" />
                   <span>{q.label}</span>
                 </button>
               ))}
@@ -155,7 +145,7 @@ export function PortfolioAIAgent({ open, onOpenChange }: PortfolioAIAgentProps) 
 
           {/* Messages Container */}
           <div
-            className="flex-1 space-y-4 overflow-y-auto p-5 sm:p-6"
+            className="flex-1 space-y-5 overflow-y-auto [scrollbar-color:var(--input)_transparent] [scrollbar-width:thin] px-4 py-4 sm:px-6"
             aria-live="polite"
           >
             {messages.map((m) => (
