@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { cn } from '@/lib/utils'
 
 export function CvSection({
   id,
@@ -19,20 +20,70 @@ export function CvSection({
   )
 }
 
-/** Ruled rows that all share the same two columns. */
-export function CvRows({ children }: { children: ReactNode }) {
+/** Entries joined by a line, newest first. */
+export function Timeline({ children }: { children: ReactNode }) {
+  return <ol className="space-y-3 print:space-y-0 print:divide-y print:divide-border">{children}</ol>
+}
+
+export function TimelineItem({
+  marker,
+  current = false,
+  children
+}: {
+  /** Short text or an icon for the badge on the line */
+  marker: ReactNode
+  current?: boolean
+  children: ReactNode
+}) {
   return (
-    <ul className="group-list print:block print:divide-y print:divide-border print:rounded-none">{children}</ul>
+    <li className="group relative sm:pl-20 print:pl-0">
+      <span
+        aria-hidden
+        className="absolute top-16 -bottom-6 left-7 hidden w-0.5 bg-border group-last:hidden sm:block print:hidden"
+      />
+      <span
+        aria-hidden
+        className={cn(
+          'shape-cookie absolute top-5 left-0 hidden size-14.5 items-center justify-center font-heading text-sm font-semibold sm:flex print:hidden',
+          current ? 'bg-primary text-primary-foreground' : 'bg-tonal text-tonal-foreground'
+        )}
+      >
+        {marker}
+      </span>
+      <div
+        className={cn(
+          'rounded-2xl p-5 sm:p-7 print:bg-transparent print:px-0 print:py-3',
+          current
+            ? 'bg-primary-container text-primary-container-foreground [--muted-foreground:var(--foreground)]'
+            : 'bg-card'
+        )}
+      >
+        {children}
+      </div>
+    </li>
   )
 }
 
-/** Dates or labels on the left, details on the right. */
-export function CvRow({ aside, children }: { aside: ReactNode; children: ReactNode }) {
+/** Cards in two columns. An odd one at the end takes the full width. */
+export function CardGrid({ children }: { children: ReactNode }) {
   return (
-    <li className="grid gap-x-6 gap-y-2 px-5 py-6 sm:grid-cols-[9rem_minmax(0,1fr)] sm:px-7 sm:py-7 print:bg-transparent print:grid-cols-[8.5rem_minmax(0,1fr)] print:px-0 print:py-3">
-      <div className="text-sm text-muted-foreground sm:pt-0.5">{aside}</div>
-      <div className="min-w-0">{children}</div>
-    </li>
+    <ul className="grid gap-2 *:rounded-2xl *:bg-card *:p-5 sm:*:p-6 md:grid-cols-2 md:*:last:odd:col-span-2 print:block print:divide-y print:divide-border print:*:bg-transparent print:*:px-0 print:*:py-3">
+      {children}
+    </ul>
+  )
+}
+
+/** Small label with the dates or the category of an entry. */
+export function Chip({ strong = false, children }: { strong?: boolean; children: ReactNode }) {
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center rounded-full px-3 py-1 text-sm font-medium tabular-nums print:bg-transparent print:p-0 print:text-foreground',
+        strong ? 'bg-primary text-primary-foreground' : 'bg-tonal text-tonal-foreground'
+      )}
+    >
+      {children}
+    </span>
   )
 }
 
@@ -93,7 +144,14 @@ export function StatGrid({ stats }: { stats: Stat[] }) {
             className="flex flex-col p-5 print:p-0"
           >
             <dt className="order-2 mt-2 font-medium">{stat.label}</dt>
-            <dd className="order-1 font-heading text-4xl leading-none font-semibold print:text-xl">{stat.value}</dd>
+            <dd
+              className={cn(
+                'order-1 font-heading leading-9 font-semibold print:text-xl',
+                stat.value.length > 6 ? 'text-2xl whitespace-nowrap' : 'text-4xl'
+              )}
+            >
+              {stat.value}
+            </dd>
             <dd className="order-3 mt-0.5 text-sm leading-snug text-muted-foreground">
               {stat.description}
             </dd>

@@ -53,7 +53,7 @@ export function Profile() {
   const [title, specialty] = role.headline.split(' — ')
 
   return (
-    <header className="panel no-scrollbar relative flex flex-col overflow-hidden rounded-3xl lg:sticky lg:top-4 lg:h-[calc(100dvh-2rem)] lg:overflow-y-auto print:static print:h-auto print:overflow-visible print:rounded-none">
+    <header className="panel no-scrollbar relative flex flex-col overflow-hidden rounded-3xl lg:sticky lg:top-4 lg:h-[min(calc(100dvh-2rem),56rem)] lg:overflow-y-auto print:static print:h-auto print:overflow-visible print:rounded-none">
       <div className="relative flex items-center gap-5 p-5 pb-0 sm:p-6 sm:pb-0 tall:min-h-0 tall:flex-1 tall:flex-col tall:items-stretch tall:gap-6 print:p-0">
         <div className="relative size-32 shrink-0 sm:max-lg:size-44 tall:mr-13 tall:size-auto tall:min-h-40 tall:flex-1 print:hidden">
           <OpenToWork>

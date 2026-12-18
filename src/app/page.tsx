@@ -1,10 +1,11 @@
+import { GraduationCapIcon } from 'lucide-react'
 import { data } from '@/constants'
 import { RESUME_DATA } from '@/data/resume-data'
 import { ROLES } from '@/data/roles'
 import { CertificationsSection } from '@/components/certifications-section'
 import { CommandMenu } from '@/components/command-menu'
 import { CommunityImpactSection } from '@/components/community-impact-section'
-import { BulletList, CvRow, CvRows, CvSection } from '@/components/cv-section'
+import { BulletList, Chip, CvSection, Timeline, TimelineItem } from '@/components/cv-section'
 import { CvToolbar } from '@/components/cv-toolbar'
 import { PageOverlays } from '@/components/page-overlays'
 import { Profile } from '@/components/profile'
@@ -83,26 +84,26 @@ export default function Page() {
             </CvSection>
 
             <CvSection id="education" title="Education">
-              <CvRows>
+              <Timeline>
                 {data.education.map(({ school, degree, start, end, description }) => (
-                  <CvRow
-                    key={school}
-                    aside={
-                      <p className="font-medium text-foreground tabular-nums">
+                  <TimelineItem key={school} marker={<GraduationCapIcon className="size-6" />}>
+                    <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                      <div className="min-w-0 flex-1 basis-64">
+                        <h3 className="text-xl leading-snug font-semibold">{degree}</h3>
+                        <p className="mt-0.5 text-muted-foreground">{school}</p>
+                      </div>
+                      <Chip>
                         {start} – {end}
-                      </p>
-                    }
-                  >
-                    <h3 className="text-xl leading-snug font-semibold">{degree}</h3>
-                    <p className="mt-0.5 text-muted-foreground">{school}</p>
+                      </Chip>
+                    </div>
                     {description.length > 0 && (
                       <div className="mt-3">
                         <BulletList items={description} />
                       </div>
                     )}
-                  </CvRow>
+                  </TimelineItem>
                 ))}
-              </CvRows>
+              </Timeline>
             </CvSection>
 
             <CvSection id="community" title="Open source & community">

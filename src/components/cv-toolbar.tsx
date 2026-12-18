@@ -54,7 +54,7 @@ export function CvToolbar() {
       <nav
         ref={navRef}
         aria-label="CV sections"
-        className="no-scrollbar relative -mx-3 mt-2 -mb-px flex gap-6 overflow-x-auto px-3 sm:mx-0 sm:px-0"
+        className="no-scrollbar relative -mx-3 mt-2 flex gap-1 overflow-x-auto px-3 pb-2 sm:mx-0 sm:px-0"
       >
         {SECTIONS.map(({ id, label }) => (
           <a
@@ -62,10 +62,10 @@ export function CvToolbar() {
             href={`#${id}`}
             aria-current={active === id ? 'true' : undefined}
             className={cn(
-              'flex h-11 shrink-0 items-center border-b-3 font-medium transition-colors focus-visible:-outline-offset-2',
+              'flex h-10 shrink-0 items-center rounded-full px-4 font-medium transition-colors focus-visible:-outline-offset-2',
               active === id
-                ? 'border-primary text-primary'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
+                ? 'bg-tonal text-tonal-foreground'
+                : 'text-muted-foreground hover:bg-muted hover:text-foreground'
             )}
           >
             {label}

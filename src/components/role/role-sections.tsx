@@ -2,7 +2,15 @@
 
 import { useMemo, useState } from 'react'
 import { ArrowUpRightIcon, LayersIcon } from 'lucide-react'
-import { BulletList, CvRow, CvRows, StatGrid, Tags } from '@/components/cv-section'
+import {
+  BulletList,
+  CardGrid,
+  Chip,
+  StatGrid,
+  Tags,
+  Timeline,
+  TimelineItem
+} from '@/components/cv-section'
 import { ProjectDeepDive } from '@/components/project-deep-dive'
 import { ProjectsSection } from '@/components/projects-section'
 import { Button } from '@/components/ui/button'
@@ -39,51 +47,57 @@ export function RoleSummary() {
 
 /* ---------------- Experience ---------------- */
 
+/** "Tata Consultancy Services" becomes TCS; names that start with one, such as IBM, keep it */
+function monogram(company: string) {
+  const [first, ...rest] = company.split(' ')
+  return /^[A-Z0-9]+$/.test(first) ? first : [first, ...rest].map((word) => word[0]).join('')
+}
+
 export function RoleExperience() {
   const { role } = useRole()
   return (
-    <CvRows>
+    <Timeline>
       {role.work.flatMap(({ company, link, badges, jobs }) =>
-        jobs.map((job) => (
-          <CvRow
-            key={`${company}-${job.title}`}
-            aside={
-              <>
-                <p
-                  className={cn(
-                    'font-medium tabular-nums',
-                    job.end === 'Present' ? 'text-primary' : 'text-foreground'
-                  )}
-                >
+        jobs.map((job) => {
+          const current = job.end === 'Present'
+          return (
+            <TimelineItem
+              key={`${company}-${job.title}`}
+              marker={monogram(company)}
+              current={current}
+            >
+              <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                <div>
+                  <h3 className="text-xl leading-snug font-semibold sm:text-2xl">{job.title}</h3>
+                  <p className="mt-0.5 text-muted-foreground">
+                    {link ? (
+                      <a
+                        href={link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                      >
+                        {company}
+                        <ArrowUpRightIcon aria-hidden className="size-4 print:hidden" />
+                      </a>
+                    ) : (
+                      <span className="font-medium text-primary">{company}</span>
+                    )}
+                    {badges.map((badge) => ` · ${badge}`)}
+                  </p>
+                </div>
+                <Chip strong={current}>
                   {job.start} – {job.end}
-                </p>
-                {badges.map((badge) => (
-                  <p key={badge}>{badge}</p>
-                ))}
-              </>
-            }
-          >
-            <h3 className="text-xl leading-snug font-semibold">{job.title}</h3>
-            <p className="mt-0.5 mb-3 text-muted-foreground">
-              {link ? (
-                <a
-                  href={link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-primary hover:underline"
-                >
-                  {company}
-                  <ArrowUpRightIcon aria-hidden className="size-4 print:hidden" />
-                </a>
-              ) : (
-                company
-              )}
-            </p>
-            <BulletList items={job.description} />
-          </CvRow>
-        ))
+                </Chip>
+              </div>
+              <div className="mt-4">
+                <BulletList items={job.description} />
+              </div>
+            </TimelineItem>
+          )
+        })
       )}
-    </CvRows>
+    </Timeline>
   )
 }
 
@@ -92,20 +106,19 @@ export function RoleExperience() {
 export function RoleSkills() {
   const { role } = useRole()
   return (
-    <CvRows>
+    <CardGrid>
       {role.skillGroups.map((group) => (
-        <CvRow
-          key={group.name}
-          aside={
-            <h3 className="font-sans text-base leading-snug font-medium tracking-normal text-foreground">
-              {group.name}
-            </h3>
-          }
-        >
+        <li key={group.name}>
+          <div className="mb-3 flex items-baseline justify-between gap-3">
+            <h3 className="text-lg leading-snug font-semibold">{group.name}</h3>
+            <span aria-hidden className="text-sm text-muted-foreground tabular-nums print:hidden">
+              {group.skills.length}
+            </span>
+          </div>
           <Tags items={group.skills} />
-        </CvRow>
+        </li>
       ))}
-    </CvRows>
+    </CardGrid>
   )
 }
 
@@ -147,13 +160,13 @@ export function RoleProjects() {
 
       {/* Stays mounted so the selected projects print whichever list is open */}
       <div className={cn(tab !== 'selected' && 'hidden print:block')}>
-        <CvRows>
+        <CardGrid>
           {role.projects.map((project) => (
-            <CvRow key={project.title} aside={project.category}>
+            <li key={project.title}>
               <SelectedProject project={project} onDeepDive={() => setDeepDive(project)} />
-            </CvRow>
+            </li>
           ))}
-        </CvRows>
+        </CardGrid>
       </div>
 
       {tab === 'library' && (
@@ -173,28 +186,36 @@ export function RoleProjects() {
 
 function SelectedProject({ project, onDeepDive }: { project: Project; onDeepDive: () => void }) {
   const link = project.link?.href
+  // "AegisMCP — Zero-Trust MCP Gateway" has a name and a subtitle
+  const [name, subtitle] = project.title.split(' — ')
   return (
-    <div className="space-y-3">
+    <div className="flex h-full flex-col gap-4 print:block print:space-y-2">
+      {project.category && (
+        <div>
+          <Chip>{project.category}</Chip>
+        </div>
+      )}
       <div>
-        <h3 className="text-xl leading-snug font-semibold">
+        <h3 className="text-2xl leading-tight font-semibold">
           {link ? (
             <a href={link} target="_blank" rel="noreferrer" className="hover:text-primary hover:underline">
-              {project.title}
+              {name}
               <ArrowUpRightIcon
                 aria-hidden
-                className="ml-1 inline size-4 text-muted-foreground print:hidden"
+                className="ml-1 inline size-5 text-muted-foreground print:hidden"
               />
             </a>
           ) : (
-            project.title
+            name
           )}
         </h3>
+        {subtitle && <p className="mt-0.5 font-medium text-primary">{subtitle}</p>}
         {link && (
           <p className="hidden text-sm text-muted-foreground print:block">
             {link.replace('https://', '')}
           </p>
         )}
-        <p className="mt-1 leading-relaxed text-pretty text-muted-foreground">{project.description}</p>
+        <p className="mt-2 leading-relaxed text-pretty text-muted-foreground">{project.description}</p>
       </div>
       {project.highlights && <BulletList items={project.highlights} />}
       <Tags items={project.techStack} />
@@ -204,7 +225,7 @@ function SelectedProject({ project, onDeepDive }: { project: Project; onDeepDive
           size="sm"
           onClick={onDeepDive}
           aria-label={`View architecture of ${project.title}`}
-          className="print:hidden"
+          className="mt-auto self-start print:hidden"
         >
           <LayersIcon />
           Architecture
